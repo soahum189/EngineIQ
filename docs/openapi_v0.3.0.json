@@ -1,0 +1,660 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "EngineIQ",
+    "version": "0.3.0"
+  },
+  "paths": {
+    "/v1/health": {
+      "get": {
+        "summary": "Health",
+        "operationId": "health_v1_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Health V1 Health Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/engines": {
+      "get": {
+        "summary": "Engines",
+        "operationId": "engines_v1_engines_get",
+        "parameters": [
+          {
+            "name": "dataset",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "enum": [
+                "FD001",
+                "FD003"
+              ],
+              "type": "string",
+              "title": "Dataset"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Engines V1 Engines Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/predict": {
+      "post": {
+        "summary": "Predict",
+        "operationId": "predict_v1_predict_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PredictRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PredictResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/explain": {
+      "post": {
+        "summary": "Explain Endpoint",
+        "operationId": "explain_endpoint_v1_explain_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ExplainRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExplainResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Citation": {
+        "properties": {
+          "chunk_id": {
+            "type": "string",
+            "title": "Chunk Id"
+          },
+          "doc_id": {
+            "type": "string",
+            "title": "Doc Id"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "page": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Page"
+          },
+          "license": {
+            "type": "string",
+            "title": "License"
+          },
+          "source_url": {
+            "type": "string",
+            "title": "Source Url"
+          }
+        },
+        "type": "object",
+        "required": [
+          "chunk_id",
+          "doc_id",
+          "title",
+          "license",
+          "source_url"
+        ],
+        "title": "Citation"
+      },
+      "ExplainRequest": {
+        "properties": {
+          "dataset": {
+            "type": "string",
+            "enum": [
+              "FD001",
+              "FD003"
+            ],
+            "title": "Dataset"
+          },
+          "model": {
+            "type": "string",
+            "enum": [
+              "lstm",
+              "gru",
+              "cnn_lstm",
+              "lightgbm"
+            ],
+            "title": "Model",
+            "default": "gru"
+          },
+          "unit_id": {
+            "type": "integer",
+            "title": "Unit Id"
+          },
+          "seed": {
+            "type": "integer",
+            "title": "Seed",
+            "default": 42
+          },
+          "use_cache": {
+            "type": "boolean",
+            "title": "Use Cache",
+            "default": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "dataset",
+          "unit_id"
+        ],
+        "title": "ExplainRequest"
+      },
+      "ExplainResponse": {
+        "properties": {
+          "dataset": {
+            "type": "string",
+            "title": "Dataset"
+          },
+          "model": {
+            "type": "string",
+            "title": "Model"
+          },
+          "seed": {
+            "type": "integer",
+            "title": "Seed"
+          },
+          "unit_id": {
+            "type": "integer",
+            "title": "Unit Id"
+          },
+          "rul_pred": {
+            "type": "number",
+            "title": "Rul Pred"
+          },
+          "interval_level": {
+            "type": "number",
+            "title": "Interval Level"
+          },
+          "rul_lo": {
+            "type": "number",
+            "title": "Rul Lo"
+          },
+          "rul_hi": {
+            "type": "number",
+            "title": "Rul Hi"
+          },
+          "health_state": {
+            "type": "string",
+            "title": "Health State"
+          },
+          "top_sensors": {
+            "items": {
+              "$ref": "#/components/schemas/SensorEffect"
+            },
+            "type": "array",
+            "title": "Top Sensors"
+          },
+          "official_true_rul": {
+            "type": "number",
+            "title": "Official True Rul"
+          },
+          "notes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Notes"
+          },
+          "explanation": {
+            "$ref": "#/components/schemas/ExplanationOut"
+          },
+          "disclaimer": {
+            "type": "string",
+            "title": "Disclaimer"
+          }
+        },
+        "type": "object",
+        "required": [
+          "dataset",
+          "model",
+          "seed",
+          "unit_id",
+          "rul_pred",
+          "interval_level",
+          "rul_lo",
+          "rul_hi",
+          "health_state",
+          "top_sensors",
+          "official_true_rul",
+          "notes",
+          "explanation",
+          "disclaimer"
+        ],
+        "title": "ExplainResponse"
+      },
+      "ExplanationOut": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "insufficient_evidence",
+              "unavailable"
+            ],
+            "title": "Status"
+          },
+          "summary": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Summary"
+          },
+          "findings": {
+            "items": {
+              "$ref": "#/components/schemas/FindingOut"
+            },
+            "type": "array",
+            "title": "Findings"
+          },
+          "caveats": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Caveats"
+          },
+          "citations": {
+            "items": {
+              "$ref": "#/components/schemas/Citation"
+            },
+            "type": "array",
+            "title": "Citations"
+          },
+          "validator": {
+            "$ref": "#/components/schemas/ValidatorOut"
+          },
+          "llm": {
+            "$ref": "#/components/schemas/LLMInfo"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status",
+          "summary",
+          "findings",
+          "caveats",
+          "citations",
+          "validator",
+          "llm"
+        ],
+        "title": "ExplanationOut"
+      },
+      "FindingOut": {
+        "properties": {
+          "claim": {
+            "type": "string",
+            "title": "Claim"
+          },
+          "citations": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Citations"
+          }
+        },
+        "type": "object",
+        "required": [
+          "claim",
+          "citations"
+        ],
+        "title": "FindingOut"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "LLMInfo": {
+        "properties": {
+          "provider": {
+            "type": "string",
+            "title": "Provider"
+          },
+          "model": {
+            "type": "string",
+            "title": "Model"
+          },
+          "prompt_version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Prompt Version"
+          },
+          "generated_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Generated At"
+          },
+          "from_cache": {
+            "type": "boolean",
+            "title": "From Cache"
+          }
+        },
+        "type": "object",
+        "required": [
+          "provider",
+          "model",
+          "from_cache"
+        ],
+        "title": "LLMInfo"
+      },
+      "PredictRequest": {
+        "properties": {
+          "dataset": {
+            "type": "string",
+            "enum": [
+              "FD001",
+              "FD003"
+            ],
+            "title": "Dataset"
+          },
+          "model": {
+            "type": "string",
+            "enum": [
+              "lstm",
+              "gru",
+              "cnn_lstm",
+              "lightgbm"
+            ],
+            "title": "Model",
+            "default": "gru"
+          },
+          "unit_id": {
+            "type": "integer",
+            "title": "Unit Id"
+          },
+          "seed": {
+            "type": "integer",
+            "title": "Seed",
+            "default": 42
+          }
+        },
+        "type": "object",
+        "required": [
+          "dataset",
+          "unit_id"
+        ],
+        "title": "PredictRequest"
+      },
+      "PredictResponse": {
+        "properties": {
+          "dataset": {
+            "type": "string",
+            "title": "Dataset"
+          },
+          "model": {
+            "type": "string",
+            "title": "Model"
+          },
+          "seed": {
+            "type": "integer",
+            "title": "Seed"
+          },
+          "unit_id": {
+            "type": "integer",
+            "title": "Unit Id"
+          },
+          "rul_pred": {
+            "type": "number",
+            "title": "Rul Pred"
+          },
+          "interval_level": {
+            "type": "number",
+            "title": "Interval Level"
+          },
+          "rul_lo": {
+            "type": "number",
+            "title": "Rul Lo"
+          },
+          "rul_hi": {
+            "type": "number",
+            "title": "Rul Hi"
+          },
+          "health_state": {
+            "type": "string",
+            "title": "Health State"
+          },
+          "top_sensors": {
+            "items": {
+              "$ref": "#/components/schemas/SensorEffect"
+            },
+            "type": "array",
+            "title": "Top Sensors"
+          },
+          "official_true_rul": {
+            "type": "number",
+            "title": "Official True Rul"
+          },
+          "notes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Notes"
+          }
+        },
+        "type": "object",
+        "required": [
+          "dataset",
+          "model",
+          "seed",
+          "unit_id",
+          "rul_pred",
+          "interval_level",
+          "rul_lo",
+          "rul_hi",
+          "health_state",
+          "top_sensors",
+          "official_true_rul",
+          "notes"
+        ],
+        "title": "PredictResponse"
+      },
+      "SensorEffect": {
+        "properties": {
+          "feature": {
+            "type": "string",
+            "title": "Feature"
+          },
+          "kind": {
+            "type": "string",
+            "title": "Kind"
+          },
+          "delta_cycles": {
+            "type": "number",
+            "title": "Delta Cycles"
+          }
+        },
+        "type": "object",
+        "required": [
+          "feature",
+          "kind",
+          "delta_cycles"
+        ],
+        "title": "SensorEffect"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      },
+      "ValidatorOut": {
+        "properties": {
+          "passed": {
+            "type": "boolean",
+            "title": "Passed"
+          },
+          "errors": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Errors"
+          }
+        },
+        "type": "object",
+        "required": [
+          "passed"
+        ],
+        "title": "ValidatorOut"
+      }
+    }
+  }
+}

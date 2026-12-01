@@ -1,0 +1,53 @@
+seed: 42
+training_seeds: [42, 43, 44, 45, 46]
+paths: {raw: data/raw, processed: data/processed, results: results, models: models_store}
+data:
+  subsets: [FD001, FD003]
+  window: 30
+  rul_cap: 125
+  val_fraction: 0.2
+  flat_sensor_std_threshold: 1.0e-6
+training:
+  epochs: 40
+  batch_size: 128
+  lr: 1.0e-3
+  weight_decay: 1.0e-5
+  grad_clip: 1.0
+  scheduler: reduce_on_plateau
+  collapse_std_threshold: 1.0
+models:
+  lstm:     {hidden: 64, layers: 2, dropout: 0.2}
+  gru:      {hidden: 64, layers: 2, dropout: 0.2}
+  cnn_lstm: {channels: 32, kernel: 3, hidden: 64, layers: 1, dropout: 0.2}
+  lightgbm: {n_estimators: 500, lr: 0.05, max_depth: 6, early_stopping: 30}
+uncertainty:
+  mc_passes: 50
+  levels: [0.80, 0.90, 0.95]
+  quantiles: [0.05, 0.5, 0.95]
+health: {healthy_above: 100, critical_below: 30}
+attribution: {perm_repeats: 10, top_k: 3}
+evaluation: {bootstrap_resamples: 2000, rag_sample_size: 100}
+rag:
+  kb_dir: data/knowledge_base
+  chunk_tokens: {min: 300, max: 450, overlap: 50}
+  token_counter: approx   # chunking stays approximate; index build reports exact model token counts
+  # Phase 9. bge-small-en-v1.5: MIT license, 512-token input, 384 dims, 33.4M params
+  # (model card checked 2026-11-10). The prefix is the card's recommendation for
+  # short queries against longer passages; passages get no prefix.
+  embedding_model: BAAI/bge-small-en-v1.5
+  query_prefix: "Represent this sentence for searching relevant passages: "
+  embed_batch_size: 32
+  retrieval: {top_k: 5, rrf_k: 60, dense_candidates: 20, bm25_candidates: 20, dense_backend: auto}  # auto = numpy on macOS (FAISS+torch crash), FAISS elsewhere
+  gold_file: data/knowledge_base/gold_retrieval.jsonl
+  # Phase 10. provider: replay (no network; tests and fallback) | ollama | openai_compatible.
+  # The model is chosen in open decision 3; the API key, if any, lives in .env only.
+  llm:
+    provider: ollama          # Phase 10 moves to the Windows GPU laptop (user, 2026-11-10): set provider + model there
+    base_url: http://127.0.0.1:11434
+    model: qwen2.5:7b
+    temperature: 0.0
+    max_tokens: 400
+    timeout_s: 300
+    api_key_env: ENGINEIQ_LLM_KEY
+    prompt_file: prompts/explain_v4.txt
+    replay_file: results/phase10/replay_responses.json

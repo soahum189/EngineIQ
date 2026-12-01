@@ -1,0 +1,3 @@
+dataset,n_features,n_train_windows,frac_train_windows_at_cap,n_test_engines,n_test_above_cap,n_test_eol_lt30,max_test_rul,n_val_engines,n_val_windows,frac_val_windows_at_cap,binomial_se_coverage_p085
+FD001,18,14241,0.3033494838845587,100,11,25,145.0,20,3490,0.28911174785100285,0.035707142142714254
+FD003,19,17692,0.4358467103775718,100,15,20,145.0,20,4128,0.3943798449612403,0.035707142142714254

@@ -1,0 +1,11 @@
+comparison,metric,mean_diff,ci_low,ci_high,ci_excludes_zero
+rrf_minus_bm25,recall@1,0.0375,-0.1250,0.2000,False
+rrf_minus_bm25,recall@3,0.0167,-0.1500,0.1833,False
+rrf_minus_bm25,recall@5,0.0000,-0.1583,0.1333,False
+rrf_minus_bm25,mrr,0.0019,-0.1446,0.1385,False
+rrf_minus_bm25,ndcg@5,0.0101,-0.1391,0.1316,False
+rrf_minus_dense,recall@1,0.0500,-0.0500,0.1750,False
+rrf_minus_dense,recall@3,0.0542,-0.0668,0.2000,False
+rrf_minus_dense,recall@5,0.0792,0.0000,0.1958,False
+rrf_minus_dense,mrr,0.0714,-0.0579,0.2031,False
+rrf_minus_dense,ndcg@5,0.0762,-0.0104,0.1764,False

@@ -1,0 +1,21 @@
+{
+  "embedder": "BAAI/bge-small-en-v1.5",
+  "dense_backend": "numpy",
+  "modes": [
+    "bm25",
+    "dense",
+    "rrf"
+  ],
+  "n_queries": 20,
+  "n_chunks": 162,
+  "gold_verified_by_human": 0,
+  "retrieval": {
+    "top_k": 5,
+    "rrf_k": 60,
+    "dense_candidates": 20,
+    "bm25_candidates": 20,
+    "dense_backend": "auto"
+  },
+  "bootstrap_resamples": 2000,
+  "seed": 42
+}

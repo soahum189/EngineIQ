@@ -1,0 +1,13 @@
+dataset,a,b,jaccard
+FD001,cnn_lstm,gru,0.7393
+FD001,cnn_lstm,lightgbm,0.6438
+FD001,cnn_lstm,lstm,0.7658
+FD001,gru,lightgbm,0.6385
+FD001,gru,lstm,0.7912
+FD001,lightgbm,lstm,0.6321
+FD003,cnn_lstm,gru,0.6832
+FD003,cnn_lstm,lightgbm,0.6455
+FD003,cnn_lstm,lstm,0.7213
+FD003,gru,lightgbm,0.6455
+FD003,gru,lstm,0.7983
+FD003,lightgbm,lstm,0.6588

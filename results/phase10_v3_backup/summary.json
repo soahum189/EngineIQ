@@ -1,0 +1,26 @@
+{
+  "saved_explanations": 7,
+  "logged_failures_not_saved": 9,
+  "attempted": 16,
+  "status_ok": 5,
+  "status_insufficient_evidence": 0,
+  "first_attempt_pass": 3,
+  "pass_rate": 0.4375,
+  "by_dataset_model": [
+    {
+      "dataset": "FD001",
+      "model": "gru",
+      "ok": 2,
+      "unavailable": 1
+    },
+    {
+      "dataset": "FD003",
+      "model": "gru",
+      "ok": 3,
+      "unavailable": 1
+    }
+  ],
+  "llm": [
+    "ollama / qwen2.5:7b / explain_v3@9a5c89f0a2bd"
+  ]
+}

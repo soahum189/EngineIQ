@@ -1,0 +1,7 @@
+dataset,split,pairs,distinguishable
+FD001,test_capped,6,0
+FD001,test_raw,6,0
+FD001,val,6,1
+FD003,test_capped,6,0
+FD003,test_raw,6,0
+FD003,val,6,2

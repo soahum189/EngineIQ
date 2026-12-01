@@ -1,0 +1,43 @@
+# environment and secrets
+.venv/
+venv/
+.env
+# python and tool caches
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+.ipynb_checkpoints/
+# large or regenerable artifacts
+models_store/
+data/processed/
+data/knowledge_base/index/
+# results: CSV/JSON/PNG are committed; large prediction arrays can be ignored later
+# results/**/predictions/*.npz
+# third-party data whose redistribution terms are unverified
+data/raw/*
+!data/raw/CHECKSUMS.txt
+data/knowledge_base/raw/
+# local-use-only knowledge-base content (PHM08 paper, option B): never committed
+data/knowledge_base/processed/chunks_local.jsonl
+data/ngafid/
+# LaTeX build files
+docs/paper/*.aux
+docs/paper/*.log
+docs/paper/*.out
+# editor and OS
+.vscode/
+.DS_Store
+Thumbs.db
+
+# overnight job runner output (Claude, 2026-11-10)
+jobs/
+
+# local backups, scratch folders, and coverage artifacts
+Claude outputs/
+New folder/
+results_baseline_v1/
+.coverage
+data/knowledge_base/relevance_labels_before_edit.csv

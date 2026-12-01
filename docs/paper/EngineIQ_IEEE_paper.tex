@@ -1,0 +1,332 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit}
+\usepackage[hidelinks]{hyperref}
+
+\begin{document}
+
+\title{Does the Most Accurate RUL Model Also Give the Most Trustworthy Uncertainty?\\
+A Controlled Comparison on C-MAPSS and the Label-Ceiling Artifact}
+
+\author{\IEEEauthorblockN{Anonymous Authors}
+\IEEEauthorblockA{Paper under double-blind review}}
+
+\maketitle
+
+\begin{abstract}
+Remaining-useful-life (RUL) models for turbofan engines are usually ranked by point accuracy from a single training run. We ask whether the most accurate model also provides the most trustworthy uncertainty. On NASA C-MAPSS FD001 and FD003 we train an LSTM, a GRU, a 1D-CNN+LSTM and LightGBM under identical windows, engine-level splits, label cap and evaluation code, with five seeds for the neural models. Official-test RMSE lies between 14.14 and 14.90 cycles, and none of the 12 paired engine-level bootstrap comparisons separates two models, although three pairs differ on the validation engines also used for early stopping. Raw MC-Dropout 90\% intervals cover only 49--60\% of test engines. A constant conformal widening restores held-out validation coverage to 0.882--0.903, yet test coverage against raw labels remains 0.765--0.863. Scoring against capped labels raises it to 0.878--0.896: most of the shortfall comes from capping training labels at 125 cycles while test labels reach 145. The cap hits LightGBM hardest: its widened intervals cover only 3--12\% of the engines above the cap, and the same cap froze its upper quantile heads at the ceiling until we changed the boosting start value.
+\end{abstract}
+
+\begin{IEEEkeywords}
+remaining useful life, prognostics, C-MAPSS, uncertainty quantification, conformal prediction, MC dropout, quantile regression, benchmark evaluation
+\end{IEEEkeywords}
+
+\section{Introduction}
+Estimating the remaining useful life (RUL) of an aircraft engine from its sensor history is a central task of prognostics and health management. The NASA C-MAPSS run-to-failure simulations~\cite{saxena2008,frederick2007} are the most widely used benchmark for this task, and the literature built on them is dominated by a single question: which architecture achieves the lowest error on the official test set~\cite{zheng2017,li2018,ramasso2014}. Two habits of this literature limit what such rankings mean. First, most comparisons report one training run per model, so differences between architectures are rarely compared with the variation between seeds or between test engines. Second, a maintenance decision needs more than a point estimate: it needs an interval that covers the true RUL as often as it claims to.
+
+Almost every C-MAPSS study also trains on a \emph{capped} target, following the piecewise-linear label introduced for this benchmark~\cite{heimes2008}. The cap changes what a model can predict, and therefore what an interval can cover, but its effect on uncertainty evaluation is seldom isolated.
+
+This paper asks: \emph{under identical training and evaluation conditions, does the RUL model with the best point accuracy also give the most trustworthy uncertainty intervals, and how much of any apparent difference is caused by the label cap rather than by the model?} Our contributions are:
+\begin{enumerate}
+\item A controlled comparison of four model families on two subsets, with five seeds, engine-level bootstrap intervals and paired tests. No difference is resolved on the official test; the differences that appear on the validation engines do not replicate; and scoring against capped labels makes our numbers comparable with published results.
+\item A label-ceiling analysis of interval coverage. Re-scoring the official test against capped labels shows that the cap, not the architecture, explains most of the test under-coverage left after conformal calibration, and identifies the mechanism.
+\item A documented failure of gradient-boosted quantile regression caused by the cap, in which upper quantile heads froze at the ceiling, reproduced from saved models together with three candidate fixes.
+\item An attribution analysis with rank stability across models and seeds.
+\end{enumerate}
+Section~\ref{sec:related} reviews related work, Sections~\ref{sec:setup}--\ref{sec:methods} describe the data and methods, Section~\ref{sec:results} reports results and Section~\ref{sec:discussion} discusses limitations.
+
+\section{Related Work}\label{sec:related}
+
+\textbf{Deep RUL estimation on C-MAPSS.} Recurrent networks with a piecewise-linear target~\cite{heimes2008} were followed by convolutional regressors~\cite{babu2016}, LSTMs~\cite{zheng2017} and deep CNNs operating on raw normalized windows~\cite{li2018}; Ramasso and Saxena surveyed the many methods evaluated on these datasets~\cite{ramasso2014}. A recent comparison of classical, CNN and LSTM models applies one preprocessing pipeline to FD001 and FD003~\cite{samarth2026}, the same setting as ours, but reports a single seed and no statistical test. Most of this line of work optimizes point accuracy and does not attach intervals to the prediction.
+
+\textbf{Uncertainty for RUL.} MC Dropout approximates Bayesian predictive uncertainty by sampling stochastic forward passes~\cite{gal2016}. It has been used with CNNs on C-MAPSS together with metrics for the sharpness and reliability of probabilistic prognostics~\cite{depater2022}, and inside maintenance-planning pipelines~\cite{lee2023}. A benchmark of heteroscedastic networks, deep ensembles, MC Dropout and Bayesian networks on N-CMAPSS found accuracy close across methods and no method best in all situations~\cite{basora2023}, and LSTMs and hidden Markov models have been contrasted in how they represent uncertainty on C-MAPSS~\cite{salinas2024}. Quantile regression~\cite{koenker1978} gives intervals directly for tree models such as LightGBM~\cite{ke2017}.
+
+\textbf{Conformal prediction for RUL.} Conformal methods give finite-sample coverage under exchangeability~\cite{vovk2005,angelopoulos2021}, with variants for quantile regression~\cite{romano2019} and for non-exchangeable data~\cite{barber2023}. Javanmardi and H\"ullermeier conformalized a deep CNN and gradient boosting on C-MAPSS with split, normalized, non-exchangeable and quantile-based variants, calibrating at the engine level~\cite{javanmardi2023}. Robinson combined gradient boosting with asymmetric conformalized quantile regression under a cap of 125 cycles, shifting miscoverage away from late predictions~\cite{robinson2026}. Neither work isolates how the label cap itself affects coverage on the raw-label official test, which is the question of Section~\ref{sec:cap}.
+
+\textbf{Evaluation protocol and variance.} A factorial audit of C-MAPSS evaluation varied subset, cap, window, normalization, architecture and seed, and concluded that benchmark RMSE values are not directly comparable unless the protocol is reported in full~\cite{gupta2026}. More generally, seed and data-split variance can exceed the differences that benchmarks report~\cite{bouthillier2021}. These studies concern point accuracy; we extend the same concern to interval coverage.
+
+\textbf{Attribution.} Permutation importance~\cite{breiman2001} and occlusion~\cite{zeiler2014} are model-agnostic, but permutation can force the model to extrapolate to unrealistic inputs~\cite{hooker2021}. Explainable RUL models on C-MAPSS usually report attributions for one trained model~\cite{youness2023}; we report their stability across seeds and architectures.
+
+Table~\ref{tab:lit} summarizes the closest work.
+
+\begin{table}[t]
+\caption{Closest related work. UQ = uncertainty quantification; n.r. = not reported.}
+\label{tab:lit}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}llll@{}}
+\toprule
+Work & Models & UQ & Cap effect on coverage \\
+\midrule
+\cite{zheng2017} & LSTM & none & --- \\
+\cite{li2018} & DCNN & none & --- \\
+\cite{depater2022} & CNN & MC Dropout & n.r. \\
+\cite{javanmardi2023} & DCNN, GB & conformal (5 variants) & n.r. \\
+\cite{robinson2026} & GBR & asymmetric CQR & n.r. \\
+\cite{samarth2026} & Ridge, XGB, CNN, LSTM & none & --- \\
+\cite{gupta2026} & MLP, TCN, LSTM & none & point accuracy only \\
+This work & LSTM, GRU, CNN-LSTM, LGBM & MCD, QR, conformal & capped vs.\ raw \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\section{Data and Problem Setup}\label{sec:setup}
+\textbf{Data.} We use C-MAPSS FD001 (one operating condition, high-pressure compressor fault) and FD003 (one condition, compressor and fan faults, with no per-engine fault labels)~\cite{saxena2008}. Each subset has 100 training and 100 test engines. Sensors with standard deviation below $10^{-6}$ are removed, leaving 18 features for FD001 and 19 for FD003 (three operating settings plus sensors).
+
+\textbf{Label.} For engine $u$ at cycle $t$, $y_{u,t}=\min(T_u-t,\,125)$, where $T_u$ is the failure cycle. The cap is reached often: 30.3\% of FD001 and 43.6\% of FD003 training windows (28.9\% and 39.4\% of validation windows) sit exactly at 125.
+
+\textbf{Splits and leakage control.} Training engines are split 80/20 by engine (seed 42); scalers are fitted on training engines only, and assertions forbid row-level splits. Inputs are 30-cycle windows: 14,241/3,490 training/validation windows for FD001 and 17,692/4,128 for FD003. The \emph{official test} uses the last window of each of the 100 test engines, scored against the official raw RUL, which reaches 145; 11 FD001 and 15 FD003 test engines lie above the cap. Raw labels are our primary test metric; a capped-label version is reported for diagnosis and for comparison with published work.
+
+\begin{figure}[t]
+\centering
+\resizebox{\columnwidth}{!}{%
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners=2pt, align=center, font=\footnotesize, minimum height=7mm, inner sep=3pt},
+  arr/.style={-{Stealth[length=2mm]}, thick}]
+\node[box] (data) {C-MAPSS\\FD001, FD003};
+\node[box, right=4mm of data] (split) {Engine-level\\80/20 split};
+\node[box, right=4mm of split] (win) {30-cycle windows\\cap 125};
+\node[box, right=4mm of win] (mod) {LSTM, GRU, CNN-LSTM ($\times$5 seeds)\\LightGBM};
+\node[box, below=7mm of mod.south west, anchor=north west, xshift=-30mm] (pt) {Point\\prediction};
+\node[box, right=4mm of pt] (raw) {Raw interval\\MCD / quantiles};
+\node[box, right=4mm of raw] (cp) {Conformal\\widening $q$};
+\node[box, left=4mm of pt] (att) {Permutation\\importance, occlusion};
+\node[box, below=6mm of pt] (ax1) {Axis 1: RMSE, NASA score,\\paired engine bootstrap};
+\node[box, below=6mm of cp] (ax2) {Axis 2: coverage, width on\\val held-out / test raw / test capped};
+\draw[arr] (data) -- (split); \draw[arr] (split) -- (win); \draw[arr] (win) -- (mod);
+\draw[arr] (mod.south) -- ++(0,-3mm) -| (pt.north);
+\draw[arr] (mod.south) -- ++(0,-3mm) -| (raw.north);
+\draw[arr] (mod.south) -- ++(0,-3mm) -| (att.north);
+\draw[arr] (raw) -- (cp);
+\draw[arr] (pt) -- (ax1); \draw[arr] (cp) -- (ax2);
+\end{tikzpicture}}
+\caption{Evaluation design. All four models share windows, split, cap, seeds and evaluation code.}
+\label{fig:design}
+\end{figure}
+
+\section{Methods}\label{sec:methods}
+\subsection{Models and training}
+The LSTM~\cite{hochreiter1997} and GRU~\cite{cho2014} have two layers of 64 units; the 1D-CNN+LSTM has 32 convolutional channels (kernel 3) followed by one LSTM layer of 64 units; all use dropout 0.2 (56,897, 43,201 and 28,961 parameters for 18 features). Neural models are trained on $y/125$ with Adam (learning rate $10^{-3}$, weight decay $10^{-5}$), batch 128, at most 40 epochs, gradient clipping 1.0, learning-rate halving on plateau and early stopping (patience 6) with best-state restore, for seeds 42--46. LightGBM~\cite{ke2017} uses 500 trees with early stopping (30 rounds), learning rate 0.05 and depth 6, on seven summary statistics per feature (mean, standard deviation, minimum, maximum, slope, last value, change); it is deterministic, so its five seed runs coincide. The engineered inputs of LightGBM are the only deviation from identical conditions. All hyperparameters are shared and untuned per model.
+
+\subsection{Accuracy metrics and statistics}
+We report RMSE and the asymmetric NASA score $S=\sum_i \big[(e^{-d_i/13}-1)\mathbb{1}[d_i<0]+(e^{d_i/10}-1)\mathbb{1}[d_i\ge0]\big]$ with $d_i=\hat y_i-y_i$. Intervals come from 2,000 engine-level bootstrap resamples~\cite{efron1979}: each resample draws the test (or validation) engines with replacement, one draw shared by every model and seed; within a resample, each seed's RMSE is computed over the drawn engines (validation windows pooled per engine) and the five per-seed values are averaged. The 2.5th and 97.5th percentiles give the interval. A paired comparison takes the difference of these seed-averaged RMSEs under the same draw, for all six pairs per subset, so the intervals reflect engine sampling for the five trained models; the spread between seeds is reported separately as a standard deviation. No multiplicity correction is applied; because no uncorrected test interval excludes zero, a correction could only widen the intervals and cannot change the conclusion.
+
+\subsection{Uncertainty and conformal widening}
+Neural intervals use MC Dropout~\cite{gal2016} with 50 stochastic passes (only dropout layers active), mean $\pm z\cdot$std. LightGBM intervals use quantile heads~\cite{koenker1978} at $\alpha\in\{0.025,\dots,0.975\}$. Coverage is $\mathrm{PICP}=\frac1n\sum_i\mathbb{1}[lo_i\le y_i\le hi_i]$ and width $\mathrm{MPIW}=\frac1n\sum_i(hi_i-lo_i)$, at nominal 0.90. For conformal widening~\cite{vovk2005,angelopoulos2021}, the conformity score of a calibration window is $s_i=\max(lo_i-y_i,\,y_i-hi_i)$, and $q$ is the $\lceil (n+1)\,0.9\rceil$-th smallest of the $n$ scores; the interval becomes $[lo-q,\,hi+q]$. Calibration uses all windows of a random half of the 20 validation engines and is evaluated on the other half and on the official test, over 20 random engine-level splits that are identical for all models and seeds.
+
+Validation coverage is counted per window over the whole engine life, whereas test coverage is counted per engine at one truncation point. As a diagnostic for this difference we also report held-out validation coverage with every engine weighted equally, i.e.\ the mean over held-out engines of each engine's window coverage.
+
+\subsection{A cap-induced quantile failure}
+With 30.3\% of FD001 training labels equal to 125, LightGBM's default start value for the upper quantile heads ($\alpha=0.9, 0.95, 0.975$) is the cap itself. Refitting these heads from the default start reproduces the failure: each stops at iteration 1 and predicts exactly 125 for every validation window. On FD001 (seed 42) we compared three fixes: (A) start boosting from zero, (B) start from the point model's predictions, and (C) add a validation-residual quantile to the point prediction. Among the fixes not fitted to validation data, A had the lowest validation pinball loss (2.11 versus 2.51 for B at $\alpha=0.9$; 1.42 versus 1.87 at $\alpha=0.95$), and B stopped after 67--77 trees. C attains 2.10 and 1.27, but its quantile is estimated on the validation set itself, so these values are in-sample and were not used for selection. A was adopted and all LightGBM runs were retrained; their upper heads now stop after 145--190 iterations. All interval numbers from before the fix were discarded.
+
+\subsection{Attribution}
+Permutation importance~\cite{breiman2001} moves whole 30-step traces between validation windows (10 repeats, identical permutations across models) and reports the RMSE increase, averaged over seeds. Rank agreement between models and between seeds is measured by Kendall's $\tau$~\cite{kendall1938} and top-5 overlap.
+
+\section{Results}\label{sec:results}
+
+\subsection{Accuracy}
+Table~\ref{tab:acc} reports accuracy. On the official test, RMSE spans 14.18--14.90 on FD001 and 14.14--14.58 on FD003. All 12 paired 95\% intervals of the RMSE difference include zero (Table~\ref{tab:pairs}); the largest gaps are 0.69 (FD001) and 0.43 (FD003) cycles, and scoring against capped labels again separates no pair. We therefore name no accuracy winner. This is a statement about resolution, not equivalence: with 100 test engines, differences of this size cannot be separated, and smaller true differences cannot be ruled out. On the 20 validation engines, three pairs are separated: the GRU beats the LSTM on FD001 (difference 0.38 [0.16, 0.60]) and the CNN-LSTM beats the LSTM (0.76 [0.41, 1.08]) and the GRU (0.53 [0.01, 1.05]) on FD003. None of these differences survives on the official test, and the validation engines also served for early stopping, so a ranking read from validation alone would have been misleading.
+
+\begin{table*}[t]
+\caption{Accuracy (RMSE in cycles). Validation: capped labels, 20 held-out engines. Test: 100 official engines. Mean $\pm$ s.d.\ over 5 seeds (LightGBM is deterministic); 95\% engine-bootstrap intervals. NASA score on raw test labels.}
+\label{tab:acc}
+\centering
+\footnotesize
+\begin{tabular}{@{}llcccccc@{}}
+\toprule
+Subset & Model & Val RMSE & Test RMSE (raw) & 95\% CI & Test RMSE (capped) & 95\% CI & NASA score \\
+\midrule
+\multirow{4}{*}{FD001} & CNN-LSTM & 12.00$\pm$0.24 & 14.90$\pm$0.31 & [12.54, 17.12] & 13.61$\pm$0.48 & [11.45, 15.83] & 392.8 \\
+ & GRU & 11.83$\pm$0.07 & 14.83$\pm$0.33 & [12.45, 17.02] & 13.54$\pm$0.46 & [11.34, 15.76] & 361.1 \\
+ & LightGBM & 12.44 & 14.18 & [11.72, 16.60] & 12.87 & [10.46, 15.27] & 309.6 \\
+ & LSTM & 12.22$\pm$0.34 & 14.82$\pm$0.22 & [12.59, 16.91] & 13.50$\pm$0.28 & [11.39, 15.66] & 361.2 \\
+\midrule
+\multirow{4}{*}{FD003} & CNN-LSTM & 11.18$\pm$0.17 & 14.14$\pm$0.36 & [11.99, 16.37] & 12.35$\pm$0.36 & [10.09, 14.67] & 351.9 \\
+ & GRU & 11.72$\pm$0.18 & 14.20$\pm$0.18 & [11.87, 16.49] & 12.42$\pm$0.16 & [10.07, 14.84] & 335.9 \\
+ & LightGBM & 10.98 & 14.16 & [11.91, 16.56] & 12.45 & [10.07, 14.89] & 372.0 \\
+ & LSTM & 11.95$\pm$0.50 & 14.58$\pm$0.69 & [12.45, 16.68] & 12.77$\pm$0.59 & [10.61, 14.97] & 347.3 \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table}[t]
+\caption{Paired differences in official-test RMSE (first model minus second, raw labels), mean [95\% CI] in cycles.}
+\label{tab:pairs}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Pair & FD001 & FD003 \\
+\midrule
+LSTM -- GRU & $-$0.02 [$-$0.54, 0.53] & 0.40 [$-$0.32, 1.08] \\
+LSTM -- CNN-LSTM & $-$0.08 [$-$0.54, 0.38] & 0.43 [$-$0.38, 1.29] \\
+LSTM -- LightGBM & 0.61 [$-$1.06, 2.39] & 0.38 [$-$2.13, 2.63] \\
+GRU -- CNN-LSTM & $-$0.06 [$-$0.57, 0.47] & 0.04 [$-$0.87, 1.02] \\
+GRU -- LightGBM & 0.63 [$-$1.10, 2.38] & $-$0.02 [$-$2.52, 2.44] \\
+CNN-LSTM -- LightGBM & 0.69 [$-$1.03, 2.45] & $-$0.06 [$-$2.36, 2.12] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Errors share their structure across models. The seed-averaged mean signed error on the official test is +0.4 to +2.6 cycles for engines with true RUL below 30, +6.7 to +10.1 at 50--100 (bucket RMSE 15.3--18.7), $-$3.4 to +1.5 at 100--125, and $-$18.8 to $-$21.7 above the cap, where predictions cannot reach the label. Validation residuals are centred within 0.6 cycles of zero with standard deviations of 11.0--12.4 cycles. The models also fail on the same engines: of each model's ten worst test engines, 7 (FD001) and 5 (FD003) are shared by all four models, and the hardest validation engine is the same for all four in both subsets.
+
+\subsection{Comparison with published results}
+Table~\ref{tab:sota} places our results among published C-MAPSS numbers. The comparison is indicative only: the studies differ in cap, window, preprocessing, number of runs and whether test labels are capped, and such protocol differences are known to move RMSE~\cite{gupta2026}. Against raw labels, our models improve on the original LSTM baseline~\cite{zheng2017}, are close to a recent single-seed LSTM on the same two subsets~\cite{samarth2026}, and trail the deep CNN of~\cite{li2018} and the gradient-boosting pipeline of~\cite{robinson2026}. Against capped labels, our RMSE falls to 12.87--13.61 on FD001 and 12.35--12.77 on FD003, which is level with the deep CNN on FD003 (12.64) and with the gradient-boosting pipeline on FD001 (13.26), and below the latter on FD003 (13.73); we have not confirmed which convention each published study used. The comparison with~\cite{robinson2026} also covers uncertainty: their asymmetric CQR intervals reach 0.92 (FD001) and 0.88 (FD003) coverage, against our 0.765--0.863 on raw and 0.878--0.896 on capped labels (Table~\ref{tab:cov}).
+
+\begin{table}[t]
+\caption{Published C-MAPSS results (RMSE, cycles). Ours: raw test labels, with capped labels in parentheses. Protocols differ; see text.}
+\label{tab:sota}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{@{}lccl@{}}
+\toprule
+Method & FD001 & FD003 & Protocol notes \\
+\midrule
+LSTM~\cite{zheng2017} (2017) & 16.14 & 16.18 & as reported in~\cite{robinson2026} \\
+DCNN~\cite{li2018} (2018) & 12.61 & 12.64 & as reported in~\cite{robinson2026} \\
+LSTM~\cite{samarth2026} (2026) & 14.93 & 14.20 & cap 130, one seed \\
+XGBoost~\cite{samarth2026} (2026) & --- & 13.36 & engineered features \\
+GBR + CQR~\cite{robinson2026} (2026) & 13.26 & 13.73 & cap 125, 90\% intervals \\
+\midrule
+Ours, LSTM & 14.82 (13.50) & 14.58 (12.77) & \multirow{4}{*}{\shortstack[l]{cap 125, 5 seeds,\\shared recipe}} \\
+Ours, GRU & 14.83 (13.54) & 14.20 (12.42) &  \\
+Ours, CNN-LSTM & 14.90 (13.61) & 14.14 (12.35) &  \\
+Ours, LightGBM & 14.18 (12.87) & 14.16 (12.45) &  \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Uncertainty before calibration}
+Raw 90\% intervals are overconfident. MC-Dropout intervals cover 62--67\% of validation windows and 49--60\% of test engines; LightGBM's quantile intervals cover 0.567 (FD001) and 0.537 (FD003) of validation windows and 0.69--0.71 of test engines. The two families fail in opposite parts of engine life (Table~\ref{tab:rawb}): the neural intervals cover only 0.34--0.42 of mid-life windows (true RUL 30--100) but 0.71--0.85 on the plateau, while LightGBM covers 0.77--0.80 in mid-life but only 0.31--0.35 on the plateau.
+
+\begin{table}[t]
+\caption{Raw (uncalibrated) 90\% coverage on validation windows by true RUL, mean over seeds.}
+\label{tab:rawb}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+ & \multicolumn{3}{c}{FD001} & \multicolumn{3}{c}{FD003} \\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+Model & $<$30 & 30--100 & $\ge$100 & $<$30 & 30--100 & $\ge$100 \\
+\midrule
+LSTM & 0.62 & 0.40 & 0.85 & 0.97 & 0.35 & 0.73 \\
+GRU & 0.80 & 0.37 & 0.80 & 0.98 & 0.34 & 0.71 \\
+CNN-LSTM & 0.74 & 0.42 & 0.84 & 0.96 & 0.41 & 0.75 \\
+LightGBM & 0.65 & 0.77 & 0.35 & 0.75 & 0.80 & 0.31 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Conformal calibration}
+Conformal widening adds $q=$ 9.3--14.3 cycles to the neural intervals but only 4.3 (FD001) and 2.8 (FD003) to LightGBM's, and restores held-out validation coverage to 0.882--0.903 for every model (Table~\ref{tab:cov}). Weighting every held-out engine equally, as each test engine is weighted, gives 0.869--0.896. On the official test with raw labels, coverage is 0.829--0.863 for the neural models but 0.803 (FD001) and 0.765 (FD003) for LightGBM. Mean test widths are 41.3--44.7 cycles for the neural models and 37.0 (FD001) and 34.2 (FD003) for LightGBM. Near end of life (true RUL $<$30; 25 FD001 and 20 FD003 test engines), the neural intervals are 28.1--33.3 cycles wide on FD001 and 54.2--55.6 on FD003 and cover 0.98--1.00 of these engines, while LightGBM's are 18.2 and 15.3 cycles wide with 0.924 and 0.945 coverage. With 100 test engines, the binomial standard error of a coverage near 0.85 is about 0.036.
+
+\begin{table}[t]
+\caption{90\% intervals after conformal widening: mean widening $q$ (cycles) and coverage on held-out validation windows, on the official test against raw and capped labels, and on the test engines whose true RUL exceeds the cap.}
+\label{tab:cov}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+Subset & Model & $q$ & Val & Test raw & Test capped & Above cap \\
+\midrule
+\multirow{4}{*}{FD001} & CNN-LSTM & 9.3 & 0.893 & 0.863 & 0.890 & 0.69 \\
+ & GRU & 10.5 & 0.891 & 0.852 & 0.881 & 0.68 \\
+ & LightGBM & 4.3 & 0.896 & 0.803 & 0.892 & 0.12 \\
+ & LSTM & 9.4 & 0.889 & 0.863 & 0.892 & 0.73 \\
+\midrule
+\multirow{4}{*}{FD003} & CNN-LSTM & 12.3 & 0.899 & 0.829 & 0.878 & 0.58 \\
+ & GRU & 14.3 & 0.903 & 0.851 & 0.896 & 0.57 \\
+ & LightGBM & 2.8 & 0.882 & 0.765 & 0.880 & 0.03 \\
+ & LSTM & 13.9 & 0.900 & 0.840 & 0.880 & 0.58 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The label-ceiling artifact}\label{sec:cap}
+No model trained on capped labels can predict a RUL above 125, and the calibration windows never show a label above it. As a post-hoc diagnostic, used to explain and not to tune, we re-scored the test set against capped labels (Table~\ref{tab:cov}). Coverage rises to 0.878--0.896 for every combination, the same range as the engine-weighted validation coverage, so most of the raw-label shortfall is a label-ceiling artifact. The mechanism is visible in the last column of Table~\ref{tab:cov}: the widened neural intervals reach 150.1--159.6 cycles and cover 0.57--0.73 of the engines above the cap, whereas LightGBM's never exceed 134.1 (FD001) and 131.0 (FD003) cycles and cover only 0.12 and 0.03 of them. This also explains why LightGBM, level with the neural models on validation, has the lowest raw-label test coverage. Raw labels remain the primary metric.
+
+\subsection{Attribution}
+Sensors s11 (HPC outlet static pressure), s9 (physical core speed), s12 (fuel-flow ratio) and s7 (HPC outlet total pressure) dominate the neural models: each has at least three of the four in its top five, in both subsets. LightGBM has two of them in its FD001 top five and three in FD003, ranks s3 second (FD001) and fourth (FD003), which no neural model does, and gives s11 an importance of 8.5 on FD003 against 3.4--4.0 for the neural models, plausibly an effect of its engineered features. No operating setting enters any top five. Table~\ref{tab:stab} shows that LightGBM's rankings agree less with the neural models than the neural models agree with one another, and that the LSTM is the least stable across seeds. Importances were computed on validation engines also used for early stopping, so they are descriptive.
+
+\begin{table}[t]
+\caption{Rank stability of permutation importance (Kendall $\tau$; across seeds: $\tau$ / top-5 overlap).}
+\label{tab:stab}
+\centering
+\footnotesize
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Comparison & FD001 & FD003 \\
+\midrule
+GRU vs.\ LSTM & 0.90 & 0.80 \\
+Neural vs.\ neural & 0.86--0.90 & 0.71--0.81 \\
+LightGBM vs.\ neural & 0.46--0.56 & 0.56--0.71 \\
+Across seeds, LSTM & 0.652 / 0.70 & 0.743 / 0.74 \\
+Across seeds, GRU & 0.822 / 0.72 & 0.813 / 0.92 \\
+Across seeds, CNN-LSTM & 0.807 / 0.82 & 0.869 / 0.92 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Answer to the research question}
+Because no model is distinguishable on accuracy, there is no ``most accurate model'' whose uncertainty could be checked. The differences that do appear are on the uncertainty axis: before calibration the two model families fail in opposite parts of engine life, and after identical conformal widening LightGBM gives the narrowest intervals but the lowest raw-label test coverage. Both are largely explained by the cap, and with capped scoring all models sit near nominal coverage. In this setting, interval quality depends more on calibration and label definition than on the choice of architecture. Width differences were not tested statistically.
+
+\section{Discussion and Limitations}\label{sec:discussion}
+\textbf{Implications for practice.} Studies that cap RUL should report test metrics against both capped and raw labels, check upper quantile heads for collapse at the ceiling, and report paired-difference intervals across seeds before ranking models; rankings read from the early-stopping engines can mislead.
+
+\textbf{Limitations.} C-MAPSS is simulated, and we use only the two single-condition subsets. All models share one untuned recipe, so the null result applies to that recipe, not to separately optimized models. With 100 test engines, resolution is limited, and the end-of-life subgroups have 25 and 20 engines. The validation engines served both early stopping and calibration, and calibration rests on 10 engines per split, so the official test is the only independent check. Validation coverage pools correlated windows; the engine-weighted diagnostic lowers it by at most 0.017, so the change of unit explains little of the test shortfall. A single constant $q$ cannot equalize coverage between the plateau and end of life; conformalized quantile regression~\cite{romano2019} or non-exchangeable variants~\cite{barber2023} are natural next steps. The capped-label diagnostic uses test labels, so it is explanatory only. Permutation and mean-replacement occlusion can create off-distribution inputs~\cite{hooker2021}. Because the sensor-to-component mapping has not been reviewed by a domain expert, we make no component- or fault-level claims. The models are not certified for maintenance decisions.
+
+\textbf{Reproducibility.} All settings are in one configuration file; every reported number is produced by a script from saved predictions and stored with the run outputs; same-seed runs reproduce identical training logs. Code and result files will be made available after the review period.
+
+\section{Conclusion}
+Under identical conditions on C-MAPSS FD001 and FD003, four RUL model families are statistically indistinguishable on accuracy, so a ranking by accuracy alone would be unsupported, and the differences visible on validation engines do not carry over to the official test. Raw intervals from both MC Dropout and quantile regression are overconfident, in opposite parts of engine life; conformal widening fixes held-out validation coverage, and most of the remaining test shortfall disappears once the label cap is respected. The cap also caused a silent failure of gradient-boosted quantile regression. Future work will test conformalized quantile regression, nested calibration splits, the multi-condition subsets FD002 and FD004, and per-model tuning.
+
+\begin{thebibliography}{99}
+\bibitem{saxena2008} A. Saxena, K. Goebel, D. Simon, and N. Eklund, ``Damage propagation modeling for aircraft engine run-to-failure simulation,'' in \emph{Proc. Int. Conf. Prognostics and Health Management (PHM)}, 2008.
+\bibitem{frederick2007} D. K. Frederick, J. A. DeCastro, and J. S. Litt, ``User's guide for the Commercial Modular Aero-Propulsion System Simulation (C-MAPSS),'' NASA, Tech. Memo. NASA/TM-2007-215026, 2007.
+\bibitem{zheng2017} S. Zheng, K. Ristovski, A. Farahat, and C. Gupta, ``Long short-term memory network for remaining useful life estimation,'' in \emph{Proc. IEEE Int. Conf. Prognostics and Health Management (ICPHM)}, 2017, pp. 88--95.
+\bibitem{li2018} X. Li, Q. Ding, and J.-Q. Sun, ``Remaining useful life estimation in prognostics using deep convolution neural networks,'' \emph{Reliab. Eng. Syst. Saf.}, vol. 172, pp. 1--11, 2018.
+\bibitem{ramasso2014} E. Ramasso and A. Saxena, ``Performance benchmarking and analysis of prognostic methods for CMAPSS datasets,'' \emph{Int. J. Prognostics Health Manag.}, vol. 5, no. 2, 2014.
+\bibitem{heimes2008} F. O. Heimes, ``Recurrent neural networks for remaining useful life estimation,'' in \emph{Proc. Int. Conf. Prognostics and Health Management (PHM)}, 2008.
+\bibitem{babu2016} G. S. Babu, P. Zhao, and X.-L. Li, ``Deep convolutional neural network based regression approach for estimation of remaining useful life,'' in \emph{Proc. DASFAA}, LNCS 9642, 2016, pp. 214--228.
+\bibitem{samarth2026} G. Samarthkumar, G. Astitva, and K. Sumit, ``Remaining useful life estimation for turbofan engines: A comparative study of classical, CNN, and LSTM approaches,'' arXiv:2604.27234, 2026.
+\bibitem{gal2016} Y. Gal and Z. Ghahramani, ``Dropout as a Bayesian approximation: Representing model uncertainty in deep learning,'' in \emph{Proc. ICML}, 2016, pp. 1050--1059.
+\bibitem{depater2022} I. de Pater and M. Mitici, ``Novel metrics to evaluate probabilistic remaining useful life prognostics with applications to turbofan engines,'' in \emph{Proc. Eur. Conf. PHM Society}, vol. 7, 2022, pp. 96--109.
+\bibitem{lee2023} J. Lee and M. Mitici, ``Deep reinforcement learning for predictive aircraft maintenance using probabilistic remaining-useful-life prognostics,'' \emph{Reliab. Eng. Syst. Saf.}, vol. 230, Art. no. 108908, 2023.
+\bibitem{basora2023} L. Basora, A. Viens, M. Arias Chao, and X. Olive, ``A benchmark on uncertainty quantification for deep learning prognostics,'' arXiv:2302.04730, 2023.
+\bibitem{salinas2024} M. Salinas-Camus and N. Eleftheroglou, ``Uncertainty in aircraft turbofan engine prognostics on the C-MAPSS dataset,'' in \emph{Proc. Eur. Conf. PHM Society}, vol. 8, no. 1, 2024.
+\bibitem{koenker1978} R. Koenker and G. Bassett, ``Regression quantiles,'' \emph{Econometrica}, vol. 46, no. 1, pp. 33--50, 1978.
+\bibitem{ke2017} G. Ke \emph{et al.}, ``LightGBM: A highly efficient gradient boosting decision tree,'' in \emph{Proc. NeurIPS}, 2017.
+\bibitem{vovk2005} V. Vovk, A. Gammerman, and G. Shafer, \emph{Algorithmic Learning in a Random World}. New York, NY, USA: Springer, 2005.
+\bibitem{angelopoulos2021} A. N. Angelopoulos and S. Bates, ``A gentle introduction to conformal prediction and distribution-free uncertainty quantification,'' arXiv:2107.07511, 2021.
+\bibitem{romano2019} Y. Romano, E. Patterson, and E. Cand\`es, ``Conformalized quantile regression,'' in \emph{Proc. NeurIPS}, 2019.
+\bibitem{barber2023} R. F. Barber, E. J. Cand\`es, A. Ramdas, and R. J. Tibshirani, ``Conformal prediction beyond exchangeability,'' \emph{Ann. Statist.}, vol. 51, no. 2, 2023.
+\bibitem{javanmardi2023} A. Javanmardi and E. H\"ullermeier, ``Conformal prediction intervals for remaining useful lifetime estimation,'' \emph{Int. J. Prognostics Health Manag.}, vol. 14, no. 2, 2023, doi: 10.36001/ijphm.2023.v14i2.3417.
+\bibitem{robinson2026} C. D. Robinson, ``Remaining useful life estimation for aircraft engines with risk-aware prediction intervals via conformalized quantile regression,'' \emph{Int. J. Prognostics Health Manag.}, vol. 17, no. 1, 2026, doi: 10.36001/IJPHM.2026.v17i1.4724.
+\bibitem{gupta2026} A. Gupta, ``Auditing operating-condition normalization in C-MAPSS remaining useful life evaluation,'' engrXiv preprint, 2026, doi: 10.31224/8145.
+\bibitem{bouthillier2021} X. Bouthillier \emph{et al.}, ``Accounting for variance in machine learning benchmarks,'' in \emph{Proc. MLSys}, 2021.
+\bibitem{breiman2001} L. Breiman, ``Random forests,'' \emph{Mach. Learn.}, vol. 45, no. 1, pp. 5--32, 2001.
+\bibitem{zeiler2014} M. D. Zeiler and R. Fergus, ``Visualizing and understanding convolutional networks,'' in \emph{Proc. ECCV}, 2014, pp. 818--833.
+\bibitem{hooker2021} G. Hooker, L. Mentch, and S. Zhou, ``Unrestricted permutation forces extrapolation: Variable importance requires at least one more model, or there is no free variable importance,'' \emph{Stat. Comput.}, vol. 31, 2021.
+\bibitem{youness2023} G. Youness and A. Aalah, ``An explainable artificial intelligence approach for remaining useful life prediction,'' \emph{Aerospace}, vol. 10, no. 5, Art. no. 474, 2023.
+\bibitem{hochreiter1997} S. Hochreiter and J. Schmidhuber, ``Long short-term memory,'' \emph{Neural Comput.}, vol. 9, no. 8, pp. 1735--1780, 1997.
+\bibitem{cho2014} K. Cho \emph{et al.}, ``Learning phrase representations using RNN encoder-decoder for statistical machine translation,'' in \emph{Proc. EMNLP}, 2014, pp. 1724--1734.
+\bibitem{efron1979} B. Efron, ``Bootstrap methods: Another look at the jackknife,'' \emph{Ann. Statist.}, vol. 7, no. 1, pp. 1--26, 1979.
+\bibitem{kendall1938} M. G. Kendall, ``A new measure of rank correlation,'' \emph{Biometrika}, vol. 30, no. 1/2, pp. 81--93, 1938.
+\end{thebibliography}
+
+\end{document}

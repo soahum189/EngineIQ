@@ -1,0 +1,23 @@
+# Engineering-judgment mapping from C-MAPSS sensors to engine components.
+# NOT an official NASA mapping. Source for sensor meanings: Saxena et al. 2008, Table 2.
+# Confidence: high = the sensor sits directly on that component; medium = indirect; low = weakest guess.
+sensors:
+  s2:  {component: LPC,          confidence: high,   why: "T24, total temperature at LPC outlet"}
+  s3:  {component: HPC,          confidence: high,   why: "T30, total temperature at HPC outlet"}
+  s4:  {component: LPT,          confidence: high,   why: "T50, total temperature at LPT outlet"}
+  s6:  {component: Fan,          confidence: low,    why: "P15, total pressure in bypass duct; fan-stream quantity, indirect"}
+  s7:  {component: HPC,          confidence: high,   why: "P30, total pressure at HPC outlet"}
+  s8:  {component: Fan,          confidence: high,   why: "Nf, physical fan speed"}
+  s9:  {component: Core,         confidence: medium, why: "Nc, physical core speed; reflects the whole core spool, not one component"}
+  s10: {component: Engine_level, confidence: low,    why: "epr, engine pressure ratio P50/P2; whole-engine ratio, not one component"}
+  s11: {component: HPC,          confidence: high,   why: "Ps30, static pressure at HPC outlet"}
+  s12: {component: Combustor,    confidence: low,    why: "phi, fuel flow to Ps30 ratio; fuel-side quantity, linked to HPC output too"}
+  s13: {component: Fan,          confidence: medium, why: "NRf, corrected fan speed"}
+  s14: {component: Core,         confidence: medium, why: "NRc, corrected core speed"}
+  s15: {component: Fan,          confidence: low,    why: "BPR, bypass ratio; depends on fan and core flow together"}
+  s17: {component: Combustor,    confidence: low,    why: "htBleed, bleed enthalpy; weak link to one component"}
+  s20: {component: Cooling,      confidence: medium, why: "W31, HPT coolant bleed"}
+  s21: {component: Cooling,      confidence: medium, why: "W32, LPT coolant bleed"}
+# Left unmapped on purpose: s1, s5, s16, s18, s19 (flat in both datasets, no signal to attribute).
+# s10 is flat in FD001 but varies in FD003, so it is mapped (Engine_level) for FD003 use.
+operating_settings: [op1, op2, op3]  # model inputs, deliberately outside this map

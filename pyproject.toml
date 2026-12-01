@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "engineiq"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+  "numpy",
+  "pandas",
+  "scipy",
+  "scikit-learn",
+  "pyyaml",
+  "pydantic>=2",
+  "joblib",
+  "matplotlib",
+  "torch",
+  "lightgbm",
+  # service and dashboard (Phase 7b); earlier installed by hand on Windows
+  "fastapi",
+  "uvicorn",
+  "httpx",
+  "streamlit",
+  "requests",
+  # RAG knowledge base (Phase 8)
+  "pymupdf",
+  "rank_bm25",
+  # RAG retrieval (Phase 9): exact dense search and the embedding model wrapper
+  "faiss-cpu",
+  "sentence-transformers",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "pytest-cov", "ruff", "mypy", "pandas-stubs", "types-PyYAML"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+
+[tool.mypy]
+ignore_missing_imports = true
+check_untyped_defs = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

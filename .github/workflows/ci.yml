@@ -1,0 +1,20 @@
+# EngineIQ CI (written 2026-11-10; not yet run on GitHub: the repo is not set up).
+# Runs the tests that need neither the raw data nor the trained models (both are not committed).
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install (CPU-only PyTorch)
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]" --extra-index-url https://download.pytorch.org/whl/cpu
+      - name: Lint (RAG and evaluation code)
+        run: ruff check src/engineiq/rag src/engineiq/evaluation/three_axis.py tasks.py tests/unit/test_rag_*.py tests/unit/test_phase12.py
+      - name: Tests without data or models
+        run: pytest -q tests/unit/test_rag_phase8.py tests/unit/test_rag_phase9.py tests/unit/test_rag_phase10.py tests/unit/test_rag_phase11.py tests/unit/test_phase12.py
