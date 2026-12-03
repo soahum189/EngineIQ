@@ -11,7 +11,6 @@ import numpy as np
 import pandas as pd
 
 from engineiq.config import load_settings
-from engineiq.evaluation.run_uncertainty import interval_metrics
 
 MODELS = ["lstm", "gru", "cnn_lstm", "lightgbm"]
 N_REPEATS = 20  # random engine splits of the validation set (calibration half / held-out half)
@@ -26,6 +25,8 @@ def conformal_q(lo: np.ndarray, hi: np.ndarray, y: np.ndarray, level: float) -> 
 
 
 def main() -> None:
+    from engineiq.evaluation.run_uncertainty import interval_metrics
+
     cfg = load_settings()
     levels = [float(x) for x in cfg.uncertainty["levels"]]
     out = Path(cfg.paths.results) / "phase6"

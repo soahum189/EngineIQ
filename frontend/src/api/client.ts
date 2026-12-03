@@ -2,7 +2,10 @@ import { type ZodType } from 'zod';
 
 export const API_BASE =
   import.meta.env.VITE_API_BASE ||
-  (typeof window !== 'undefined' && window.location.port === '8000' ? '' : 'http://127.0.0.1:8000');
+  (import.meta.env.MODE === 'test' ||
+  (typeof window !== 'undefined' && window.location.port === '5173')
+    ? 'http://127.0.0.1:8000'
+    : '');
 
 export class ApiError extends Error {
   status: number;

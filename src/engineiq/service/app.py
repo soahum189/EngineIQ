@@ -16,16 +16,13 @@ from typing import Literal
 import numpy as np
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from engineiq.config import load_settings
-from engineiq.data.prepare import prepare_dataset
-from engineiq.evaluation.attribution import occlusion
 from engineiq.evaluation.conformal import conformal_q
 from engineiq.evaluation.health import classify
-from engineiq.evaluation.run_attribution import _kind, _predictor
 
 Dataset = Literal["FD001", "FD003"]
 ModelName = Literal["lstm", "gru", "cnn_lstm", "lightgbm"]
@@ -133,6 +130,10 @@ class ExplainResponse(PredictResponse):
     disclaimer: str
 
 
+def _kind(feat: str) -> str:
+    return "operating_setting" if feat.startswith("op") else "sensor"
+
+
 @lru_cache(maxsize=None)
 def _cfg():
     return load_settings()
@@ -140,15 +141,78 @@ def _cfg():
 
 @lru_cache(maxsize=None)
 def _prep(ds: str):
+    from engineiq.data.prepare import prepare_dataset
+
     return prepare_dataset(ds, _cfg(), save=False)
 
 
 @lru_cache(maxsize=None)
 def _predict_fn(ds: str, model: str, seed: int):
+    from engineiq.evaluation.run_attribution import _predictor
+
     try:
         return _predictor(_cfg(), ds, model, seed, len(_prep(ds).features))
     except FileNotFoundError:
         raise HTTPException(404, f"No trained model for {ds}/{model}/seed {seed}")
+
+
+def _live_model_available(ds: str, model: str, seed: int) -> bool:
+    cfg = _cfg()
+    raw_dir = Path(cfg.paths["raw"] if isinstance(cfg.paths, dict) else cfg.paths.raw)
+    models_dir = Path(cfg.paths["models"] if isinstance(cfg.paths, dict) else cfg.paths.models)
+    weight_file = "model.joblib" if model == "lightgbm" else "model.pt"
+    return (raw_dir / f"test_{ds}.txt").exists() and (models_dir / ds / model / str(seed) / weight_file).exists()
+
+
+@lru_cache(maxsize=None)
+def _truth_npz(ds: str):
+    p = Path(_cfg().paths.results) / "phase5" / "predictions" / f"truth_{ds}.npz"
+    if not p.exists():
+        raise HTTPException(404, f"No truth archive for {ds}")
+    return np.load(p)
+
+
+@lru_cache(maxsize=None)
+def _phase5_preds(ds: str, model: str, seed: int):
+    p = Path(_cfg().paths.results) / "phase5" / "predictions" / f"{ds}_{model}_{seed}.npz"
+    if not p.exists():
+        raise HTTPException(404, f"No Phase 5 predictions for {ds}/{model}/seed {seed}")
+    return np.load(p)
+
+
+@lru_cache(maxsize=1)
+def _local_examples_df():
+    import pandas as pd
+
+    p = Path(_cfg().paths.results) / "phase7" / "local_examples.csv"
+    return pd.read_csv(p) if p.exists() else None
+
+
+def _precomputed_top_sensors(ds: str, model: str, seed: int, unit_id: int) -> list[SensorEffect]:
+    cache = _explanation_dir() / f"{ds}_{model}_{seed}_{unit_id}.json"
+    if cache.exists():
+        rec = json.loads(cache.read_text(encoding="utf-8"))
+        saved = rec.get("top_sensors") or []
+        if saved:
+            return [SensorEffect(feature=s["feature"], kind=s["kind"], delta_cycles=float(s["delta_cycles"])) for s in saved]
+    df = _local_examples_df()
+    if df is not None:
+        sub = df[
+            (df["dataset"] == ds)
+            & (df["model"] == model)
+            & (df["seed"] == seed)
+            & (df["test_unit"] == unit_id)
+        ].sort_values("rank")
+        if not sub.empty:
+            k = int(_cfg().attribution.get("top_k", 3))
+            top = sub[sub["in_top_k"].astype(bool)] if "in_top_k" in sub.columns else sub.head(k)
+            if top.empty:
+                top = sub.head(k)
+            return [
+                SensorEffect(feature=str(r["feature"]), kind=str(r["kind"]), delta_cycles=float(r["delta_cycles"]))
+                for _, r in top.iterrows()
+            ]
+    return []
 
 
 @lru_cache(maxsize=None)
@@ -171,21 +235,59 @@ def health() -> dict:
 
 @app.get("/v1/engines")
 def engines(dataset: Dataset) -> dict:
-    return {"dataset": dataset, "unit_ids": [int(u) for u in _prep(dataset).test_units]}
+    cfg = _cfg()
+    raw_dir = Path(cfg.paths["raw"] if isinstance(cfg.paths, dict) else cfg.paths.raw)
+    if (raw_dir / f"test_{dataset}.txt").exists():
+        return {"dataset": dataset, "unit_ids": [int(u) for u in _prep(dataset).test_units]}
+    units = np.asarray(_truth_npz(dataset)["test_units"])
+    return {"dataset": dataset, "unit_ids": [int(u) for u in units]}
 
 
 @app.post("/v1/predict", response_model=PredictResponse)
 def predict(req: PredictRequest) -> PredictResponse:
-    p = _prep(req.dataset)
-    idx = np.where(np.asarray(p.test_units) == req.unit_id)[0]
-    if len(idx) == 0:
-        raise HTTPException(404, f"Unknown test engine {req.unit_id} in {req.dataset}")
-    i = int(idx[0])
-    fn = _predict_fn(req.dataset, req.model, req.seed)
-    window = p.X_test[i]
-    train_mean = p.X_train.mean(axis=(0, 1))
-    pred, _, top = occlusion(fn, window, train_mean, list(p.features),
-                             int(_cfg().attribution["top_k"]))
+    notes = [
+        "Interval: saved Phase 6 interval (MC Dropout for neural models, quantile heads "
+        "for LightGBM) widened by a split-conformal correction fitted on validation engines. "
+        "On the official test set 90% intervals covered about 77-89% (see Phase 6 report).",
+        "Predictions are capped at 125 by design; true RUL can exceed it, and the upper "
+        "bound is deliberately not clipped.",
+        "Top sensors: delta = occluded minus original prediction "
+        "(negative = the sensor was pushing RUL up).",
+        "Research prototype on simulated C-MAPSS data. Not certified for aviation maintenance decisions.",
+    ]
+    if _live_model_available(req.dataset, req.model, req.seed):
+        from engineiq.evaluation.attribution import occlusion
+
+        p = _prep(req.dataset)
+        idx = np.where(np.asarray(p.test_units) == req.unit_id)[0]
+        if len(idx) == 0:
+            raise HTTPException(404, f"Unknown test engine {req.unit_id} in {req.dataset}")
+        i = int(idx[0])
+        fn = _predict_fn(req.dataset, req.model, req.seed)
+        window = p.X_test[i]
+        train_mean = p.X_train.mean(axis=(0, 1))
+        pred, _, top = occlusion(fn, window, train_mean, list(p.features),
+                                 int(_cfg().attribution["top_k"]))
+        top_sensors = [SensorEffect(feature=f, kind=_kind(f), delta_cycles=d) for f, d in top]
+        true_rul = float(np.asarray(p.y_test_raw)[i])
+    else:
+        t = _truth_npz(req.dataset)
+        t_units = np.asarray(t["test_units"])
+        idx = np.where(t_units == req.unit_id)[0]
+        if len(idx) == 0:
+            raise HTTPException(404, f"Unknown test engine {req.unit_id} in {req.dataset}")
+        i = int(idx[0])
+        p5 = _phase5_preds(req.dataset, req.model, req.seed)
+        pred = float(np.asarray(p5["test"])[i])
+        true_rul = float(np.asarray(t["y_test_raw"])[i])
+        top_sensors = _precomputed_top_sensors(req.dataset, req.model, req.seed, req.unit_id)
+        if not top_sensors:
+            notes.append(
+                "Precomputed cloud mode: trained weights and raw C-MAPSS files are not bundled in "
+                "this container, so per-window live occlusion is unavailable for non-featured engines. "
+                "Global permutation importance remains available under Attribution."
+            )
+
     lo_t, hi_t, units, q = _intervals(req.dataset, req.model, req.seed)
     j = int(np.where(units == req.unit_id)[0][0])
     lo = max(0.0, float(lo_t[j]) - q)
@@ -195,18 +297,9 @@ def predict(req: PredictRequest) -> PredictResponse:
         dataset=req.dataset, model=req.model, seed=req.seed, unit_id=req.unit_id,
         rul_pred=pred, interval_level=LEVEL, rul_lo=lo, rul_hi=hi,
         health_state=str(classify(pred)),
-        top_sensors=[SensorEffect(feature=f, kind=_kind(f), delta_cycles=d) for f, d in top],
-        official_true_rul=float(np.asarray(p.y_test_raw)[i]),
-        notes=[
-            "Interval: saved Phase 6 interval (MC Dropout for neural models, quantile heads "
-            "for LightGBM) widened by a split-conformal correction fitted on validation engines. "
-            "On the official test set 90% intervals covered about 77-89% (see Phase 6 report).",
-            "Predictions are capped at 125 by design; true RUL can exceed it, and the upper "
-            "bound is deliberately not clipped.",
-            "Top sensors: delta = occluded minus original prediction "
-            "(negative = the sensor was pushing RUL up).",
-            "Research prototype on simulated C-MAPSS data. Not certified for aviation maintenance decisions.",
-        ],
+        top_sensors=top_sensors,
+        official_true_rul=true_rul,
+        notes=notes,
     )
 
 
@@ -356,6 +449,11 @@ app.include_router(results_router)
 _FRONTEND_DIST = Path(__file__).resolve().parents[3] / "frontend" / "dist"
 if (_FRONTEND_DIST / "assets").exists():
     app.mount("/app/assets", StaticFiles(directory=str(_FRONTEND_DIST / "assets")), name="frontend_assets")
+
+
+@app.get("/", include_in_schema=False)
+def root_redirect() -> RedirectResponse:
+    return RedirectResponse(url="/app/" if _FRONTEND_DIST.exists() else "/docs")
 
 
 @app.get("/app", include_in_schema=False)

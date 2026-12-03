@@ -1836,22 +1836,47 @@ def get_relevance() -> RelevanceResponse:
     )
 
 
+def _runs_snapshot_path() -> Path:
+    return _repo_root() / "src" / "engineiq" / "service" / "runs_metadata_snapshot.json"
+
+
+def _load_runs_snapshot() -> tuple[list[dict[str, Any]], str, str] | None:
+    snap = _runs_snapshot_path()
+    if not snap.exists():
+        return None
+    data = json.loads(snap.read_text(encoding="utf-8"))
+    gen_at = str(data.get("generated_at") or _mtime_iso(snap))
+    src = f"{data.get('source_file', 'models_store/*/metadata.json')} (snapshot)"
+    return list(data.get("runs", [])), src, gen_at
+
+
 def get_runs() -> RunsResponse:
     ms_dir = _repo_root() / "models_store"
-    if not ms_dir.exists():
-        raise HTTPException(503, "Missing models_store/ directory. Run `python tasks.py phase4` to generate runs.")
+    raw_records: list[dict[str, Any]] = []
+    source_file = "models_store/*/metadata.json"
+    gen_at_override: str | None = None
+    latest_mtime = 0
+
+    if ms_dir.exists():
+        for meta_path in sorted(ms_dir.rglob("metadata.json")):
+            if "_smoke" in meta_path.parts:
+                continue
+            d = json.loads(meta_path.read_text(encoding="utf-8"))
+            if d.get("smoke"):
+                continue
+            latest_mtime = max(latest_mtime, meta_path.stat().st_mtime_ns)
+            raw_records.append(d)
+    else:
+        snap = _load_runs_snapshot()
+        if snap is None:
+            raise HTTPException(503, "Missing models_store/ directory. Run `python tasks.py phase4` to generate runs.")
+        raw_records, source_file, gen_at_override = snap
+
     s1, _, _ = _read_json("split_FD001")
     s3, _, _ = _read_json("split_FD003")
 
     runs: list[RunMetadataRow] = []
-    latest_mtime = 0
-    for meta_path in sorted(ms_dir.rglob("metadata.json")):
-        if "_smoke" in meta_path.parts:
-            continue
-        d = json.loads(meta_path.read_text(encoding="utf-8"))
-        if d.get("smoke"):
-            continue
-        latest_mtime = max(latest_mtime, meta_path.stat().st_mtime_ns)
+    for d in raw_records:
         ds, mdl, seed = str(d["dataset"]), str(d["model"]), int(d["seed"])
         curve_path = _repo_root() / "results" / "phase4" / "training_logs" / f"{ds}_{mdl}_{seed}.csv"
         val_rmse_raw = d.get("best_val_rmse_cycles")
@@ -1882,13 +1907,13 @@ def get_runs() -> RunsResponse:
 
     min_std = min((r.val_pred_std_cycles for r in runs), default=0.0)
     n_coll = sum(1 for r in runs if r.collapsed)
-    gen_at = (
+    gen_at = gen_at_override or (
         datetime.fromtimestamp(latest_mtime / 1e9, tz=timezone.utc).isoformat()
         if latest_mtime
         else datetime.now(tz=timezone.utc).isoformat()
     )
     return RunsResponse(
-        source_file="models_store/*/metadata.json",
+        source_file=source_file,
         generated_at=gen_at,
         runs=runs,
         min_val_pred_std_cycles=min_std,
@@ -1901,10 +1926,22 @@ def get_runs() -> RunsResponse:
 def get_training_curve(dataset: str, model: str, seed: int) -> TrainingCurveResponse:
     _validate_d_m_s(dataset, model, seed)
     if model == "lightgbm":
-        p_meta, rel = _resolve_dynamic(f"models_store/{dataset}/{model}/{seed}/metadata.json", "python tasks.py phase4")
+        meta_rel = f"models_store/{dataset}/{model}/{seed}/metadata.json"
+        if (_repo_root() / meta_rel).exists():
+            p_meta, rel = _resolve_dynamic(meta_rel, "python tasks.py phase4")
+            ts = _mtime_iso(p_meta)
+        else:
+            snap = _load_runs_snapshot()
+            if snap is None or not any(
+                str(r.get("dataset")) == dataset and str(r.get("model")) == model and int(r.get("seed", -1)) == seed
+                for r in snap[0]
+            ):
+                _resolve_dynamic(meta_rel, "python tasks.py phase4")
+            rel = f"{meta_rel} (snapshot)"
+            ts = snap[2]  # type: ignore[index]
         return TrainingCurveResponse(
             source_file=rel,
-            generated_at=_mtime_iso(p_meta),
+            generated_at=ts,
             dataset=dataset,
             model=model,
             seed=seed,
