@@ -20,7 +20,17 @@ import yaml
 from fastapi import HTTPException
 from pydantic import BaseModel, ConfigDict, Field
 
-REPO_ROOT = Path(__file__).resolve().parents[3]
+def _detect_repo_root() -> Path:
+    env_root = os.environ.get("ENGINEIQ_ROOT")
+    if env_root:
+        return Path(env_root).resolve()
+    source_root = Path(__file__).resolve().parents[3]
+    if (source_root / "configs" / "base.yaml").exists():
+        return source_root
+    return Path.cwd().resolve()
+
+
+REPO_ROOT = _detect_repo_root()
 
 VALID_DATASETS: tuple[str, ...] = ("FD001", "FD003")
 VALID_MODELS: tuple[str, ...] = ("lstm", "gru", "cnn_lstm", "lightgbm")

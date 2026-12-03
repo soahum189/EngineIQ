@@ -13,6 +13,7 @@ WORKDIR /app
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     PYTHONUTF8=1 \
+    ENGINEIQ_ROOT=/app \
     PIP_NO_CACHE_DIR=1 \
     PIP_DISABLE_PIP_VERSION_CHECK=1
 
@@ -29,7 +30,7 @@ RUN pip install --no-cache-dir \
 
 COPY pyproject.toml ./
 COPY src/ ./src/
-RUN pip install --no-cache-dir --no-deps .
+RUN pip install --no-cache-dir --no-deps -e .
 
 # Committed evaluation artifacts, configs, prompts, docs, and public/authored KB chunks
 COPY configs/ ./configs/

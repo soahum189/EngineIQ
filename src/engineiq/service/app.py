@@ -442,11 +442,14 @@ def get_chunk(chunk_id: str) -> dict:
     raise HTTPException(404, f"Unknown chunk_id: {chunk_id}")
 
 
+from engineiq.service import results_store as store  # noqa: E402
 from engineiq.service.routes_results import router as results_router  # noqa: E402
 
 app.include_router(results_router)
 
-_FRONTEND_DIST = Path(__file__).resolve().parents[3] / "frontend" / "dist"
+_FRONTEND_DIST = store._repo_root() / "frontend" / "dist"
+if not _FRONTEND_DIST.exists():
+    _FRONTEND_DIST = Path.cwd() / "frontend" / "dist"
 if (_FRONTEND_DIST / "assets").exists():
     app.mount("/app/assets", StaticFiles(directory=str(_FRONTEND_DIST / "assets")), name="frontend_assets")
 
