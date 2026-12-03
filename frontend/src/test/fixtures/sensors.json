@@ -1,0 +1,503 @@
+{
+  "source_file": "data/knowledge_base/authored/sensor_reference.md",
+  "generated_at": "python tasks.py phase8",
+  "sensors": [
+    {
+      "sensor_id": "s1",
+      "symbol": "T2",
+      "description": "Total temperature at the fan inlet",
+      "unit": "\u00b0R",
+      "used_by": "No: constant in FD001 and FD003",
+      "component": null,
+      "mapping_confidence": null,
+      "mapping_why": null,
+      "trends": []
+    },
+    {
+      "sensor_id": "s2",
+      "symbol": "T24",
+      "description": "Total temperature at the low-pressure compressor (LPC) outlet",
+      "unit": "\u00b0R",
+      "used_by": "FD001, FD003",
+      "component": "LPC",
+      "mapping_confidence": "high",
+      "mapping_why": "T24, total temperature at LPC outlet",
+      "trends": [
+        {
+          "dataset": "FD001",
+          "spearman_vs_rul": -0.6286,
+          "median_change": 1.225,
+          "frac_engines_rising": 1.0,
+          "n_engines": 100,
+          "direction_hint": "rising"
+        },
+        {
+          "dataset": "FD003",
+          "spearman_vs_rul": -0.6483,
+          "median_change": 1.197,
+          "frac_engines_rising": 1.0,
+          "n_engines": 100,
+          "direction_hint": "rising"
+        }
+      ]
+    },
+    {
+      "sensor_id": "s3",
+      "symbol": "T30",
+      "description": "Total temperature at the high-pressure compressor (HPC) outlet",
+      "unit": "\u00b0R",
+      "used_by": "FD001, FD003",
+      "component": "HPC",
+      "mapping_confidence": "high",
+      "mapping_why": "T30, total temperature at HPC outlet",
+      "trends": [
+        {
+          "dataset": "FD001",
+          "spearman_vs_rul": -0.6056,
+          "median_change": 14.595,
+          "frac_engines_rising": 1.0,
+          "n_engines": 100,
+          "direction_hint": "rising"
+        },
+        {
+          "dataset": "FD003",
+          "spearman_vs_rul": -0.6725,
+          "median_change": 16.687,
+          "frac_engines_rising": 1.0,
+          "n_engines": 100,
+          "direction_hint": "rising"
+        }
+      ]
+    },
+    {
+      "sensor_id": "s4",
+      "symbol": "T50",
+      "description": "Total temperature at the low-pressure turbine (LPT) outlet",
+      "unit": "\u00b0R",
+      "used_by": "FD001, FD003",
+      "component": "LPT",
+      "mapping_confidence": "high",
+      "mapping_why": "T50, total temperature at LPT outlet",
+      "trends": [
+        {
+          "dataset": "FD001",
+          "spearman_vs_rul": -0.7018,
+          "median_change": 24.8045,
+          "frac_engines_rising": 1.0,
+          "n_engines": 100,
+          "direction_hint": "rising"
+        },
+        {
+          "dataset": "FD003",
+          "spearman_vs_rul": -0.7255,
+          "median_change": 27.1125,
+          "frac_engines_rising": 1.0,
+          "n_engines": 100,
+          "direction_hint": "rising"
+        }
+      ]
+    },
+    {
+      "sensor_id": "s5",
+      "symbol": "P2",
+      "description": "Pressure at the fan inlet",
+      "unit": "psia",
+      "used_by": "No: constant in FD001 and FD003",
+      "component": null,
+      "mapping_confidence": null,
+      "mapping_why": null,
+      "trends": []
+    },
+    {
+      "sensor_id": "s6",
+      "symbol": "P15",
+      "description": "Total pressure in the bypass duct",
+      "unit": "psia",
+      "used_by": "FD001, FD003",
+      "component": "Fan",
+      "mapping_confidence": "low",
+      "mapping_why": "P15, total pressure in bypass duct; fan-stream quantity, indirect",
+      "trends": [
+        {
+          "dataset": "FD001",
+          "spearman_vs_rul": -0.1281,
+          "median_change": 0.0,
+          "frac_engines_rising": 0.33,
+          "n_engines": 100,
+          "direction_hint": "mixed / bimodal"
+        },
+        {
+          "dataset": "FD003",
+          "spearman_vs_rul": -0.2527,
+          "median_change": 0.0,
+          "frac_engines_rising": 0.36,
+          "n_engines": 100,
+          "direction_hint": "mixed / bimodal"
+        }
+      ]
+    },
+    {
+      "sensor_id": "s7",
+      "symbol": "P30",
+      "description": "Total pressure at the HPC outlet",
+      "unit": "psia",
+      "used_by": "FD001, FD003",
+      "component": "HPC",
+      "mapping_confidence": "high",
+      "mapping_why": "P30, total pressure at HPC outlet",
+      "trends": [
+        {
+          "dataset": "FD001",
+          "spearman_vs_rul": 0.6788,
+          "median_change": -2.335,
+          "frac_engines_rising": 0.0,
+          "n_engines": 100,
+          "direction_hint": "falling"
+        },
+        {
+          "dataset": "FD003",
+          "spearman_vs_rul": -0.0787,
+          "median_change": -1.803,
+          "frac_engines_rising": 0.44,
+          "n_engines": 100,
+          "direction_hint": "mixed / bimodal"
+        }
+      ]
+    },
+    {
+      "sensor_id": "s8",
+      "symbol": "Nf",
+      "description": "Physical fan speed",
+      "unit": "rpm",
+      "used_by": "FD001, FD003",
+      "component": "Fan",
+      "mapping_confidence": "high",
+      "mapping_why": "Nf, physical fan speed",
+      "trends": [
+        {
+          "dataset": "FD001",
+          "spearman_vs_rul": -0.5739,
+          "median_change": 0.168,
+          "frac_engines_rising": 1.0,
+          "n_engines": 100,
+          "direction_hint": "rising"
+        },
+        {
+          "dataset": "FD003",
+          "spearman_vs_rul": -0.7388,
+          "median_change": 0.2415,
+          "frac_engines_rising": 1.0,
+          "n_engines": 100,
+          "direction_hint": "rising"
+        }
+      ]
+    },
+    {
+      "sensor_id": "s9",
+      "symbol": "Nc",
+      "description": "Physical core speed",
+      "unit": "rpm",
+      "used_by": "FD001, FD003",
+      "component": "Core",
+      "mapping_confidence": "medium",
+      "mapping_why": "Nc, physical core speed; reflects the whole core spool, not one component",
+      "trends": [
+        {
+          "dataset": "FD001",
+          "spearman_vs_rul": -0.322,
+          "median_change": 20.322,
+          "frac_engines_rising": 0.7,
+          "n_engines": 100,
+          "direction_hint": "rising"
+        },
+        {
+          "dataset": "FD003",
+          "spearman_vs_rul": -0.5888,
+          "median_change": 60.576,
+          "frac_engines_rising": 0.83,
+          "n_engines": 100,
+          "direction_hint": "rising"
+        }
+      ]
+    },
+    {
+      "sensor_id": "s10",
+      "symbol": "epr",
+      "description": "Engine pressure ratio, P50/P2",
+      "unit": "dimensionless",
+      "used_by": "FD003 only (constant in FD001)",
+      "component": "Engine_level",
+      "mapping_confidence": "low",
+      "mapping_why": "epr, engine pressure ratio P50/P2; whole-engine ratio, not one component",
+      "trends": [
+        {
+          "dataset": "FD003",
+          "spearman_vs_rul": -0.4308,
+          "median_change": 0.0,
+          "frac_engines_rising": 0.44,
+          "n_engines": 100,
+          "direction_hint": "mixed / bimodal"
+        }
+      ]
+    },
+    {
+      "sensor_id": "s11",
+      "symbol": "Ps30",
+      "description": "Static pressure at the HPC outlet",
+      "unit": "psia",
+      "used_by": "FD001, FD003",
+      "component": "HPC",
+      "mapping_confidence": "high",
+      "mapping_why": "Ps30, static pressure at HPC outlet",
+      "trends": [
+        {
+          "dataset": "FD001",
+          "spearman_vs_rul": -0.7181,
+          "median_change": 0.745,
+          "frac_engines_rising": 1.0,
+          "n_engines": 100,
+          "direction_hint": "rising"
+        },
+        {
+          "dataset": "FD003",
+          "spearman_vs_rul": -0.7584,
+          "median_change": 0.8625,
+          "frac_engines_rising": 1.0,
+          "n_engines": 100,
+          "direction_hint": "rising"
+        }
+      ]
+    },
+    {
+      "sensor_id": "s12",
+      "symbol": "phi",
+      "description": "Ratio of fuel flow to Ps30",
+      "unit": "pps/psi",
+      "used_by": "FD001, FD003",
+      "component": "Combustor",
+      "mapping_confidence": "low",
+      "mapping_why": "phi, fuel flow to Ps30 ratio; fuel-side quantity, linked to HPC output too",
+      "trends": [
+        {
+          "dataset": "FD001",
+          "spearman_vs_rul": 0.6931,
+          "median_change": -2.0155,
+          "frac_engines_rising": 0.0,
+          "n_engines": 100,
+          "direction_hint": "falling"
+        },
+        {
+          "dataset": "FD003",
+          "spearman_vs_rul": -0.0913,
+          "median_change": -1.4925,
+          "frac_engines_rising": 0.44,
+          "n_engines": 100,
+          "direction_hint": "mixed / bimodal"
+        }
+      ]
+    },
+    {
+      "sensor_id": "s13",
+      "symbol": "NRf",
+      "description": "Corrected fan speed",
+      "unit": "rpm",
+      "used_by": "FD001, FD003",
+      "component": "Fan",
+      "mapping_confidence": "medium",
+      "mapping_why": "NRf, corrected fan speed",
+      "trends": [
+        {
+          "dataset": "FD001",
+          "spearman_vs_rul": -0.5725,
+          "median_change": 0.17,
+          "frac_engines_rising": 1.0,
+          "n_engines": 100,
+          "direction_hint": "rising"
+        },
+        {
+          "dataset": "FD003",
+          "spearman_vs_rul": -0.7401,
+          "median_change": 0.245,
+          "frac_engines_rising": 1.0,
+          "n_engines": 100,
+          "direction_hint": "rising"
+        }
+      ]
+    },
+    {
+      "sensor_id": "s14",
+      "symbol": "NRc",
+      "description": "Corrected core speed",
+      "unit": "rpm",
+      "used_by": "FD001, FD003",
+      "component": "Core",
+      "mapping_confidence": "medium",
+      "mapping_why": "NRc, corrected core speed",
+      "trends": [
+        {
+          "dataset": "FD001",
+          "spearman_vs_rul": -0.2018,
+          "median_change": 11.984,
+          "frac_engines_rising": 0.57,
+          "n_engines": 100,
+          "direction_hint": "mixed / bimodal"
+        },
+        {
+          "dataset": "FD003",
+          "spearman_vs_rul": -0.4903,
+          "median_change": 48.735,
+          "frac_engines_rising": 0.76,
+          "n_engines": 100,
+          "direction_hint": "rising"
+        }
+      ]
+    },
+    {
+      "sensor_id": "s15",
+      "symbol": "BPR",
+      "description": "Bypass ratio",
+      "unit": "dimensionless",
+      "used_by": "FD001, FD003",
+      "component": "Fan",
+      "mapping_confidence": "low",
+      "mapping_why": "BPR, bypass ratio; depends on fan and core flow together",
+      "trends": [
+        {
+          "dataset": "FD001",
+          "spearman_vs_rul": -0.6659,
+          "median_change": 0.0957,
+          "frac_engines_rising": 1.0,
+          "n_engines": 100,
+          "direction_hint": "rising"
+        },
+        {
+          "dataset": "FD003",
+          "spearman_vs_rul": -0.0898,
+          "median_change": 0.0741,
+          "frac_engines_rising": 0.56,
+          "n_engines": 100,
+          "direction_hint": "mixed / bimodal"
+        }
+      ]
+    },
+    {
+      "sensor_id": "s16",
+      "symbol": "farB",
+      "description": "Burner fuel-air ratio",
+      "unit": "dimensionless",
+      "used_by": "No: constant in FD001 and FD003",
+      "component": null,
+      "mapping_confidence": null,
+      "mapping_why": null,
+      "trends": []
+    },
+    {
+      "sensor_id": "s17",
+      "symbol": "htBleed",
+      "description": "Bleed enthalpy",
+      "unit": "dimensionless",
+      "used_by": "FD001, FD003",
+      "component": "Combustor",
+      "mapping_confidence": "low",
+      "mapping_why": "htBleed, bleed enthalpy; weak link to one component",
+      "trends": [
+        {
+          "dataset": "FD001",
+          "spearman_vs_rul": -0.6294,
+          "median_change": 3.8,
+          "frac_engines_rising": 1.0,
+          "n_engines": 100,
+          "direction_hint": "rising"
+        },
+        {
+          "dataset": "FD003",
+          "spearman_vs_rul": -0.6997,
+          "median_change": 4.5,
+          "frac_engines_rising": 1.0,
+          "n_engines": 100,
+          "direction_hint": "rising"
+        }
+      ]
+    },
+    {
+      "sensor_id": "s18",
+      "symbol": "Nf_dmd",
+      "description": "Demanded fan speed",
+      "unit": "rpm",
+      "used_by": "No: constant in FD001 and FD003",
+      "component": null,
+      "mapping_confidence": null,
+      "mapping_why": null,
+      "trends": []
+    },
+    {
+      "sensor_id": "s19",
+      "symbol": "PCNfR_dmd",
+      "description": "Demanded corrected fan speed",
+      "unit": "rpm",
+      "used_by": "No: constant in FD001 and FD003",
+      "component": null,
+      "mapping_confidence": null,
+      "mapping_why": null,
+      "trends": []
+    },
+    {
+      "sensor_id": "s20",
+      "symbol": "W31",
+      "description": "High-pressure turbine (HPT) coolant bleed",
+      "unit": "lbm/s",
+      "used_by": "FD001, FD003",
+      "component": "Cooling",
+      "mapping_confidence": "medium",
+      "mapping_why": "W31, HPT coolant bleed",
+      "trends": [
+        {
+          "dataset": "FD001",
+          "spearman_vs_rul": 0.6533,
+          "median_change": -0.469,
+          "frac_engines_rising": 0.0,
+          "n_engines": 100,
+          "direction_hint": "falling"
+        },
+        {
+          "dataset": "FD003",
+          "spearman_vs_rul": 0.087,
+          "median_change": -0.3395,
+          "frac_engines_rising": 0.44,
+          "n_engines": 100,
+          "direction_hint": "mixed / bimodal"
+        }
+      ]
+    },
+    {
+      "sensor_id": "s21",
+      "symbol": "W32",
+      "description": "LPT coolant bleed",
+      "unit": "lbm/s",
+      "used_by": "FD001, FD003",
+      "component": "Cooling",
+      "mapping_confidence": "medium",
+      "mapping_why": "W32, LPT coolant bleed",
+      "trends": [
+        {
+          "dataset": "FD001",
+          "spearman_vs_rul": 0.6574,
+          "median_change": -0.2768,
+          "frac_engines_rising": 0.0,
+          "n_engines": 100,
+          "direction_hint": "falling"
+        },
+        {
+          "dataset": "FD003",
+          "spearman_vs_rul": 0.088,
+          "median_change": -0.2051,
+          "frac_engines_rising": 0.44,
+          "n_engines": 100,
+          "direction_hint": "mixed / bimodal"
+        }
+      ]
+    }
+  ],
+  "unreviewed_map": true,
+  "low_confidence_sensors": ["s6", "s10", "s12", "s15", "s17"]
+}

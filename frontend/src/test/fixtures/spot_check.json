@@ -1,0 +1,195 @@
+{
+  "source_file": "results/phase10/spot_check.csv",
+  "generated_at": "2026-12-01T07:38:20.605628+00:00",
+  "n_rated": 0,
+  "total": 17,
+  "rows": [
+    {
+      "file": "FD001_gru_42_10.json",
+      "dataset": "FD001",
+      "model": "gru",
+      "unit_id": 10,
+      "status": "ok",
+      "summary": "The model predicts a RUL of 90 cycles with a 90% interval of 70.7 to 109.6 cycles, indicating a Warning state. The top sensors by occlusion are s12 (phi), s13 (NRf), and s7 (P30), suggesting HPC degradation is a key factor, but the engine could also be following the FD003 fan degradation pattern.",
+      "citations_valid": "yes (validator)",
+      "reasoning_acceptable": "",
+      "notes": ""
+    },
+    {
+      "file": "FD001_gru_42_20.json",
+      "dataset": "FD001",
+      "model": "gru",
+      "unit_id": 20,
+      "status": "ok",
+      "summary": "The model predicts a critical state with a remaining useful life of 18.2 cycles, with a 90% interval of 1.5 to 35.3 cycles. The top sensors by occlusion are s11 (Ps30), s13 (NRf), and s4 (T50), indicating that HPC outlet static pressure, corrected fan speed, and LPT outlet temperature are key in predicting the engine's rapid decline.",
+      "citations_valid": "yes (validator)",
+      "reasoning_acceptable": "",
+      "notes": ""
+    },
+    {
+      "file": "FD001_gru_42_25.json",
+      "dataset": "FD001",
+      "model": "gru",
+      "unit_id": 25,
+      "status": "ok",
+      "summary": "The model predicts a RUL of 111.7 cycles, with a 90% interval of 86.4 to 135.3 cycles, indicating the engine is in a healthy state. The top sensor by occlusion is the HPT coolant bleed (s20), which, when hidden, increases the predicted RUL, suggesting it is not degrading. The LPC outlet temperature (s2) and LPT outlet temperature (s4) also show significant trends, consistent with HPC degradation, but the overall health state remains healthy.",
+      "citations_valid": "yes (validator)",
+      "reasoning_acceptable": "",
+      "notes": ""
+    },
+    {
+      "file": "FD001_gru_42_34.json",
+      "dataset": "FD001",
+      "model": "gru",
+      "unit_id": 34,
+      "status": "ok",
+      "summary": "The model predicts a critical health state with a RUL of 7.2 cycles, within the 0.0 to 26.4 cycle interval. The top sensors by occlusion are s11 (Ps30), s8 (Nf), and s13 (NRf), indicating that the HPC outlet static pressure, fan speed, and corrected fan speed are key in pushing the RUL down.",
+      "citations_valid": "yes (validator)",
+      "reasoning_acceptable": "",
+      "notes": ""
+    },
+    {
+      "file": "FD001_gru_42_43.json",
+      "dataset": "FD001",
+      "model": "gru",
+      "unit_id": 43,
+      "status": "ok",
+      "summary": "The model predicts a RUL of 61.7 cycles with a 90% interval of 47.2 to 76.5 cycles, indicating a Warning state. The top sensors by occlusion are s11 (Ps30), s2 (T24), and s13 (NRf), suggesting HPC degradation and increased temperatures at the LPC and HPC outlets.",
+      "citations_valid": "yes (validator)",
+      "reasoning_acceptable": "",
+      "notes": ""
+    },
+    {
+      "file": "FD001_gru_42_50.json",
+      "dataset": "FD001",
+      "model": "gru",
+      "unit_id": 50,
+      "status": "ok",
+      "summary": "The model predicts a RUL of 97.5 cycles with a 90% interval of 75.3 to 120.4 cycles, indicating a Warning state. The top sensors by occlusion are s11 (Ps30), s15 (BPR), and s2 (T24). These suggest that the HPC outlet static pressure and the bypass ratio are pushing the RUL up, while the LPC outlet temperature is pushing it down.",
+      "citations_valid": "yes (validator)",
+      "reasoning_acceptable": "",
+      "notes": ""
+    },
+    {
+      "file": "FD001_gru_42_70.json",
+      "dataset": "FD001",
+      "model": "gru",
+      "unit_id": 70,
+      "status": "ok",
+      "summary": "The model predicts a RUL of 89.2 cycles with a 90% interval of 68.6 to 108.9 cycles. The health state is Warning. The top sensors by occlusion are Ps30, s11, and s20, indicating HPC degradation and HPT coolant bleed issues.",
+      "citations_valid": "yes (validator)",
+      "reasoning_acceptable": "",
+      "notes": ""
+    },
+    {
+      "file": "FD001_gru_42_90.json",
+      "dataset": "FD001",
+      "model": "gru",
+      "unit_id": 90,
+      "status": "ok",
+      "summary": "The model predicts a critical RUL of 29.9 cycles with a 90% interval of 15.3 to 44.2 cycles. The top sensors by occlusion are s11 (Ps30), s4 (T50), and s8 (Nf), indicating that HPC outlet static pressure, LPT outlet temperature, and fan speed are key in predicting the engine's remaining life.",
+      "citations_valid": "yes (validator)",
+      "reasoning_acceptable": "",
+      "notes": ""
+    },
+    {
+      "file": "FD003_gru_42_10.json",
+      "dataset": "FD003",
+      "model": "gru",
+      "unit_id": 10,
+      "status": "ok",
+      "summary": "The model predicts a RUL of 70.8 cycles with a 90% interval of 55.7 to 86.5 cycles. The top sensors by occlusion are s2 (T24), s6 (P15), and s9 (Nc), indicating that the LPC outlet temperature, bypass duct pressure, and core speed are key in predicting the engine's remaining life. These findings suggest that the engine is experiencing a warning state due to potential HPC degradation, as the LPC outlet temperature is rising, which is consistent with HPC efficiency loss.",
+      "citations_valid": "yes (validator)",
+      "reasoning_acceptable": "",
+      "notes": ""
+    },
+    {
+      "file": "FD003_gru_42_25.json",
+      "dataset": "FD003",
+      "model": "gru",
+      "unit_id": 25,
+      "status": "ok",
+      "summary": "The model predicts a RUL of 72.4 cycles with a 90% interval of 55.9 to 88.3 cycles, indicating a Warning state. The top sensors by occlusion are Ps30 (s11), HPT coolant bleed (s20), and bleed enthalpy (s17). These sensors suggest HPC degradation, as Ps30 and HPT coolant bleed show positive deltas, consistent with rising HPC outlet temperature and HPT bleed rate.",
+      "citations_valid": "yes (validator)",
+      "reasoning_acceptable": "",
+      "notes": ""
+    },
+    {
+      "file": "FD003_gru_42_30.json",
+      "dataset": "FD003",
+      "model": "gru",
+      "unit_id": 30,
+      "status": "ok",
+      "summary": "The model predicts a RUL of 77 cycles with a 90% interval of 59.9 to 93.9 cycles, indicating a Warning state. The model relies on the corrected fan speed (NRf) and physical fan speed (Nf), which are pushing the predicted RUL up, suggesting a potential degradation in fan efficiency. The bypass duct pressure (P15) is also a key sensor, pushing the RUL down, indicating a possible HPC degradation.",
+      "citations_valid": "yes (validator)",
+      "reasoning_acceptable": "",
+      "notes": ""
+    },
+    {
+      "file": "FD003_gru_42_37.json",
+      "dataset": "FD003",
+      "model": "gru",
+      "unit_id": 37,
+      "status": "ok",
+      "summary": "The model predicts a RUL of 119.6 cycles, with a healthy state. The top sensor by occlusion is P15 (s6), which has a slight positive delta, suggesting the fan is degrading, but the model is not certain. The Nc (s9) and Nf (s8) speeds are also relevant, with Nc decreasing and Nf increasing, consistent with fan degradation.",
+      "citations_valid": "yes (validator)",
+      "reasoning_acceptable": "",
+      "notes": ""
+    },
+    {
+      "file": "FD003_gru_42_54.json",
+      "dataset": "FD003",
+      "model": "gru",
+      "unit_id": 54,
+      "status": "ok",
+      "summary": "The model predicts 121.1 cycles remaining useful life (RUL) with 90% confidence between 97.1 and 145.8 cycles. The engine is considered healthy, as the predicted RUL is above 100 cycles. The model relies on sensor s13 (NRf) and s4 (T50) to make this prediction.",
+      "citations_valid": "yes (validator)",
+      "reasoning_acceptable": "",
+      "notes": ""
+    },
+    {
+      "file": "FD003_gru_42_60.json",
+      "dataset": "FD003",
+      "model": "gru",
+      "unit_id": 60,
+      "status": "ok",
+      "summary": "The model predicts a remaining useful life (RUL) of 104.3 cycles, with a 90% interval of 81.7 to 126.2 cycles. The top sensors by occlusion are s4 (T50), s13 (NRf), and s6 (P15), indicating that the model relies on these sensors to predict the RUL. The health state is Healthy, as the RUL is above 100 cycles.",
+      "citations_valid": "yes (validator)",
+      "reasoning_acceptable": "",
+      "notes": ""
+    },
+    {
+      "file": "FD003_gru_42_75.json",
+      "dataset": "FD003",
+      "model": "gru",
+      "unit_id": 75,
+      "status": "ok",
+      "summary": "The model predicts a RUL of 42.8 cycles with a 90% interval of 22.5 to 61.5 cycles, indicating a Warning state. The top sensors by occlusion are s12 (phi), s11 (Ps30), and s13 (NRf), suggesting HPC degradation is a key factor.",
+      "citations_valid": "yes (validator)",
+      "reasoning_acceptable": "",
+      "notes": ""
+    },
+    {
+      "file": "FD003_gru_42_82.json",
+      "dataset": "FD003",
+      "model": "gru",
+      "unit_id": 82,
+      "status": "ok",
+      "summary": "The model predicts a critical health state with a RUL of 5.7 cycles. The top sensors by occlusion are s12 (phi), s8 (Nf), and s11 (Ps30), indicating that the HPC outlet static pressure, fan speed, and fuel flow to Ps30 are key factors. These findings suggest HPC degradation, as seen in the FD001 dataset.",
+      "citations_valid": "yes (validator)",
+      "reasoning_acceptable": "",
+      "notes": ""
+    },
+    {
+      "file": "FD003_gru_42_95.json",
+      "dataset": "FD003",
+      "model": "gru",
+      "unit_id": 95,
+      "status": "ok",
+      "summary": "The model predicts a RUL of 92.5 cycles with a 90% interval of 74.4 to 110.7 cycles, indicating a Warning state. The top sensors by occlusion are s12 (phi), s11 (Ps30), and s8 (Nf), suggesting that the HPC outlet static pressure and the fan speed are key factors in the prediction.",
+      "citations_valid": "yes (validator)",
+      "reasoning_acceptable": "",
+      "notes": ""
+    }
+  ]
+}

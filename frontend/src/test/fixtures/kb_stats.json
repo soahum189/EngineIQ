@@ -1,0 +1,39 @@
+{
+  "source_file": "results/phase8/kb_stats.json",
+  "generated_at": "2026-11-10T09:26:51+00:00",
+  "documents": 13,
+  "documents_local_only": 2,
+  "chunks": 162,
+  "chunks_shared": 135,
+  "chunks_local_only": 27,
+  "chunks_below_min_tokens": 24,
+  "chunks_above_max_tokens": 0,
+  "tokens_min": 43,
+  "tokens_median": 392.0,
+  "tokens_max": 450,
+  "chunk_tokens": {
+    "max": 450,
+    "min": 300,
+    "overlap": 50
+  },
+  "chunks_per_document": {
+    "arias_chao_ncmapss_2021": 26,
+    "cmapss_readme": 2,
+    "cmapss_users_guide_2007": 59,
+    "engineiq_project_note": 2,
+    "note_cmapss_engine_layout": 2,
+    "note_fan_degradation_fd003": 3,
+    "note_fd001_fd003_datasets": 3,
+    "note_hpc_degradation_signals": 3,
+    "note_prognostics_scoring": 2,
+    "note_simulation_limits": 3,
+    "phm08_damage_propagation": 25,
+    "ramasso_saxena_cmapss_review_2014": 28,
+    "sensor_reference": 4
+  },
+  "tag_coverage": {
+    "component": 72,
+    "fault_mode": 10,
+    "sensor": 28
+  }
+}

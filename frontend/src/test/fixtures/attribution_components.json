@@ -1,0 +1,485 @@
+{
+  "source_file": "results/phase7/component_importance.csv",
+  "generated_at": "2026-10-22T19:23:53+00:00",
+  "rows": [
+    {
+      "dataset": "FD001",
+      "model": "cnn_lstm",
+      "component": "Combustor",
+      "importance_mean": 2.971974334716797,
+      "std_over_seeds": 0.4460811400743986
+    },
+    {
+      "dataset": "FD001",
+      "model": "cnn_lstm",
+      "component": "Cooling",
+      "importance_mean": 2.314789237976074,
+      "std_over_seeds": 0.5791778750885292
+    },
+    {
+      "dataset": "FD001",
+      "model": "cnn_lstm",
+      "component": "Core",
+      "importance_mean": 4.4212399673461915,
+      "std_over_seeds": 0.5763635629949019
+    },
+    {
+      "dataset": "FD001",
+      "model": "cnn_lstm",
+      "component": "Fan",
+      "importance_mean": 3.540199298858642,
+      "std_over_seeds": 0.2052248970634814
+    },
+    {
+      "dataset": "FD001",
+      "model": "cnn_lstm",
+      "component": "HPC",
+      "importance_mean": 5.551783962249756,
+      "std_over_seeds": 0.5391303104652827
+    },
+    {
+      "dataset": "FD001",
+      "model": "cnn_lstm",
+      "component": "LPC",
+      "importance_mean": 1.1173256301879881,
+      "std_over_seeds": 0.11339429299005648
+    },
+    {
+      "dataset": "FD001",
+      "model": "cnn_lstm",
+      "component": "LPT",
+      "importance_mean": 1.5309488105773927,
+      "std_over_seeds": 0.17195620702846315
+    },
+    {
+      "dataset": "FD001",
+      "model": "cnn_lstm",
+      "component": "operating_setting",
+      "importance_mean": -0.0122794914245605,
+      "std_over_seeds": 0.03562169540748002
+    },
+    {
+      "dataset": "FD001",
+      "model": "gru",
+      "component": "Combustor",
+      "importance_mean": 2.253695774078369,
+      "std_over_seeds": 0.5550701277604638
+    },
+    {
+      "dataset": "FD001",
+      "model": "gru",
+      "component": "Cooling",
+      "importance_mean": 2.026555576324463,
+      "std_over_seeds": 0.25290616435506935
+    },
+    {
+      "dataset": "FD001",
+      "model": "gru",
+      "component": "Core",
+      "importance_mean": 4.093734550476074,
+      "std_over_seeds": 0.3423682742471839
+    },
+    {
+      "dataset": "FD001",
+      "model": "gru",
+      "component": "Fan",
+      "importance_mean": 3.7332509994506835,
+      "std_over_seeds": 0.5454324238980266
+    },
+    {
+      "dataset": "FD001",
+      "model": "gru",
+      "component": "HPC",
+      "importance_mean": 5.398067893981933,
+      "std_over_seeds": 1.1782425054588979
+    },
+    {
+      "dataset": "FD001",
+      "model": "gru",
+      "component": "LPC",
+      "importance_mean": 1.5400910186767578,
+      "std_over_seeds": 0.3795721840283
+    },
+    {
+      "dataset": "FD001",
+      "model": "gru",
+      "component": "LPT",
+      "importance_mean": 1.7491370582580565,
+      "std_over_seeds": 0.1705443478797689
+    },
+    {
+      "dataset": "FD001",
+      "model": "gru",
+      "component": "operating_setting",
+      "importance_mean": -0.0660617446899413,
+      "std_over_seeds": 0.02610171204603222
+    },
+    {
+      "dataset": "FD001",
+      "model": "lightgbm",
+      "component": "Combustor",
+      "importance_mean": 2.8955140389272622,
+      "std_over_seeds": 0.0
+    },
+    {
+      "dataset": "FD001",
+      "model": "lightgbm",
+      "component": "Cooling",
+      "importance_mean": 1.3420864569619484,
+      "std_over_seeds": 0.0
+    },
+    {
+      "dataset": "FD001",
+      "model": "lightgbm",
+      "component": "Core",
+      "importance_mean": 3.8154953248582557,
+      "std_over_seeds": 0.0
+    },
+    {
+      "dataset": "FD001",
+      "model": "lightgbm",
+      "component": "Fan",
+      "importance_mean": 2.3240659094912095,
+      "std_over_seeds": 0.0
+    },
+    {
+      "dataset": "FD001",
+      "model": "lightgbm",
+      "component": "HPC",
+      "importance_mean": 8.877055152650758,
+      "std_over_seeds": 0.0
+    },
+    {
+      "dataset": "FD001",
+      "model": "lightgbm",
+      "component": "LPC",
+      "importance_mean": 0.7346937878875192,
+      "std_over_seeds": 0.0
+    },
+    {
+      "dataset": "FD001",
+      "model": "lightgbm",
+      "component": "LPT",
+      "importance_mean": 2.0162355092494426,
+      "std_over_seeds": 0.0
+    },
+    {
+      "dataset": "FD001",
+      "model": "lightgbm",
+      "component": "operating_setting",
+      "importance_mean": 0.028541214358930405,
+      "std_over_seeds": 0.0
+    },
+    {
+      "dataset": "FD001",
+      "model": "lstm",
+      "component": "Combustor",
+      "importance_mean": 2.7690145492553713,
+      "std_over_seeds": 0.5238434113767882
+    },
+    {
+      "dataset": "FD001",
+      "model": "lstm",
+      "component": "Cooling",
+      "importance_mean": 2.145962829589844,
+      "std_over_seeds": 0.3372452742447944
+    },
+    {
+      "dataset": "FD001",
+      "model": "lstm",
+      "component": "Core",
+      "importance_mean": 3.5766609001159666,
+      "std_over_seeds": 0.6405252187237294
+    },
+    {
+      "dataset": "FD001",
+      "model": "lstm",
+      "component": "Fan",
+      "importance_mean": 3.8867054748535153,
+      "std_over_seeds": 1.1112511145471222
+    },
+    {
+      "dataset": "FD001",
+      "model": "lstm",
+      "component": "HPC",
+      "importance_mean": 5.209339923858642,
+      "std_over_seeds": 0.6509635076158682
+    },
+    {
+      "dataset": "FD001",
+      "model": "lstm",
+      "component": "LPC",
+      "importance_mean": 1.5617048072814943,
+      "std_over_seeds": 0.25379696001436486
+    },
+    {
+      "dataset": "FD001",
+      "model": "lstm",
+      "component": "LPT",
+      "importance_mean": 1.5882209968566894,
+      "std_over_seeds": 0.2875835177772426
+    },
+    {
+      "dataset": "FD001",
+      "model": "lstm",
+      "component": "operating_setting",
+      "importance_mean": -0.018673076629638637,
+      "std_over_seeds": 0.04966476700991211
+    },
+    {
+      "dataset": "FD003",
+      "model": "cnn_lstm",
+      "component": "Combustor",
+      "importance_mean": 8.142177867889405,
+      "std_over_seeds": 1.4466569643312608
+    },
+    {
+      "dataset": "FD003",
+      "model": "cnn_lstm",
+      "component": "Cooling",
+      "importance_mean": 1.81984375,
+      "std_over_seeds": 0.18168270023878466
+    },
+    {
+      "dataset": "FD003",
+      "model": "cnn_lstm",
+      "component": "Core",
+      "importance_mean": 6.1969513511657714,
+      "std_over_seeds": 0.9218771101946537
+    },
+    {
+      "dataset": "FD003",
+      "model": "cnn_lstm",
+      "component": "Engine_level",
+      "importance_mean": 0.34747251510620114,
+      "std_over_seeds": 0.19414389385115258
+    },
+    {
+      "dataset": "FD003",
+      "model": "cnn_lstm",
+      "component": "Fan",
+      "importance_mean": 5.152648506164551,
+      "std_over_seeds": 0.7817193028036742
+    },
+    {
+      "dataset": "FD003",
+      "model": "cnn_lstm",
+      "component": "HPC",
+      "importance_mean": 9.435537815093994,
+      "std_over_seeds": 0.7745311555930219
+    },
+    {
+      "dataset": "FD003",
+      "model": "cnn_lstm",
+      "component": "LPC",
+      "importance_mean": 0.36990789413452146,
+      "std_over_seeds": 0.10806707618676079
+    },
+    {
+      "dataset": "FD003",
+      "model": "cnn_lstm",
+      "component": "LPT",
+      "importance_mean": 1.736802406311035,
+      "std_over_seeds": 0.1854720210005703
+    },
+    {
+      "dataset": "FD003",
+      "model": "cnn_lstm",
+      "component": "operating_setting",
+      "importance_mean": -0.00451637268066408,
+      "std_over_seeds": 0.04595362265014119
+    },
+    {
+      "dataset": "FD003",
+      "model": "gru",
+      "component": "Combustor",
+      "importance_mean": 6.705937385559082,
+      "std_over_seeds": 0.823016096105285
+    },
+    {
+      "dataset": "FD003",
+      "model": "gru",
+      "component": "Cooling",
+      "importance_mean": 1.745007152557373,
+      "std_over_seeds": 0.4120392048320727
+    },
+    {
+      "dataset": "FD003",
+      "model": "gru",
+      "component": "Core",
+      "importance_mean": 6.186540088653564,
+      "std_over_seeds": 0.09066346776355555
+    },
+    {
+      "dataset": "FD003",
+      "model": "gru",
+      "component": "Engine_level",
+      "importance_mean": 0.15631792068481437,
+      "std_over_seeds": 0.07664523448522667
+    },
+    {
+      "dataset": "FD003",
+      "model": "gru",
+      "component": "Fan",
+      "importance_mean": 5.382376842498779,
+      "std_over_seeds": 0.5670770515230421
+    },
+    {
+      "dataset": "FD003",
+      "model": "gru",
+      "component": "HPC",
+      "importance_mean": 5.643769664764404,
+      "std_over_seeds": 0.5070643239487931
+    },
+    {
+      "dataset": "FD003",
+      "model": "gru",
+      "component": "LPC",
+      "importance_mean": 0.6474360656738282,
+      "std_over_seeds": 0.16580314700141283
+    },
+    {
+      "dataset": "FD003",
+      "model": "gru",
+      "component": "LPT",
+      "importance_mean": 1.5619839859008788,
+      "std_over_seeds": 0.21498250665393917
+    },
+    {
+      "dataset": "FD003",
+      "model": "gru",
+      "component": "operating_setting",
+      "importance_mean": 0.027255764007568316,
+      "std_over_seeds": 0.01657950354914221
+    },
+    {
+      "dataset": "FD003",
+      "model": "lightgbm",
+      "component": "Combustor",
+      "importance_mean": 4.869156274657261,
+      "std_over_seeds": 0.0
+    },
+    {
+      "dataset": "FD003",
+      "model": "lightgbm",
+      "component": "Cooling",
+      "importance_mean": 0.3670965688972425,
+      "std_over_seeds": 0.0
+    },
+    {
+      "dataset": "FD003",
+      "model": "lightgbm",
+      "component": "Core",
+      "importance_mean": 6.186756143171146,
+      "std_over_seeds": 0.0
+    },
+    {
+      "dataset": "FD003",
+      "model": "lightgbm",
+      "component": "Engine_level",
+      "importance_mean": -0.010574945442347,
+      "std_over_seeds": 0.0
+    },
+    {
+      "dataset": "FD003",
+      "model": "lightgbm",
+      "component": "Fan",
+      "importance_mean": 2.2559990125937777,
+      "std_over_seeds": 0.0
+    },
+    {
+      "dataset": "FD003",
+      "model": "lightgbm",
+      "component": "HPC",
+      "importance_mean": 12.761875136973705,
+      "std_over_seeds": 0.0
+    },
+    {
+      "dataset": "FD003",
+      "model": "lightgbm",
+      "component": "LPC",
+      "importance_mean": 0.5212384912683679,
+      "std_over_seeds": 0.0
+    },
+    {
+      "dataset": "FD003",
+      "model": "lightgbm",
+      "component": "LPT",
+      "importance_mean": 1.2451900378559624,
+      "std_over_seeds": 0.0
+    },
+    {
+      "dataset": "FD003",
+      "model": "lightgbm",
+      "component": "operating_setting",
+      "importance_mean": 0.0716290105319865,
+      "std_over_seeds": 0.0
+    },
+    {
+      "dataset": "FD003",
+      "model": "lstm",
+      "component": "Combustor",
+      "importance_mean": 6.905270118713379,
+      "std_over_seeds": 0.8320159199553355
+    },
+    {
+      "dataset": "FD003",
+      "model": "lstm",
+      "component": "Cooling",
+      "importance_mean": 2.3340439987182617,
+      "std_over_seeds": 0.24975838814416165
+    },
+    {
+      "dataset": "FD003",
+      "model": "lstm",
+      "component": "Core",
+      "importance_mean": 5.77206148147583,
+      "std_over_seeds": 0.9366571198965806
+    },
+    {
+      "dataset": "FD003",
+      "model": "lstm",
+      "component": "Engine_level",
+      "importance_mean": 0.35689579010009764,
+      "std_over_seeds": 0.27616475162107523
+    },
+    {
+      "dataset": "FD003",
+      "model": "lstm",
+      "component": "Fan",
+      "importance_mean": 4.355647850036621,
+      "std_over_seeds": 1.558112908346228
+    },
+    {
+      "dataset": "FD003",
+      "model": "lstm",
+      "component": "HPC",
+      "importance_mean": 6.617303123474121,
+      "std_over_seeds": 0.8811720561612681
+    },
+    {
+      "dataset": "FD003",
+      "model": "lstm",
+      "component": "LPC",
+      "importance_mean": 0.845447940826416,
+      "std_over_seeds": 0.3623410654822088
+    },
+    {
+      "dataset": "FD003",
+      "model": "lstm",
+      "component": "LPT",
+      "importance_mean": 1.7630307388305664,
+      "std_over_seeds": 0.26058493886844547
+    },
+    {
+      "dataset": "FD003",
+      "model": "lstm",
+      "component": "operating_setting",
+      "importance_mean": 0.00456817626953126,
+      "std_over_seeds": 0.04288677703737771
+    }
+  ],
+  "unreviewed_map": true,
+  "low_confidence_sensors": ["s6", "s10", "s12", "s15", "s17"],
+  "warning": "Sensor-to-component map is unreviewed; low-confidence sensors: s6, s10, s12, s15, s17. Do not read Combustor importance as evidence of fuel-side degradation."
+}

@@ -1,0 +1,248 @@
+{
+  "source_file": "results/paper/raw_coverage_by_bucket.csv",
+  "generated_at": "2026-11-09T19:17:27+00:00",
+  "raw_by_bucket": [
+    {
+      "dataset": "FD001",
+      "model": "lstm",
+      "bucket": "<30",
+      "n_windows": 600,
+      "raw_coverage": 0.623,
+      "raw_width": 10.777938836181622
+    },
+    {
+      "dataset": "FD001",
+      "model": "lstm",
+      "bucket": "30-100",
+      "n_windows": 1400,
+      "raw_coverage": 0.39642857142857146,
+      "raw_width": 18.142477264017
+    },
+    {
+      "dataset": "FD001",
+      "model": "lstm",
+      "bucket": ">=100",
+      "n_windows": 1490,
+      "raw_coverage": 0.8522147651006712,
+      "raw_width": 36.546701701209436
+    },
+    {
+      "dataset": "FD001",
+      "model": "gru",
+      "bucket": "<30",
+      "n_windows": 600,
+      "raw_coverage": 0.8,
+      "raw_width": 13.595416617611894
+    },
+    {
+      "dataset": "FD001",
+      "model": "gru",
+      "bucket": "30-100",
+      "n_windows": 1400,
+      "raw_coverage": 0.36628571428571427,
+      "raw_width": 14.389359295526955
+    },
+    {
+      "dataset": "FD001",
+      "model": "gru",
+      "bucket": ">=100",
+      "n_windows": 1490,
+      "raw_coverage": 0.7970469798657718,
+      "raw_width": 29.565100221707315
+    },
+    {
+      "dataset": "FD001",
+      "model": "cnn_lstm",
+      "bucket": "<30",
+      "n_windows": 600,
+      "raw_coverage": 0.7376666666666667,
+      "raw_width": 13.618071115375969
+    },
+    {
+      "dataset": "FD001",
+      "model": "cnn_lstm",
+      "bucket": "30-100",
+      "n_windows": 1400,
+      "raw_coverage": 0.4152857142857143,
+      "raw_width": 17.171223306570557
+    },
+    {
+      "dataset": "FD001",
+      "model": "cnn_lstm",
+      "bucket": ">=100",
+      "n_windows": 1490,
+      "raw_coverage": 0.8377181208053692,
+      "raw_width": 36.06999995501334
+    },
+    {
+      "dataset": "FD001",
+      "model": "lightgbm",
+      "bucket": "<30",
+      "n_windows": 600,
+      "raw_coverage": 0.65,
+      "raw_width": 9.424880033152546
+    },
+    {
+      "dataset": "FD001",
+      "model": "lightgbm",
+      "bucket": "30-100",
+      "n_windows": 1400,
+      "raw_coverage": 0.7664285714285715,
+      "raw_width": 30.596456558943277
+    },
+    {
+      "dataset": "FD001",
+      "model": "lightgbm",
+      "bucket": ">=100",
+      "n_windows": 1490,
+      "raw_coverage": 0.34630872483221475,
+      "raw_width": 28.19970306555367
+    },
+    {
+      "dataset": "FD003",
+      "model": "lstm",
+      "bucket": "<30",
+      "n_windows": 600,
+      "raw_coverage": 0.9720000000000001,
+      "raw_width": 27.5056185953625
+    },
+    {
+      "dataset": "FD003",
+      "model": "lstm",
+      "bucket": "30-100",
+      "n_windows": 1400,
+      "raw_coverage": 0.34500000000000003,
+      "raw_width": 11.855440367758074
+    },
+    {
+      "dataset": "FD003",
+      "model": "lstm",
+      "bucket": ">=100",
+      "n_windows": 2128,
+      "raw_coverage": 0.7278195488721805,
+      "raw_width": 20.208354758680606
+    },
+    {
+      "dataset": "FD003",
+      "model": "gru",
+      "bucket": "<30",
+      "n_windows": 600,
+      "raw_coverage": 0.976,
+      "raw_width": 27.432699468405627
+    },
+    {
+      "dataset": "FD003",
+      "model": "gru",
+      "bucket": "30-100",
+      "n_windows": 1400,
+      "raw_coverage": 0.341,
+      "raw_width": 11.240472328219605
+    },
+    {
+      "dataset": "FD003",
+      "model": "gru",
+      "bucket": ">=100",
+      "n_windows": 2128,
+      "raw_coverage": 0.7051691729323308,
+      "raw_width": 18.35380804910337
+    },
+    {
+      "dataset": "FD003",
+      "model": "cnn_lstm",
+      "bucket": "<30",
+      "n_windows": 600,
+      "raw_coverage": 0.9640000000000001,
+      "raw_width": 31.96934753870253
+    },
+    {
+      "dataset": "FD003",
+      "model": "cnn_lstm",
+      "bucket": "30-100",
+      "n_windows": 1400,
+      "raw_coverage": 0.41085714285714287,
+      "raw_width": 13.310272975417629
+    },
+    {
+      "dataset": "FD003",
+      "model": "cnn_lstm",
+      "bucket": ">=100",
+      "n_windows": 2128,
+      "raw_coverage": 0.7528195488721805,
+      "raw_width": 21.06942056338442
+    },
+    {
+      "dataset": "FD003",
+      "model": "lightgbm",
+      "bucket": "<30",
+      "n_windows": 600,
+      "raw_coverage": 0.7466666666666667,
+      "raw_width": 9.681537336988304
+    },
+    {
+      "dataset": "FD003",
+      "model": "lightgbm",
+      "bucket": "30-100",
+      "n_windows": 1400,
+      "raw_coverage": 0.7964285714285714,
+      "raw_width": 34.606159682501435
+    },
+    {
+      "dataset": "FD003",
+      "model": "lightgbm",
+      "bucket": ">=100",
+      "n_windows": 2128,
+      "raw_coverage": 0.3068609022556391,
+      "raw_width": 28.727901716621272
+    }
+  ],
+  "val_engine_weighted": [
+    {
+      "dataset": "FD001",
+      "model": "lstm",
+      "val_heldout_pooled_windows": 0.8885423424621812,
+      "val_heldout_engine_weighted": 0.8803095712175144
+    },
+    {
+      "dataset": "FD001",
+      "model": "gru",
+      "val_heldout_pooled_windows": 0.8913126404254029,
+      "val_heldout_engine_weighted": 0.8840346202545776
+    },
+    {
+      "dataset": "FD001",
+      "model": "cnn_lstm",
+      "val_heldout_pooled_windows": 0.8932127624245032,
+      "val_heldout_engine_weighted": 0.8849033524238384
+    },
+    {
+      "dataset": "FD001",
+      "model": "lightgbm",
+      "val_heldout_pooled_windows": 0.8961738176194878,
+      "val_heldout_engine_weighted": 0.8962411793535827
+    },
+    {
+      "dataset": "FD003",
+      "model": "lstm",
+      "val_heldout_pooled_windows": 0.9004450536649437,
+      "val_heldout_engine_weighted": 0.8855330909804161
+    },
+    {
+      "dataset": "FD003",
+      "model": "gru",
+      "val_heldout_pooled_windows": 0.902729381476939,
+      "val_heldout_engine_weighted": 0.8861156643423695
+    },
+    {
+      "dataset": "FD003",
+      "model": "cnn_lstm",
+      "val_heldout_pooled_windows": 0.898644787031816,
+      "val_heldout_engine_weighted": 0.8816479827029665
+    },
+    {
+      "dataset": "FD003",
+      "model": "lightgbm",
+      "val_heldout_pooled_windows": 0.8821610597624941,
+      "val_heldout_engine_weighted": 0.8689855346427213
+    }
+  ]
+}

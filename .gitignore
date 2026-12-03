@@ -41,3 +41,11 @@ New folder/
 results_baseline_v1/
 .coverage
 data/knowledge_base/relevance_labels_before_edit.csv
+
+# frontend build & test artifacts
+frontend/node_modules/
+frontend/dist/
+frontend/playwright-report/
+frontend/test-results/
+frontend/.env
+frontend/tsconfig.tsbuildinfo

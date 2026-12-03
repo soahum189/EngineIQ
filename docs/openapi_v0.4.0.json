@@ -1,0 +1,6458 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "EngineIQ",
+    "version": "0.4.0"
+  },
+  "paths": {
+    "/v1/health": {
+      "get": {
+        "summary": "Health",
+        "operationId": "health_v1_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Health V1 Health Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/engines": {
+      "get": {
+        "summary": "Engines",
+        "operationId": "engines_v1_engines_get",
+        "parameters": [
+          {
+            "name": "dataset",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "enum": [
+                "FD001",
+                "FD003"
+              ],
+              "type": "string",
+              "title": "Dataset"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Engines V1 Engines Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/predict": {
+      "post": {
+        "summary": "Predict",
+        "operationId": "predict_v1_predict_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PredictRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PredictResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/explain": {
+      "post": {
+        "summary": "Explain Endpoint",
+        "operationId": "explain_endpoint_v1_explain_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ExplainRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExplainResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/explanations": {
+      "get": {
+        "summary": "List Explanations",
+        "operationId": "list_explanations_v1_explanations_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response List Explanations V1 Explanations Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/explanations/{dataset}/{model}/{seed}/{unit_id}": {
+      "get": {
+        "summary": "Get Saved Explanation",
+        "operationId": "get_saved_explanation_v1_explanations__dataset___model___seed___unit_id__get",
+        "parameters": [
+          {
+            "name": "dataset",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "enum": [
+                "FD001",
+                "FD003"
+              ],
+              "type": "string",
+              "title": "Dataset"
+            }
+          },
+          {
+            "name": "model",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "enum": [
+                "lstm",
+                "gru",
+                "cnn_lstm",
+                "lightgbm"
+              ],
+              "type": "string",
+              "title": "Model"
+            }
+          },
+          {
+            "name": "seed",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Seed"
+            }
+          },
+          {
+            "name": "unit_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Unit Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExplainResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/chunks": {
+      "get": {
+        "summary": "List Chunks",
+        "operationId": "list_chunks_v1_chunks_get",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Q"
+            }
+          },
+          {
+            "name": "doc_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Doc Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response List Chunks V1 Chunks Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/chunks/{chunk_id}": {
+      "get": {
+        "summary": "Get Chunk",
+        "operationId": "get_chunk_v1_chunks__chunk_id__get",
+        "parameters": [
+          {
+            "name": "chunk_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Chunk Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "title": "Response Get Chunk V1 Chunks  Chunk Id  Get"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/meta": {
+      "get": {
+        "tags": [
+          "results"
+        ],
+        "summary": "Read Meta",
+        "operationId": "read_meta_v1_meta_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MetaResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/results/overview": {
+      "get": {
+        "tags": [
+          "results"
+        ],
+        "summary": "Read Overview",
+        "operationId": "read_overview_v1_results_overview_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OverviewResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/results/report": {
+      "get": {
+        "tags": [
+          "results"
+        ],
+        "summary": "Read Report",
+        "operationId": "read_report_v1_results_report_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReportResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/results/accuracy": {
+      "get": {
+        "tags": [
+          "results"
+        ],
+        "summary": "Read Accuracy",
+        "operationId": "read_accuracy_v1_results_accuracy_get",
+        "parameters": [
+          {
+            "name": "dataset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Dataset"
+            }
+          },
+          {
+            "name": "label",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "raw or capped",
+              "title": "Label"
+            },
+            "description": "raw or capped"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccuracyResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/results/accuracy/pairwise": {
+      "get": {
+        "tags": [
+          "results"
+        ],
+        "summary": "Read Accuracy Pairwise",
+        "operationId": "read_accuracy_pairwise_v1_results_accuracy_pairwise_get",
+        "parameters": [
+          {
+            "name": "dataset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Dataset"
+            }
+          },
+          {
+            "name": "split",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "val, test_raw, or test_capped",
+              "title": "Split"
+            },
+            "description": "val, test_raw, or test_capped"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PairwiseResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/results/predictions/{dataset}/{model}/{seed}": {
+      "get": {
+        "tags": [
+          "results"
+        ],
+        "summary": "Read Predictions",
+        "operationId": "read_predictions_v1_results_predictions__dataset___model___seed__get",
+        "parameters": [
+          {
+            "name": "dataset",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Dataset"
+            }
+          },
+          {
+            "name": "model",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Model"
+            }
+          },
+          {
+            "name": "seed",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Seed"
+            }
+          },
+          {
+            "name": "split",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "val",
+                "test"
+              ],
+              "type": "string",
+              "default": "test",
+              "title": "Split"
+            }
+          },
+          {
+            "name": "max_points",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 5000,
+              "minimum": 50,
+              "default": 5000,
+              "title": "Max Points"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PredictionsResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/results/worst-engines": {
+      "get": {
+        "tags": [
+          "results"
+        ],
+        "summary": "Read Worst Engines",
+        "operationId": "read_worst_engines_v1_results_worst_engines_get",
+        "parameters": [
+          {
+            "name": "dataset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Dataset"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WorstEnginesResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/results/uncertainty": {
+      "get": {
+        "tags": [
+          "results"
+        ],
+        "summary": "Read Uncertainty",
+        "operationId": "read_uncertainty_v1_results_uncertainty_get",
+        "parameters": [
+          {
+            "name": "dataset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Dataset"
+            }
+          },
+          {
+            "name": "model",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Model"
+            }
+          },
+          {
+            "name": "split",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Split"
+            }
+          },
+          {
+            "name": "level",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Level"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UncertaintyResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/results/uncertainty/raw-by-bucket": {
+      "get": {
+        "tags": [
+          "results"
+        ],
+        "summary": "Read Raw By Bucket",
+        "operationId": "read_raw_by_bucket_v1_results_uncertainty_raw_by_bucket_get",
+        "parameters": [
+          {
+            "name": "dataset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Dataset"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RawByBucketResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/results/intervals/{dataset}/{model}/{seed}/{unit}": {
+      "get": {
+        "tags": [
+          "results"
+        ],
+        "summary": "Read Unit Intervals",
+        "operationId": "read_unit_intervals_v1_results_intervals__dataset___model___seed___unit__get",
+        "parameters": [
+          {
+            "name": "dataset",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Dataset"
+            }
+          },
+          {
+            "name": "model",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Model"
+            }
+          },
+          {
+            "name": "seed",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Seed"
+            }
+          },
+          {
+            "name": "unit",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Unit"
+            }
+          },
+          {
+            "name": "split",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "val",
+                "test"
+              ],
+              "type": "string",
+              "default": "val",
+              "title": "Split"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnitIntervalsResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/results/attribution/global": {
+      "get": {
+        "tags": [
+          "results"
+        ],
+        "summary": "Read Attribution Global",
+        "operationId": "read_attribution_global_v1_results_attribution_global_get",
+        "parameters": [
+          {
+            "name": "dataset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Dataset"
+            }
+          },
+          {
+            "name": "model",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Model"
+            }
+          },
+          {
+            "name": "seed",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Seed"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GlobalAttributionResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/results/attribution/stability": {
+      "get": {
+        "tags": [
+          "results"
+        ],
+        "summary": "Read Attribution Stability",
+        "operationId": "read_attribution_stability_v1_results_attribution_stability_get",
+        "parameters": [
+          {
+            "name": "dataset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Dataset"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StabilityResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/results/attribution/components": {
+      "get": {
+        "tags": [
+          "results"
+        ],
+        "summary": "Read Attribution Components",
+        "operationId": "read_attribution_components_v1_results_attribution_components_get",
+        "parameters": [
+          {
+            "name": "dataset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Dataset"
+            }
+          },
+          {
+            "name": "model",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Model"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ComponentAttributionResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/results/attribution/local": {
+      "get": {
+        "tags": [
+          "results"
+        ],
+        "summary": "Read Attribution Local",
+        "operationId": "read_attribution_local_v1_results_attribution_local_get",
+        "parameters": [
+          {
+            "name": "dataset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Dataset"
+            }
+          },
+          {
+            "name": "model",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Model"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LocalAttributionResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/sensors": {
+      "get": {
+        "tags": [
+          "results"
+        ],
+        "summary": "Read Sensors",
+        "operationId": "read_sensors_v1_sensors_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SensorsResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/kb/stats": {
+      "get": {
+        "tags": [
+          "results"
+        ],
+        "summary": "Read Kb Stats",
+        "operationId": "read_kb_stats_v1_kb_stats_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KbStatsResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/kb/documents": {
+      "get": {
+        "tags": [
+          "results"
+        ],
+        "summary": "Read Kb Documents",
+        "operationId": "read_kb_documents_v1_kb_documents_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KbDocumentsResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/results/retrieval/metrics": {
+      "get": {
+        "tags": [
+          "results"
+        ],
+        "summary": "Read Retrieval Metrics",
+        "operationId": "read_retrieval_metrics_v1_results_retrieval_metrics_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RetrievalMetricsResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/results/retrieval/examples": {
+      "get": {
+        "tags": [
+          "results"
+        ],
+        "summary": "Read Retrieval Examples",
+        "operationId": "read_retrieval_examples_v1_results_retrieval_examples_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RetrievalExamplesResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/results/retrieval/gold": {
+      "get": {
+        "tags": [
+          "results"
+        ],
+        "summary": "Read Retrieval Gold",
+        "operationId": "read_retrieval_gold_v1_results_retrieval_gold_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RetrievalGoldResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/results/explanations/summary": {
+      "get": {
+        "tags": [
+          "results"
+        ],
+        "summary": "Read Explanations Summary",
+        "operationId": "read_explanations_summary_v1_results_explanations_summary_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExplanationsSummaryResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/results/axis3": {
+      "get": {
+        "tags": [
+          "results"
+        ],
+        "summary": "Read Axis3",
+        "operationId": "read_axis3_v1_results_axis3_get",
+        "parameters": [
+          {
+            "name": "dataset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Dataset"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Axis3Response"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/results/relevance": {
+      "get": {
+        "tags": [
+          "results"
+        ],
+        "summary": "Read Relevance",
+        "operationId": "read_relevance_v1_results_relevance_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RelevanceResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/results/runs": {
+      "get": {
+        "tags": [
+          "results"
+        ],
+        "summary": "Read Runs",
+        "operationId": "read_runs_v1_results_runs_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RunsResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/results/training-curves/{dataset}/{model}/{seed}": {
+      "get": {
+        "tags": [
+          "results"
+        ],
+        "summary": "Read Training Curve",
+        "operationId": "read_training_curve_v1_results_training_curves__dataset___model___seed__get",
+        "parameters": [
+          {
+            "name": "dataset",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Dataset"
+            }
+          },
+          {
+            "name": "model",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Model"
+            }
+          },
+          {
+            "name": "seed",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Seed"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TrainingCurveResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/config": {
+      "get": {
+        "tags": [
+          "results"
+        ],
+        "summary": "Read Config",
+        "operationId": "read_config_v1_config_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ConfigResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/verify": {
+      "get": {
+        "tags": [
+          "results"
+        ],
+        "summary": "Read Verify",
+        "operationId": "read_verify_v1_verify_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VerifyResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/figures": {
+      "get": {
+        "tags": [
+          "results"
+        ],
+        "summary": "Read Figures",
+        "operationId": "read_figures_v1_figures_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FiguresListResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/figures/{figure_id}": {
+      "get": {
+        "tags": [
+          "results"
+        ],
+        "summary": "Read Figure Image",
+        "operationId": "read_figure_image_v1_figures__figure_id__get",
+        "parameters": [
+          {
+            "name": "figure_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Figure Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response"
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/spot-check": {
+      "get": {
+        "tags": [
+          "results"
+        ],
+        "summary": "Read Spot Check",
+        "operationId": "read_spot_check_v1_spot_check_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SpotCheckListResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "results"
+        ],
+        "summary": "Write Spot Check",
+        "operationId": "write_spot_check_v1_spot_check_put",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SpotCheckUpdateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SpotCheckUpdateResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/relevance-labels": {
+      "get": {
+        "tags": [
+          "results"
+        ],
+        "summary": "Read Relevance Labels",
+        "operationId": "read_relevance_labels_v1_relevance_labels_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RelevanceLabelsListResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "results"
+        ],
+        "summary": "Write Relevance Label",
+        "operationId": "write_relevance_label_v1_relevance_labels_put",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RelevanceLabelUpdateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RelevanceLabelUpdateResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/relevance/rerun": {
+      "post": {
+        "tags": [
+          "results"
+        ],
+        "summary": "Trigger Relevance Rerun",
+        "operationId": "trigger_relevance_rerun_v1_relevance_rerun_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RelevanceResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AboveCapRow": {
+        "properties": {
+          "dataset": {
+            "type": "string",
+            "title": "Dataset"
+          },
+          "model": {
+            "type": "string",
+            "title": "Model"
+          },
+          "n_engines_above_cap": {
+            "type": "integer",
+            "title": "N Engines Above Cap"
+          },
+          "after_coverage_above_cap": {
+            "type": "number",
+            "title": "After Coverage Above Cap"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "dataset",
+          "model",
+          "n_engines_above_cap",
+          "after_coverage_above_cap"
+        ],
+        "title": "AboveCapRow"
+      },
+      "AccuracyResponse": {
+        "properties": {
+          "source_file": {
+            "type": "string",
+            "title": "Source File"
+          },
+          "generated_at": {
+            "type": "string",
+            "title": "Generated At"
+          },
+          "summary": {
+            "items": {
+              "$ref": "#/components/schemas/AccuracyRow"
+            },
+            "type": "array",
+            "title": "Summary"
+          },
+          "test_error_by_bucket": {
+            "items": {
+              "$ref": "#/components/schemas/TestErrorBucketRow"
+            },
+            "type": "array",
+            "title": "Test Error By Bucket"
+          },
+          "val_residuals": {
+            "items": {
+              "$ref": "#/components/schemas/ValResidualRow"
+            },
+            "type": "array",
+            "title": "Val Residuals"
+          },
+          "per_run": {
+            "items": {
+              "$ref": "#/components/schemas/PerRunMetricRow"
+            },
+            "type": "array",
+            "title": "Per Run"
+          },
+          "nasa_caveat": {
+            "type": "string",
+            "title": "Nasa Caveat"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "source_file",
+          "generated_at",
+          "summary",
+          "test_error_by_bucket",
+          "val_residuals",
+          "per_run",
+          "nasa_caveat"
+        ],
+        "title": "AccuracyResponse"
+      },
+      "AccuracyRow": {
+        "properties": {
+          "dataset": {
+            "type": "string",
+            "title": "Dataset"
+          },
+          "model": {
+            "type": "string",
+            "title": "Model"
+          },
+          "split": {
+            "type": "string",
+            "title": "Split"
+          },
+          "rmse_mean": {
+            "type": "number",
+            "title": "Rmse Mean"
+          },
+          "rmse_std": {
+            "type": "number",
+            "title": "Rmse Std"
+          },
+          "mae_mean": {
+            "type": "number",
+            "title": "Mae Mean"
+          },
+          "mae_std": {
+            "type": "number",
+            "title": "Mae Std"
+          },
+          "nasa_mean": {
+            "type": "number",
+            "title": "Nasa Mean"
+          },
+          "nasa_std": {
+            "type": "number",
+            "title": "Nasa Std"
+          },
+          "rmse_0_30": {
+            "type": "number",
+            "title": "Rmse 0 30"
+          },
+          "rmse_30_100": {
+            "type": "number",
+            "title": "Rmse 30 100"
+          },
+          "rmse_100_125": {
+            "type": "number",
+            "title": "Rmse 100 125"
+          },
+          "rmse_ci_lo": {
+            "type": "number",
+            "title": "Rmse Ci Lo"
+          },
+          "rmse_ci_hi": {
+            "type": "number",
+            "title": "Rmse Ci Hi"
+          },
+          "n_engines": {
+            "type": "integer",
+            "title": "N Engines"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "dataset",
+          "model",
+          "split",
+          "rmse_mean",
+          "rmse_std",
+          "mae_mean",
+          "mae_std",
+          "nasa_mean",
+          "nasa_std",
+          "rmse_0_30",
+          "rmse_30_100",
+          "rmse_100_125",
+          "rmse_ci_lo",
+          "rmse_ci_hi",
+          "n_engines"
+        ],
+        "title": "AccuracyRow"
+      },
+      "Axis1VerdictRow": {
+        "properties": {
+          "dataset": {
+            "type": "string",
+            "title": "Dataset"
+          },
+          "split": {
+            "type": "string",
+            "title": "Split"
+          },
+          "pairs": {
+            "type": "integer",
+            "title": "Pairs"
+          },
+          "distinguishable": {
+            "type": "integer",
+            "title": "Distinguishable"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "dataset",
+          "split",
+          "pairs",
+          "distinguishable"
+        ],
+        "title": "Axis1VerdictRow"
+      },
+      "Axis3OverlapRow": {
+        "properties": {
+          "dataset": {
+            "type": "string",
+            "title": "Dataset"
+          },
+          "a": {
+            "type": "string",
+            "title": "A"
+          },
+          "b": {
+            "type": "string",
+            "title": "B"
+          },
+          "jaccard": {
+            "type": "number",
+            "title": "Jaccard"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "dataset",
+          "a",
+          "b",
+          "jaccard"
+        ],
+        "title": "Axis3OverlapRow"
+      },
+      "Axis3PairedRow": {
+        "properties": {
+          "dataset": {
+            "type": "string",
+            "title": "Dataset"
+          },
+          "metric": {
+            "type": "string",
+            "title": "Metric"
+          },
+          "a": {
+            "type": "string",
+            "title": "A"
+          },
+          "b": {
+            "type": "string",
+            "title": "B"
+          },
+          "mean_diff": {
+            "type": "number",
+            "title": "Mean Diff"
+          },
+          "ci_low": {
+            "type": "number",
+            "title": "Ci Low"
+          },
+          "ci_high": {
+            "type": "number",
+            "title": "Ci High"
+          },
+          "ci_excludes_zero": {
+            "type": "boolean",
+            "title": "Ci Excludes Zero"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "dataset",
+          "metric",
+          "a",
+          "b",
+          "mean_diff",
+          "ci_low",
+          "ci_high",
+          "ci_excludes_zero"
+        ],
+        "title": "Axis3PairedRow"
+      },
+      "Axis3Response": {
+        "properties": {
+          "source_file": {
+            "type": "string",
+            "title": "Source File"
+          },
+          "generated_at": {
+            "type": "string",
+            "title": "Generated At"
+          },
+          "summary": {
+            "items": {
+              "$ref": "#/components/schemas/Axis3SummaryRow"
+            },
+            "type": "array",
+            "title": "Summary"
+          },
+          "paired": {
+            "items": {
+              "$ref": "#/components/schemas/Axis3PairedRow"
+            },
+            "type": "array",
+            "title": "Paired"
+          },
+          "overlap": {
+            "items": {
+              "$ref": "#/components/schemas/Axis3OverlapRow"
+            },
+            "type": "array",
+            "title": "Overlap"
+          },
+          "circular_saturated_flag": {
+            "type": "boolean",
+            "title": "Circular Saturated Flag"
+          },
+          "warning": {
+            "type": "string",
+            "title": "Warning"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "source_file",
+          "generated_at",
+          "summary",
+          "paired",
+          "overlap",
+          "circular_saturated_flag",
+          "warning"
+        ],
+        "title": "Axis3Response"
+      },
+      "Axis3SummaryRow": {
+        "properties": {
+          "dataset": {
+            "type": "string",
+            "title": "Dataset"
+          },
+          "model": {
+            "type": "string",
+            "title": "Model"
+          },
+          "metric": {
+            "type": "string",
+            "title": "Metric"
+          },
+          "mean": {
+            "type": "number",
+            "title": "Mean"
+          },
+          "ci_low": {
+            "type": "number",
+            "title": "Ci Low"
+          },
+          "ci_high": {
+            "type": "number",
+            "title": "Ci High"
+          },
+          "n_engines": {
+            "type": "integer",
+            "title": "N Engines"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "dataset",
+          "model",
+          "metric",
+          "mean",
+          "ci_low",
+          "ci_high",
+          "n_engines"
+        ],
+        "title": "Axis3SummaryRow"
+      },
+      "CalibrationCurveRow": {
+        "properties": {
+          "dataset": {
+            "type": "string",
+            "title": "Dataset"
+          },
+          "model": {
+            "type": "string",
+            "title": "Model"
+          },
+          "seed": {
+            "type": "integer",
+            "title": "Seed"
+          },
+          "split": {
+            "type": "string",
+            "title": "Split"
+          },
+          "nominal": {
+            "type": "number",
+            "title": "Nominal"
+          },
+          "empirical": {
+            "type": "number",
+            "title": "Empirical"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "dataset",
+          "model",
+          "seed",
+          "split",
+          "nominal",
+          "empirical"
+        ],
+        "title": "CalibrationCurveRow"
+      },
+      "Citation": {
+        "properties": {
+          "chunk_id": {
+            "type": "string",
+            "title": "Chunk Id"
+          },
+          "doc_id": {
+            "type": "string",
+            "title": "Doc Id"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "page": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Page"
+          },
+          "license": {
+            "type": "string",
+            "title": "License"
+          },
+          "source_url": {
+            "type": "string",
+            "title": "Source Url"
+          }
+        },
+        "type": "object",
+        "required": [
+          "chunk_id",
+          "doc_id",
+          "title",
+          "license",
+          "source_url"
+        ],
+        "title": "Citation"
+      },
+      "ComponentAttributionResponse": {
+        "properties": {
+          "source_file": {
+            "type": "string",
+            "title": "Source File"
+          },
+          "generated_at": {
+            "type": "string",
+            "title": "Generated At"
+          },
+          "rows": {
+            "items": {
+              "$ref": "#/components/schemas/ComponentImportanceRow"
+            },
+            "type": "array",
+            "title": "Rows"
+          },
+          "unreviewed_map": {
+            "type": "boolean",
+            "title": "Unreviewed Map"
+          },
+          "low_confidence_sensors": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Low Confidence Sensors"
+          },
+          "warning": {
+            "type": "string",
+            "title": "Warning"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "source_file",
+          "generated_at",
+          "rows",
+          "unreviewed_map",
+          "low_confidence_sensors",
+          "warning"
+        ],
+        "title": "ComponentAttributionResponse"
+      },
+      "ComponentImportanceRow": {
+        "properties": {
+          "dataset": {
+            "type": "string",
+            "title": "Dataset"
+          },
+          "model": {
+            "type": "string",
+            "title": "Model"
+          },
+          "component": {
+            "type": "string",
+            "title": "Component"
+          },
+          "importance_mean": {
+            "type": "number",
+            "title": "Importance Mean"
+          },
+          "std_over_seeds": {
+            "type": "number",
+            "title": "Std Over Seeds"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "dataset",
+          "model",
+          "component",
+          "importance_mean",
+          "std_over_seeds"
+        ],
+        "title": "ComponentImportanceRow"
+      },
+      "ConfigResponse": {
+        "properties": {
+          "source_file": {
+            "type": "string",
+            "title": "Source File"
+          },
+          "generated_at": {
+            "type": "string",
+            "title": "Generated At"
+          },
+          "config": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Config"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "source_file",
+          "generated_at",
+          "config"
+        ],
+        "title": "ConfigResponse"
+      },
+      "DatasetCountsOut": {
+        "properties": {
+          "dataset": {
+            "type": "string",
+            "title": "Dataset"
+          },
+          "n_features": {
+            "type": "integer",
+            "title": "N Features"
+          },
+          "n_train_windows": {
+            "type": "integer",
+            "title": "N Train Windows"
+          },
+          "frac_train_windows_at_cap": {
+            "type": "number",
+            "title": "Frac Train Windows At Cap"
+          },
+          "n_test_engines": {
+            "type": "integer",
+            "title": "N Test Engines"
+          },
+          "n_test_above_cap": {
+            "type": "integer",
+            "title": "N Test Above Cap"
+          },
+          "n_test_eol_lt30": {
+            "type": "integer",
+            "title": "N Test Eol Lt30"
+          },
+          "max_test_rul": {
+            "type": "number",
+            "title": "Max Test Rul"
+          },
+          "n_val_engines": {
+            "type": "integer",
+            "title": "N Val Engines"
+          },
+          "n_val_windows": {
+            "type": "integer",
+            "title": "N Val Windows"
+          },
+          "frac_val_windows_at_cap": {
+            "type": "number",
+            "title": "Frac Val Windows At Cap"
+          },
+          "binomial_se_coverage_p085": {
+            "type": "number",
+            "title": "Binomial Se Coverage P085"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "dataset",
+          "n_features",
+          "n_train_windows",
+          "frac_train_windows_at_cap",
+          "n_test_engines",
+          "n_test_above_cap",
+          "n_test_eol_lt30",
+          "max_test_rul",
+          "n_val_engines",
+          "n_val_windows",
+          "frac_val_windows_at_cap",
+          "binomial_se_coverage_p085"
+        ],
+        "title": "DatasetCountsOut"
+      },
+      "EngineWeightedRow": {
+        "properties": {
+          "dataset": {
+            "type": "string",
+            "title": "Dataset"
+          },
+          "model": {
+            "type": "string",
+            "title": "Model"
+          },
+          "val_heldout_pooled_windows": {
+            "type": "number",
+            "title": "Val Heldout Pooled Windows"
+          },
+          "val_heldout_engine_weighted": {
+            "type": "number",
+            "title": "Val Heldout Engine Weighted"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "dataset",
+          "model",
+          "val_heldout_pooled_windows",
+          "val_heldout_engine_weighted"
+        ],
+        "title": "EngineWeightedRow"
+      },
+      "EpochPoint": {
+        "properties": {
+          "epoch": {
+            "type": "integer",
+            "title": "Epoch"
+          },
+          "train_loss": {
+            "type": "number",
+            "title": "Train Loss"
+          },
+          "val_loss": {
+            "type": "number",
+            "title": "Val Loss"
+          },
+          "val_rmse_cycles": {
+            "type": "number",
+            "title": "Val Rmse Cycles"
+          },
+          "val_pred_std_cycles": {
+            "type": "number",
+            "title": "Val Pred Std Cycles"
+          },
+          "lr": {
+            "type": "number",
+            "title": "Lr"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "epoch",
+          "train_loss",
+          "val_loss",
+          "val_rmse_cycles",
+          "val_pred_std_cycles",
+          "lr"
+        ],
+        "title": "EpochPoint"
+      },
+      "ExplainRequest": {
+        "properties": {
+          "dataset": {
+            "type": "string",
+            "enum": [
+              "FD001",
+              "FD003"
+            ],
+            "title": "Dataset"
+          },
+          "model": {
+            "type": "string",
+            "enum": [
+              "lstm",
+              "gru",
+              "cnn_lstm",
+              "lightgbm"
+            ],
+            "title": "Model",
+            "default": "gru"
+          },
+          "unit_id": {
+            "type": "integer",
+            "title": "Unit Id"
+          },
+          "seed": {
+            "type": "integer",
+            "title": "Seed",
+            "default": 42
+          },
+          "use_cache": {
+            "type": "boolean",
+            "title": "Use Cache",
+            "default": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "dataset",
+          "unit_id"
+        ],
+        "title": "ExplainRequest"
+      },
+      "ExplainResponse": {
+        "properties": {
+          "dataset": {
+            "type": "string",
+            "title": "Dataset"
+          },
+          "model": {
+            "type": "string",
+            "title": "Model"
+          },
+          "seed": {
+            "type": "integer",
+            "title": "Seed"
+          },
+          "unit_id": {
+            "type": "integer",
+            "title": "Unit Id"
+          },
+          "rul_pred": {
+            "type": "number",
+            "title": "Rul Pred"
+          },
+          "interval_level": {
+            "type": "number",
+            "title": "Interval Level"
+          },
+          "rul_lo": {
+            "type": "number",
+            "title": "Rul Lo"
+          },
+          "rul_hi": {
+            "type": "number",
+            "title": "Rul Hi"
+          },
+          "health_state": {
+            "type": "string",
+            "title": "Health State"
+          },
+          "top_sensors": {
+            "items": {
+              "$ref": "#/components/schemas/SensorEffect"
+            },
+            "type": "array",
+            "title": "Top Sensors"
+          },
+          "official_true_rul": {
+            "type": "number",
+            "title": "Official True Rul"
+          },
+          "notes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Notes"
+          },
+          "explanation": {
+            "$ref": "#/components/schemas/ExplanationOut"
+          },
+          "disclaimer": {
+            "type": "string",
+            "title": "Disclaimer"
+          }
+        },
+        "type": "object",
+        "required": [
+          "dataset",
+          "model",
+          "seed",
+          "unit_id",
+          "rul_pred",
+          "interval_level",
+          "rul_lo",
+          "rul_hi",
+          "health_state",
+          "top_sensors",
+          "official_true_rul",
+          "notes",
+          "explanation",
+          "disclaimer"
+        ],
+        "title": "ExplainResponse"
+      },
+      "ExplanationOut": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "insufficient_evidence",
+              "unavailable"
+            ],
+            "title": "Status"
+          },
+          "summary": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Summary"
+          },
+          "findings": {
+            "items": {
+              "$ref": "#/components/schemas/FindingOut"
+            },
+            "type": "array",
+            "title": "Findings"
+          },
+          "caveats": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Caveats"
+          },
+          "citations": {
+            "items": {
+              "$ref": "#/components/schemas/Citation"
+            },
+            "type": "array",
+            "title": "Citations"
+          },
+          "validator": {
+            "$ref": "#/components/schemas/ValidatorOut"
+          },
+          "llm": {
+            "$ref": "#/components/schemas/LLMInfo"
+          },
+          "retrieved": {
+            "items": {
+              "$ref": "#/components/schemas/RetrievedChunkOut"
+            },
+            "type": "array",
+            "title": "Retrieved"
+          },
+          "queries": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Queries"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status",
+          "summary",
+          "findings",
+          "caveats",
+          "citations",
+          "validator",
+          "llm"
+        ],
+        "title": "ExplanationOut"
+      },
+      "ExplanationSummaryRow": {
+        "properties": {
+          "file": {
+            "type": "string",
+            "title": "File"
+          },
+          "dataset": {
+            "type": "string",
+            "title": "Dataset"
+          },
+          "model": {
+            "type": "string",
+            "title": "Model"
+          },
+          "seed": {
+            "type": "integer",
+            "title": "Seed"
+          },
+          "unit_id": {
+            "type": "integer",
+            "title": "Unit Id"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "attempts": {
+            "type": "integer",
+            "title": "Attempts"
+          },
+          "validator_passed": {
+            "type": "boolean",
+            "title": "Validator Passed"
+          },
+          "n_findings": {
+            "type": "integer",
+            "title": "N Findings"
+          },
+          "n_citations": {
+            "type": "integer",
+            "title": "N Citations"
+          },
+          "errors": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Errors"
+          },
+          "provider": {
+            "type": "string",
+            "title": "Provider"
+          },
+          "llm_model": {
+            "type": "string",
+            "title": "Llm Model"
+          },
+          "prompt_version": {
+            "type": "string",
+            "title": "Prompt Version"
+          },
+          "latency_s": {
+            "type": "number",
+            "title": "Latency S"
+          },
+          "summary": {
+            "type": "string",
+            "title": "Summary"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "file",
+          "dataset",
+          "model",
+          "seed",
+          "unit_id",
+          "status",
+          "attempts",
+          "validator_passed",
+          "n_findings",
+          "n_citations",
+          "errors",
+          "provider",
+          "llm_model",
+          "prompt_version",
+          "latency_s",
+          "summary"
+        ],
+        "title": "ExplanationSummaryRow"
+      },
+      "ExplanationsSummaryResponse": {
+        "properties": {
+          "source_file": {
+            "type": "string",
+            "title": "Source File"
+          },
+          "generated_at": {
+            "type": "string",
+            "title": "Generated At"
+          },
+          "total_saved": {
+            "type": "integer",
+            "title": "Total Saved"
+          },
+          "counts_by_status": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Counts By Status"
+          },
+          "counts_by_prompt_version": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Counts By Prompt Version"
+          },
+          "rows": {
+            "items": {
+              "$ref": "#/components/schemas/ExplanationSummaryRow"
+            },
+            "type": "array",
+            "title": "Rows"
+          },
+          "failures": {
+            "items": {
+              "$ref": "#/components/schemas/FailureLogRow"
+            },
+            "type": "array",
+            "title": "Failures"
+          },
+          "unseen_eval_note": {
+            "type": "string",
+            "title": "Unseen Eval Note"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "source_file",
+          "generated_at",
+          "total_saved",
+          "counts_by_status",
+          "counts_by_prompt_version",
+          "rows",
+          "failures",
+          "unseen_eval_note"
+        ],
+        "title": "ExplanationsSummaryResponse"
+      },
+      "FailureLogRow": {
+        "properties": {
+          "dataset": {
+            "type": "string",
+            "title": "Dataset"
+          },
+          "model": {
+            "type": "string",
+            "title": "Model"
+          },
+          "seed": {
+            "type": "integer",
+            "title": "Seed"
+          },
+          "unit_id": {
+            "type": "integer",
+            "title": "Unit Id"
+          },
+          "validator": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Validator"
+          },
+          "llm": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Llm"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "dataset",
+          "model",
+          "seed",
+          "unit_id",
+          "validator",
+          "llm"
+        ],
+        "title": "FailureLogRow"
+      },
+      "FigureMeta": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "source_file": {
+            "type": "string",
+            "title": "Source File"
+          },
+          "generated_at": {
+            "type": "string",
+            "title": "Generated At"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "id",
+          "title",
+          "source_file",
+          "generated_at"
+        ],
+        "title": "FigureMeta"
+      },
+      "FiguresListResponse": {
+        "properties": {
+          "source_file": {
+            "type": "string",
+            "title": "Source File"
+          },
+          "generated_at": {
+            "type": "string",
+            "title": "Generated At"
+          },
+          "figures": {
+            "items": {
+              "$ref": "#/components/schemas/FigureMeta"
+            },
+            "type": "array",
+            "title": "Figures"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "source_file",
+          "generated_at",
+          "figures"
+        ],
+        "title": "FiguresListResponse"
+      },
+      "FindingOut": {
+        "properties": {
+          "claim": {
+            "type": "string",
+            "title": "Claim"
+          },
+          "citations": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Citations"
+          }
+        },
+        "type": "object",
+        "required": [
+          "claim",
+          "citations"
+        ],
+        "title": "FindingOut"
+      },
+      "GlobalAttributionResponse": {
+        "properties": {
+          "source_file": {
+            "type": "string",
+            "title": "Source File"
+          },
+          "generated_at": {
+            "type": "string",
+            "title": "Generated At"
+          },
+          "per_seed": {
+            "items": {
+              "$ref": "#/components/schemas/GlobalImportanceRow"
+            },
+            "type": "array",
+            "title": "Per Seed"
+          },
+          "seed_aggregated": {
+            "items": {
+              "$ref": "#/components/schemas/GlobalImportanceAggRow"
+            },
+            "type": "array",
+            "title": "Seed Aggregated"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "source_file",
+          "generated_at",
+          "per_seed",
+          "seed_aggregated"
+        ],
+        "title": "GlobalAttributionResponse"
+      },
+      "GlobalImportanceAggRow": {
+        "properties": {
+          "dataset": {
+            "type": "string",
+            "title": "Dataset"
+          },
+          "model": {
+            "type": "string",
+            "title": "Model"
+          },
+          "feature": {
+            "type": "string",
+            "title": "Feature"
+          },
+          "kind": {
+            "type": "string",
+            "title": "Kind"
+          },
+          "importance_mean": {
+            "type": "number",
+            "title": "Importance Mean"
+          },
+          "seed_std": {
+            "type": "number",
+            "title": "Seed Std"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "dataset",
+          "model",
+          "feature",
+          "kind",
+          "importance_mean",
+          "seed_std"
+        ],
+        "title": "GlobalImportanceAggRow"
+      },
+      "GlobalImportanceRow": {
+        "properties": {
+          "dataset": {
+            "type": "string",
+            "title": "Dataset"
+          },
+          "model": {
+            "type": "string",
+            "title": "Model"
+          },
+          "seed": {
+            "type": "integer",
+            "title": "Seed"
+          },
+          "feature": {
+            "type": "string",
+            "title": "Feature"
+          },
+          "kind": {
+            "type": "string",
+            "title": "Kind"
+          },
+          "baseline_rmse": {
+            "type": "number",
+            "title": "Baseline Rmse"
+          },
+          "importance_mean": {
+            "type": "number",
+            "title": "Importance Mean"
+          },
+          "importance_std": {
+            "type": "number",
+            "title": "Importance Std"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "dataset",
+          "model",
+          "seed",
+          "feature",
+          "kind",
+          "baseline_rmse",
+          "importance_mean",
+          "importance_std"
+        ],
+        "title": "GlobalImportanceRow"
+      },
+      "GoldPoolRow": {
+        "properties": {
+          "qid": {
+            "type": "string",
+            "title": "Qid"
+          },
+          "query": {
+            "type": "string",
+            "title": "Query"
+          },
+          "chunk_id": {
+            "type": "string",
+            "title": "Chunk Id"
+          },
+          "found_by": {
+            "type": "string",
+            "title": "Found By"
+          },
+          "text_start": {
+            "type": "string",
+            "title": "Text Start"
+          },
+          "relevant_yes_no": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Relevant Yes No"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "qid",
+          "query",
+          "chunk_id",
+          "found_by",
+          "text_start"
+        ],
+        "title": "GoldPoolRow"
+      },
+      "GoldQuestionRow": {
+        "properties": {
+          "qid": {
+            "type": "string",
+            "title": "Qid"
+          },
+          "query": {
+            "type": "string",
+            "title": "Query"
+          },
+          "relevant": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "type": "array",
+            "title": "Relevant"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "verified_by_human": {
+            "type": "boolean",
+            "title": "Verified By Human"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "qid",
+          "query",
+          "relevant",
+          "status",
+          "verified_by_human"
+        ],
+        "title": "GoldQuestionRow"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "IntervalPoint": {
+        "properties": {
+          "index": {
+            "type": "integer",
+            "title": "Index"
+          },
+          "cycle": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cycle"
+          },
+          "y_true": {
+            "type": "number",
+            "title": "Y True"
+          },
+          "center": {
+            "type": "number",
+            "title": "Center"
+          },
+          "std": {
+            "type": "number",
+            "title": "Std"
+          },
+          "lo_80": {
+            "type": "number",
+            "title": "Lo 80"
+          },
+          "hi_80": {
+            "type": "number",
+            "title": "Hi 80"
+          },
+          "lo_90": {
+            "type": "number",
+            "title": "Lo 90"
+          },
+          "hi_90": {
+            "type": "number",
+            "title": "Hi 90"
+          },
+          "lo_95": {
+            "type": "number",
+            "title": "Lo 95"
+          },
+          "hi_95": {
+            "type": "number",
+            "title": "Hi 95"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "index",
+          "cycle",
+          "y_true",
+          "center",
+          "std",
+          "lo_80",
+          "hi_80",
+          "lo_90",
+          "hi_90",
+          "lo_95",
+          "hi_95"
+        ],
+        "title": "IntervalPoint"
+      },
+      "KbDocumentRow": {
+        "properties": {
+          "doc_id": {
+            "type": "string",
+            "title": "Doc Id"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "authors": {
+            "type": "string",
+            "title": "Authors"
+          },
+          "url": {
+            "type": "string",
+            "title": "Url"
+          },
+          "license": {
+            "type": "string",
+            "title": "License"
+          },
+          "date_retrieved": {
+            "type": "string",
+            "title": "Date Retrieved"
+          },
+          "local_path": {
+            "type": "string",
+            "title": "Local Path"
+          },
+          "doc_type": {
+            "type": "string",
+            "title": "Doc Type"
+          },
+          "redistribute": {
+            "type": "boolean",
+            "title": "Redistribute"
+          },
+          "included": {
+            "type": "string",
+            "title": "Included"
+          },
+          "notes": {
+            "type": "string",
+            "title": "Notes"
+          },
+          "local_only": {
+            "type": "boolean",
+            "title": "Local Only"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "doc_id",
+          "title",
+          "authors",
+          "url",
+          "license",
+          "date_retrieved",
+          "local_path",
+          "doc_type",
+          "redistribute",
+          "included",
+          "notes",
+          "local_only"
+        ],
+        "title": "KbDocumentRow"
+      },
+      "KbDocumentsResponse": {
+        "properties": {
+          "source_file": {
+            "type": "string",
+            "title": "Source File"
+          },
+          "generated_at": {
+            "type": "string",
+            "title": "Generated At"
+          },
+          "documents": {
+            "items": {
+              "$ref": "#/components/schemas/KbDocumentRow"
+            },
+            "type": "array",
+            "title": "Documents"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "source_file",
+          "generated_at",
+          "documents"
+        ],
+        "title": "KbDocumentsResponse"
+      },
+      "KbStatsResponse": {
+        "properties": {
+          "source_file": {
+            "type": "string",
+            "title": "Source File"
+          },
+          "generated_at": {
+            "type": "string",
+            "title": "Generated At"
+          },
+          "documents": {
+            "type": "integer",
+            "title": "Documents"
+          },
+          "documents_local_only": {
+            "type": "integer",
+            "title": "Documents Local Only"
+          },
+          "chunks": {
+            "type": "integer",
+            "title": "Chunks"
+          },
+          "chunks_shared": {
+            "type": "integer",
+            "title": "Chunks Shared"
+          },
+          "chunks_local_only": {
+            "type": "integer",
+            "title": "Chunks Local Only"
+          },
+          "chunks_below_min_tokens": {
+            "type": "integer",
+            "title": "Chunks Below Min Tokens"
+          },
+          "chunks_above_max_tokens": {
+            "type": "integer",
+            "title": "Chunks Above Max Tokens"
+          },
+          "tokens_min": {
+            "type": "integer",
+            "title": "Tokens Min"
+          },
+          "tokens_median": {
+            "type": "number",
+            "title": "Tokens Median"
+          },
+          "tokens_max": {
+            "type": "integer",
+            "title": "Tokens Max"
+          },
+          "chunk_tokens": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Chunk Tokens"
+          },
+          "chunks_per_document": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Chunks Per Document"
+          },
+          "tag_coverage": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Tag Coverage"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "source_file",
+          "generated_at",
+          "documents",
+          "documents_local_only",
+          "chunks",
+          "chunks_shared",
+          "chunks_local_only",
+          "chunks_below_min_tokens",
+          "chunks_above_max_tokens",
+          "tokens_min",
+          "tokens_median",
+          "tokens_max",
+          "chunk_tokens",
+          "chunks_per_document",
+          "tag_coverage"
+        ],
+        "title": "KbStatsResponse"
+      },
+      "LLMInfo": {
+        "properties": {
+          "provider": {
+            "type": "string",
+            "title": "Provider"
+          },
+          "model": {
+            "type": "string",
+            "title": "Model"
+          },
+          "prompt_version": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Prompt Version"
+          },
+          "generated_at": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Generated At"
+          },
+          "from_cache": {
+            "type": "boolean",
+            "title": "From Cache"
+          },
+          "latency_s": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Latency S"
+          }
+        },
+        "type": "object",
+        "required": [
+          "provider",
+          "model",
+          "from_cache"
+        ],
+        "title": "LLMInfo"
+      },
+      "LgbmQuantileCheckRow": {
+        "properties": {
+          "variant": {
+            "type": "string",
+            "title": "Variant"
+          },
+          "alpha": {
+            "type": "number",
+            "title": "Alpha"
+          },
+          "best_iteration": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Best Iteration"
+          },
+          "val_pinball": {
+            "type": "number",
+            "title": "Val Pinball"
+          },
+          "val_share_below": {
+            "type": "number",
+            "title": "Val Share Below"
+          },
+          "test_share_below": {
+            "type": "number",
+            "title": "Test Share Below"
+          },
+          "n_distinct_val_predictions": {
+            "type": "integer",
+            "title": "N Distinct Val Predictions"
+          },
+          "max_val_prediction": {
+            "type": "number",
+            "title": "Max Val Prediction"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "variant",
+          "alpha",
+          "best_iteration",
+          "val_pinball",
+          "val_share_below",
+          "test_share_below",
+          "n_distinct_val_predictions",
+          "max_val_prediction"
+        ],
+        "title": "LgbmQuantileCheckRow"
+      },
+      "LocalAttributionResponse": {
+        "properties": {
+          "source_file": {
+            "type": "string",
+            "title": "Source File"
+          },
+          "generated_at": {
+            "type": "string",
+            "title": "Generated At"
+          },
+          "rows": {
+            "items": {
+              "$ref": "#/components/schemas/LocalExampleRow"
+            },
+            "type": "array",
+            "title": "Rows"
+          },
+          "sign_convention": {
+            "type": "string",
+            "title": "Sign Convention"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "source_file",
+          "generated_at",
+          "rows",
+          "sign_convention"
+        ],
+        "title": "LocalAttributionResponse"
+      },
+      "LocalExampleRow": {
+        "properties": {
+          "dataset": {
+            "type": "string",
+            "title": "Dataset"
+          },
+          "model": {
+            "type": "string",
+            "title": "Model"
+          },
+          "seed": {
+            "type": "integer",
+            "title": "Seed"
+          },
+          "example": {
+            "type": "string",
+            "title": "Example"
+          },
+          "test_unit": {
+            "type": "integer",
+            "title": "Test Unit"
+          },
+          "true_rul": {
+            "type": "number",
+            "title": "True Rul"
+          },
+          "pred_rul": {
+            "type": "number",
+            "title": "Pred Rul"
+          },
+          "rank": {
+            "type": "integer",
+            "title": "Rank"
+          },
+          "feature": {
+            "type": "string",
+            "title": "Feature"
+          },
+          "kind": {
+            "type": "string",
+            "title": "Kind"
+          },
+          "delta_cycles": {
+            "type": "number",
+            "title": "Delta Cycles"
+          },
+          "in_top_k": {
+            "type": "boolean",
+            "title": "In Top K"
+          },
+          "direction_text": {
+            "type": "string",
+            "title": "Direction Text"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "dataset",
+          "model",
+          "seed",
+          "example",
+          "test_unit",
+          "true_rul",
+          "pred_rul",
+          "rank",
+          "feature",
+          "kind",
+          "delta_cycles",
+          "in_top_k",
+          "direction_text"
+        ],
+        "title": "LocalExampleRow"
+      },
+      "MetaResponse": {
+        "properties": {
+          "source_file": {
+            "type": "string",
+            "title": "Source File"
+          },
+          "generated_at": {
+            "type": "string",
+            "title": "Generated At"
+          },
+          "project_name": {
+            "type": "string",
+            "title": "Project Name"
+          },
+          "api_version": {
+            "type": "string",
+            "title": "Api Version"
+          },
+          "datasets": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Datasets"
+          },
+          "models": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Models"
+          },
+          "model_labels": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Model Labels"
+          },
+          "seeds": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "title": "Seeds"
+          },
+          "rul_cap": {
+            "type": "integer",
+            "title": "Rul Cap"
+          },
+          "window_size": {
+            "type": "integer",
+            "title": "Window Size"
+          },
+          "health_thresholds": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Health Thresholds"
+          },
+          "notices": {
+            "$ref": "#/components/schemas/NoticesOut"
+          },
+          "limitations": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Limitations"
+          },
+          "git_sha": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Git Sha"
+          },
+          "data_fingerprint": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Data Fingerprint"
+          },
+          "counts": {
+            "items": {
+              "$ref": "#/components/schemas/DatasetCountsOut"
+            },
+            "type": "array",
+            "title": "Counts"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "source_file",
+          "generated_at",
+          "project_name",
+          "api_version",
+          "datasets",
+          "models",
+          "model_labels",
+          "seeds",
+          "rul_cap",
+          "window_size",
+          "health_thresholds",
+          "notices",
+          "limitations",
+          "git_sha",
+          "data_fingerprint",
+          "counts"
+        ],
+        "title": "MetaResponse"
+      },
+      "NoticesOut": {
+        "properties": {
+          "notice_a": {
+            "type": "string",
+            "title": "Notice A"
+          },
+          "notice_b": {
+            "type": "string",
+            "title": "Notice B"
+          },
+          "notice_c": {
+            "type": "string",
+            "title": "Notice C"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "notice_a",
+          "notice_b",
+          "notice_c"
+        ],
+        "title": "NoticesOut"
+      },
+      "OverviewResponse": {
+        "properties": {
+          "source_file": {
+            "type": "string",
+            "title": "Source File"
+          },
+          "generated_at": {
+            "type": "string",
+            "title": "Generated At"
+          },
+          "headline": {
+            "type": "string",
+            "title": "Headline"
+          },
+          "subheadline": {
+            "type": "string",
+            "title": "Subheadline"
+          },
+          "three_axis": {
+            "items": {
+              "$ref": "#/components/schemas/ThreeAxisRow"
+            },
+            "type": "array",
+            "title": "Three Axis"
+          },
+          "axis1_verdicts": {
+            "items": {
+              "$ref": "#/components/schemas/Axis1VerdictRow"
+            },
+            "type": "array",
+            "title": "Axis1 Verdicts"
+          },
+          "kpis": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Kpis"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "source_file",
+          "generated_at",
+          "headline",
+          "subheadline",
+          "three_axis",
+          "axis1_verdicts",
+          "kpis"
+        ],
+        "title": "OverviewResponse"
+      },
+      "PairwiseResponse": {
+        "properties": {
+          "source_file": {
+            "type": "string",
+            "title": "Source File"
+          },
+          "generated_at": {
+            "type": "string",
+            "title": "Generated At"
+          },
+          "rows": {
+            "items": {
+              "$ref": "#/components/schemas/PairwiseTestRow"
+            },
+            "type": "array",
+            "title": "Rows"
+          },
+          "verdicts": {
+            "items": {
+              "$ref": "#/components/schemas/Axis1VerdictRow"
+            },
+            "type": "array",
+            "title": "Verdicts"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "source_file",
+          "generated_at",
+          "rows",
+          "verdicts"
+        ],
+        "title": "PairwiseResponse"
+      },
+      "PairwiseTestRow": {
+        "properties": {
+          "dataset": {
+            "type": "string",
+            "title": "Dataset"
+          },
+          "split": {
+            "type": "string",
+            "title": "Split"
+          },
+          "model_a": {
+            "type": "string",
+            "title": "Model A"
+          },
+          "model_b": {
+            "type": "string",
+            "title": "Model B"
+          },
+          "mean_diff_a_minus_b": {
+            "type": "number",
+            "title": "Mean Diff A Minus B"
+          },
+          "ci_lo": {
+            "type": "number",
+            "title": "Ci Lo"
+          },
+          "ci_hi": {
+            "type": "number",
+            "title": "Ci Hi"
+          },
+          "verdict": {
+            "type": "string",
+            "title": "Verdict"
+          },
+          "distinguishable": {
+            "type": "boolean",
+            "title": "Distinguishable"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "dataset",
+          "split",
+          "model_a",
+          "model_b",
+          "mean_diff_a_minus_b",
+          "ci_lo",
+          "ci_hi",
+          "verdict",
+          "distinguishable"
+        ],
+        "title": "PairwiseTestRow"
+      },
+      "PerRunConformalRow": {
+        "properties": {
+          "dataset": {
+            "type": "string",
+            "title": "Dataset"
+          },
+          "model": {
+            "type": "string",
+            "title": "Model"
+          },
+          "seed": {
+            "type": "integer",
+            "title": "Seed"
+          },
+          "split": {
+            "type": "string",
+            "title": "Split"
+          },
+          "level": {
+            "type": "number",
+            "title": "Level"
+          },
+          "q_cycles": {
+            "type": "number",
+            "title": "Q Cycles"
+          },
+          "before_picp": {
+            "type": "number",
+            "title": "Before Picp"
+          },
+          "before_mpiw": {
+            "type": "number",
+            "title": "Before Mpiw"
+          },
+          "before_picp_crit": {
+            "type": "number",
+            "title": "Before Picp Crit"
+          },
+          "before_mpiw_crit": {
+            "type": "number",
+            "title": "Before Mpiw Crit"
+          },
+          "after_picp": {
+            "type": "number",
+            "title": "After Picp"
+          },
+          "after_mpiw": {
+            "type": "number",
+            "title": "After Mpiw"
+          },
+          "after_picp_crit": {
+            "type": "number",
+            "title": "After Picp Crit"
+          },
+          "after_mpiw_crit": {
+            "type": "number",
+            "title": "After Mpiw Crit"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "dataset",
+          "model",
+          "seed",
+          "split",
+          "level",
+          "q_cycles",
+          "before_picp",
+          "before_mpiw",
+          "before_picp_crit",
+          "before_mpiw_crit",
+          "after_picp",
+          "after_mpiw",
+          "after_picp_crit",
+          "after_mpiw_crit"
+        ],
+        "title": "PerRunConformalRow"
+      },
+      "PerRunMetricRow": {
+        "properties": {
+          "dataset": {
+            "type": "string",
+            "title": "Dataset"
+          },
+          "model": {
+            "type": "string",
+            "title": "Model"
+          },
+          "seed": {
+            "type": "integer",
+            "title": "Seed"
+          },
+          "split": {
+            "type": "string",
+            "title": "Split"
+          },
+          "rmse": {
+            "type": "number",
+            "title": "Rmse"
+          },
+          "mae": {
+            "type": "number",
+            "title": "Mae"
+          },
+          "nasa": {
+            "type": "number",
+            "title": "Nasa"
+          },
+          "rmse_0_30": {
+            "type": "number",
+            "title": "Rmse 0 30"
+          },
+          "rmse_30_100": {
+            "type": "number",
+            "title": "Rmse 30 100"
+          },
+          "rmse_100_125": {
+            "type": "number",
+            "title": "Rmse 100 125"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "dataset",
+          "model",
+          "seed",
+          "split",
+          "rmse",
+          "mae",
+          "nasa",
+          "rmse_0_30",
+          "rmse_30_100",
+          "rmse_100_125"
+        ],
+        "title": "PerRunMetricRow"
+      },
+      "PredictRequest": {
+        "properties": {
+          "dataset": {
+            "type": "string",
+            "enum": [
+              "FD001",
+              "FD003"
+            ],
+            "title": "Dataset"
+          },
+          "model": {
+            "type": "string",
+            "enum": [
+              "lstm",
+              "gru",
+              "cnn_lstm",
+              "lightgbm"
+            ],
+            "title": "Model",
+            "default": "gru"
+          },
+          "unit_id": {
+            "type": "integer",
+            "title": "Unit Id"
+          },
+          "seed": {
+            "type": "integer",
+            "title": "Seed",
+            "default": 42
+          }
+        },
+        "type": "object",
+        "required": [
+          "dataset",
+          "unit_id"
+        ],
+        "title": "PredictRequest"
+      },
+      "PredictResponse": {
+        "properties": {
+          "dataset": {
+            "type": "string",
+            "title": "Dataset"
+          },
+          "model": {
+            "type": "string",
+            "title": "Model"
+          },
+          "seed": {
+            "type": "integer",
+            "title": "Seed"
+          },
+          "unit_id": {
+            "type": "integer",
+            "title": "Unit Id"
+          },
+          "rul_pred": {
+            "type": "number",
+            "title": "Rul Pred"
+          },
+          "interval_level": {
+            "type": "number",
+            "title": "Interval Level"
+          },
+          "rul_lo": {
+            "type": "number",
+            "title": "Rul Lo"
+          },
+          "rul_hi": {
+            "type": "number",
+            "title": "Rul Hi"
+          },
+          "health_state": {
+            "type": "string",
+            "title": "Health State"
+          },
+          "top_sensors": {
+            "items": {
+              "$ref": "#/components/schemas/SensorEffect"
+            },
+            "type": "array",
+            "title": "Top Sensors"
+          },
+          "official_true_rul": {
+            "type": "number",
+            "title": "Official True Rul"
+          },
+          "notes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Notes"
+          }
+        },
+        "type": "object",
+        "required": [
+          "dataset",
+          "model",
+          "seed",
+          "unit_id",
+          "rul_pred",
+          "interval_level",
+          "rul_lo",
+          "rul_hi",
+          "health_state",
+          "top_sensors",
+          "official_true_rul",
+          "notes"
+        ],
+        "title": "PredictResponse"
+      },
+      "PredictionPoint": {
+        "properties": {
+          "index": {
+            "type": "integer",
+            "title": "Index"
+          },
+          "unit": {
+            "type": "integer",
+            "title": "Unit"
+          },
+          "end_cycle": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "End Cycle"
+          },
+          "y_true_raw": {
+            "type": "number",
+            "title": "Y True Raw"
+          },
+          "y_true_capped": {
+            "type": "number",
+            "title": "Y True Capped"
+          },
+          "y_pred": {
+            "type": "number",
+            "title": "Y Pred"
+          },
+          "error": {
+            "type": "number",
+            "title": "Error"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "index",
+          "unit",
+          "end_cycle",
+          "y_true_raw",
+          "y_true_capped",
+          "y_pred",
+          "error"
+        ],
+        "title": "PredictionPoint"
+      },
+      "PredictionsResponse": {
+        "properties": {
+          "source_file": {
+            "type": "string",
+            "title": "Source File"
+          },
+          "generated_at": {
+            "type": "string",
+            "title": "Generated At"
+          },
+          "dataset": {
+            "type": "string",
+            "title": "Dataset"
+          },
+          "model": {
+            "type": "string",
+            "title": "Model"
+          },
+          "seed": {
+            "type": "integer",
+            "title": "Seed"
+          },
+          "split": {
+            "type": "string",
+            "enum": [
+              "val",
+              "test"
+            ],
+            "title": "Split"
+          },
+          "total_points": {
+            "type": "integer",
+            "title": "Total Points"
+          },
+          "returned_points": {
+            "type": "integer",
+            "title": "Returned Points"
+          },
+          "downsampled": {
+            "type": "boolean",
+            "title": "Downsampled"
+          },
+          "points": {
+            "items": {
+              "$ref": "#/components/schemas/PredictionPoint"
+            },
+            "type": "array",
+            "title": "Points"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "source_file",
+          "generated_at",
+          "dataset",
+          "model",
+          "seed",
+          "split",
+          "total_points",
+          "returned_points",
+          "downsampled",
+          "points"
+        ],
+        "title": "PredictionsResponse"
+      },
+      "RawBucketRow": {
+        "properties": {
+          "dataset": {
+            "type": "string",
+            "title": "Dataset"
+          },
+          "model": {
+            "type": "string",
+            "title": "Model"
+          },
+          "bucket": {
+            "type": "string",
+            "title": "Bucket"
+          },
+          "n_windows": {
+            "type": "integer",
+            "title": "N Windows"
+          },
+          "raw_coverage": {
+            "type": "number",
+            "title": "Raw Coverage"
+          },
+          "raw_width": {
+            "type": "number",
+            "title": "Raw Width"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "dataset",
+          "model",
+          "bucket",
+          "n_windows",
+          "raw_coverage",
+          "raw_width"
+        ],
+        "title": "RawBucketRow"
+      },
+      "RawByBucketResponse": {
+        "properties": {
+          "source_file": {
+            "type": "string",
+            "title": "Source File"
+          },
+          "generated_at": {
+            "type": "string",
+            "title": "Generated At"
+          },
+          "raw_by_bucket": {
+            "items": {
+              "$ref": "#/components/schemas/RawBucketRow"
+            },
+            "type": "array",
+            "title": "Raw By Bucket"
+          },
+          "val_engine_weighted": {
+            "items": {
+              "$ref": "#/components/schemas/EngineWeightedRow"
+            },
+            "type": "array",
+            "title": "Val Engine Weighted"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "source_file",
+          "generated_at",
+          "raw_by_bucket",
+          "val_engine_weighted"
+        ],
+        "title": "RawByBucketResponse"
+      },
+      "RelevanceLabelRow": {
+        "properties": {
+          "dataset": {
+            "type": "string",
+            "title": "Dataset"
+          },
+          "model": {
+            "type": "string",
+            "title": "Model"
+          },
+          "unit": {
+            "type": "integer",
+            "title": "Unit"
+          },
+          "query": {
+            "type": "string",
+            "title": "Query"
+          },
+          "chunk_id": {
+            "type": "string",
+            "title": "Chunk Id"
+          },
+          "chunk_text": {
+            "type": "string",
+            "title": "Chunk Text"
+          },
+          "label_0_1_2": {
+            "type": "integer",
+            "title": "Label 0 1 2"
+          },
+          "notes": {
+            "type": "string",
+            "title": "Notes"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "dataset",
+          "model",
+          "unit",
+          "query",
+          "chunk_id",
+          "chunk_text",
+          "label_0_1_2",
+          "notes"
+        ],
+        "title": "RelevanceLabelRow"
+      },
+      "RelevanceLabelUpdateRequest": {
+        "properties": {
+          "dataset": {
+            "type": "string",
+            "enum": [
+              "FD001",
+              "FD003"
+            ],
+            "title": "Dataset"
+          },
+          "model": {
+            "type": "string",
+            "enum": [
+              "lstm",
+              "gru",
+              "cnn_lstm",
+              "lightgbm"
+            ],
+            "title": "Model"
+          },
+          "unit": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Unit"
+          },
+          "chunk_id": {
+            "type": "string",
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Chunk Id"
+          },
+          "label_0_1_2": {
+            "type": "integer",
+            "enum": [
+              0,
+              1,
+              2
+            ],
+            "title": "Label 0 1 2"
+          },
+          "notes": {
+            "type": "string",
+            "maxLength": 2000,
+            "title": "Notes",
+            "default": ""
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "dataset",
+          "model",
+          "unit",
+          "chunk_id",
+          "label_0_1_2"
+        ],
+        "title": "RelevanceLabelUpdateRequest"
+      },
+      "RelevanceLabelUpdateResponse": {
+        "properties": {
+          "source_file": {
+            "type": "string",
+            "title": "Source File"
+          },
+          "generated_at": {
+            "type": "string",
+            "title": "Generated At"
+          },
+          "row": {
+            "$ref": "#/components/schemas/RelevanceLabelRow"
+          },
+          "backup_file": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Backup File"
+          },
+          "n_human_reviewed": {
+            "type": "integer",
+            "title": "N Human Reviewed"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "source_file",
+          "generated_at",
+          "row",
+          "backup_file",
+          "n_human_reviewed",
+          "total"
+        ],
+        "title": "RelevanceLabelUpdateResponse"
+      },
+      "RelevanceLabelsListResponse": {
+        "properties": {
+          "source_file": {
+            "type": "string",
+            "title": "Source File"
+          },
+          "generated_at": {
+            "type": "string",
+            "title": "Generated At"
+          },
+          "n_human_reviewed": {
+            "type": "integer",
+            "title": "N Human Reviewed"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "rows": {
+            "items": {
+              "$ref": "#/components/schemas/RelevanceLabelRow"
+            },
+            "type": "array",
+            "title": "Rows"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "source_file",
+          "generated_at",
+          "n_human_reviewed",
+          "total",
+          "rows"
+        ],
+        "title": "RelevanceLabelsListResponse"
+      },
+      "RelevanceResponse": {
+        "properties": {
+          "source_file": {
+            "type": "string",
+            "title": "Source File"
+          },
+          "generated_at": {
+            "type": "string",
+            "title": "Generated At"
+          },
+          "rows": {
+            "items": {
+              "$ref": "#/components/schemas/RelevanceSummaryRow"
+            },
+            "type": "array",
+            "title": "Rows"
+          },
+          "n_human_reviewed": {
+            "type": "integer",
+            "title": "N Human Reviewed"
+          },
+          "total_pairs": {
+            "type": "integer",
+            "title": "Total Pairs"
+          },
+          "statement": {
+            "type": "string",
+            "title": "Statement"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "source_file",
+          "generated_at",
+          "rows",
+          "n_human_reviewed",
+          "total_pairs",
+          "statement"
+        ],
+        "title": "RelevanceResponse"
+      },
+      "RelevanceSummaryRow": {
+        "properties": {
+          "dataset": {
+            "type": "string",
+            "title": "Dataset"
+          },
+          "model": {
+            "type": "string",
+            "title": "Model"
+          },
+          "metric": {
+            "type": "string",
+            "title": "Metric"
+          },
+          "mean": {
+            "type": "number",
+            "title": "Mean"
+          },
+          "ci_low": {
+            "type": "number",
+            "title": "Ci Low"
+          },
+          "ci_high": {
+            "type": "number",
+            "title": "Ci High"
+          },
+          "n_pairs": {
+            "type": "integer",
+            "title": "N Pairs"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "dataset",
+          "model",
+          "metric",
+          "mean",
+          "ci_low",
+          "ci_high",
+          "n_pairs"
+        ],
+        "title": "RelevanceSummaryRow"
+      },
+      "ReportResponse": {
+        "properties": {
+          "source_file": {
+            "type": "string",
+            "title": "Source File"
+          },
+          "generated_at": {
+            "type": "string",
+            "title": "Generated At"
+          },
+          "markdown": {
+            "type": "string",
+            "title": "Markdown"
+          },
+          "encoding_note": {
+            "type": "string",
+            "title": "Encoding Note"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "source_file",
+          "generated_at",
+          "markdown",
+          "encoding_note"
+        ],
+        "title": "ReportResponse"
+      },
+      "RetrievalExampleRow": {
+        "properties": {
+          "dataset": {
+            "type": "string",
+            "title": "Dataset"
+          },
+          "example": {
+            "type": "string",
+            "title": "Example"
+          },
+          "health_state": {
+            "type": "string",
+            "title": "Health State"
+          },
+          "mode": {
+            "type": "string",
+            "title": "Mode"
+          },
+          "model": {
+            "type": "string",
+            "title": "Model"
+          },
+          "predicted_rul": {
+            "type": "number",
+            "title": "Predicted Rul"
+          },
+          "queries": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Queries"
+          },
+          "retrieved": {
+            "items": {
+              "$ref": "#/components/schemas/RetrievedItem"
+            },
+            "type": "array",
+            "title": "Retrieved"
+          },
+          "seed": {
+            "type": "integer",
+            "title": "Seed"
+          },
+          "test_unit": {
+            "type": "integer",
+            "title": "Test Unit"
+          },
+          "top_sensors": {
+            "items": {
+              "$ref": "#/components/schemas/TopSensorDelta"
+            },
+            "type": "array",
+            "title": "Top Sensors"
+          },
+          "true_rul": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "True Rul"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "dataset",
+          "example",
+          "health_state",
+          "mode",
+          "model",
+          "predicted_rul",
+          "queries",
+          "retrieved",
+          "seed",
+          "test_unit",
+          "top_sensors"
+        ],
+        "title": "RetrievalExampleRow"
+      },
+      "RetrievalExamplesResponse": {
+        "properties": {
+          "source_file": {
+            "type": "string",
+            "title": "Source File"
+          },
+          "generated_at": {
+            "type": "string",
+            "title": "Generated At"
+          },
+          "examples": {
+            "items": {
+              "$ref": "#/components/schemas/RetrievalExampleRow"
+            },
+            "type": "array",
+            "title": "Examples"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "source_file",
+          "generated_at",
+          "examples"
+        ],
+        "title": "RetrievalExamplesResponse"
+      },
+      "RetrievalGoldResponse": {
+        "properties": {
+          "source_file": {
+            "type": "string",
+            "title": "Source File"
+          },
+          "generated_at": {
+            "type": "string",
+            "title": "Generated At"
+          },
+          "total_questions": {
+            "type": "integer",
+            "title": "Total Questions"
+          },
+          "n_verified_by_human": {
+            "type": "integer",
+            "title": "N Verified By Human"
+          },
+          "questions": {
+            "items": {
+              "$ref": "#/components/schemas/GoldQuestionRow"
+            },
+            "type": "array",
+            "title": "Questions"
+          },
+          "review_pool": {
+            "items": {
+              "$ref": "#/components/schemas/GoldPoolRow"
+            },
+            "type": "array",
+            "title": "Review Pool"
+          },
+          "warning": {
+            "type": "string",
+            "title": "Warning"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "source_file",
+          "generated_at",
+          "total_questions",
+          "n_verified_by_human",
+          "questions",
+          "review_pool",
+          "warning"
+        ],
+        "title": "RetrievalGoldResponse"
+      },
+      "RetrievalMetricRow": {
+        "properties": {
+          "mode": {
+            "type": "string",
+            "title": "Mode"
+          },
+          "metric": {
+            "type": "string",
+            "title": "Metric"
+          },
+          "mean": {
+            "type": "number",
+            "title": "Mean"
+          },
+          "ci_low": {
+            "type": "number",
+            "title": "Ci Low"
+          },
+          "ci_high": {
+            "type": "number",
+            "title": "Ci High"
+          },
+          "n_queries": {
+            "type": "integer",
+            "title": "N Queries"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "mode",
+          "metric",
+          "mean",
+          "ci_low",
+          "ci_high",
+          "n_queries"
+        ],
+        "title": "RetrievalMetricRow"
+      },
+      "RetrievalMetricsResponse": {
+        "properties": {
+          "source_file": {
+            "type": "string",
+            "title": "Source File"
+          },
+          "generated_at": {
+            "type": "string",
+            "title": "Generated At"
+          },
+          "metrics": {
+            "items": {
+              "$ref": "#/components/schemas/RetrievalMetricRow"
+            },
+            "type": "array",
+            "title": "Metrics"
+          },
+          "paired": {
+            "items": {
+              "$ref": "#/components/schemas/RetrievalPairedRow"
+            },
+            "type": "array",
+            "title": "Paired"
+          },
+          "run_info": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Run Info"
+          },
+          "verdict": {
+            "type": "string",
+            "title": "Verdict"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "source_file",
+          "generated_at",
+          "metrics",
+          "paired",
+          "run_info",
+          "verdict"
+        ],
+        "title": "RetrievalMetricsResponse"
+      },
+      "RetrievalPairedRow": {
+        "properties": {
+          "comparison": {
+            "type": "string",
+            "title": "Comparison"
+          },
+          "metric": {
+            "type": "string",
+            "title": "Metric"
+          },
+          "mean_diff": {
+            "type": "number",
+            "title": "Mean Diff"
+          },
+          "ci_low": {
+            "type": "number",
+            "title": "Ci Low"
+          },
+          "ci_high": {
+            "type": "number",
+            "title": "Ci High"
+          },
+          "ci_excludes_zero": {
+            "type": "boolean",
+            "title": "Ci Excludes Zero"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "comparison",
+          "metric",
+          "mean_diff",
+          "ci_low",
+          "ci_high",
+          "ci_excludes_zero"
+        ],
+        "title": "RetrievalPairedRow"
+      },
+      "RetrievedChunkOut": {
+        "properties": {
+          "chunk_id": {
+            "type": "string",
+            "title": "Chunk Id"
+          },
+          "score": {
+            "type": "number",
+            "title": "Score"
+          },
+          "dense_rank": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dense Rank"
+          },
+          "bm25_rank": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bm25 Rank"
+          }
+        },
+        "type": "object",
+        "required": [
+          "chunk_id",
+          "score"
+        ],
+        "title": "RetrievedChunkOut"
+      },
+      "RetrievedItem": {
+        "properties": {
+          "chunk_id": {
+            "type": "string",
+            "title": "Chunk Id"
+          },
+          "score": {
+            "type": "number",
+            "title": "Score"
+          },
+          "dense_rank": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Dense Rank"
+          },
+          "bm25_rank": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bm25 Rank"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "chunk_id",
+          "score"
+        ],
+        "title": "RetrievedItem"
+      },
+      "RunMetadataRow": {
+        "properties": {
+          "run_id": {
+            "type": "string",
+            "title": "Run Id"
+          },
+          "dataset": {
+            "type": "string",
+            "title": "Dataset"
+          },
+          "model": {
+            "type": "string",
+            "title": "Model"
+          },
+          "seed": {
+            "type": "integer",
+            "title": "Seed"
+          },
+          "n_features": {
+            "type": "integer",
+            "title": "N Features"
+          },
+          "n_engineered_features": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "N Engineered Features"
+          },
+          "param_count": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Param Count"
+          },
+          "best_epoch": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Best Epoch"
+          },
+          "epochs_run": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Epochs Run"
+          },
+          "best_iteration_point": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Best Iteration Point"
+          },
+          "best_val_rmse_cycles": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Best Val Rmse Cycles"
+          },
+          "val_pred_std_cycles": {
+            "type": "number",
+            "title": "Val Pred Std Cycles"
+          },
+          "collapsed": {
+            "type": "boolean",
+            "title": "Collapsed"
+          },
+          "has_learning_curve": {
+            "type": "boolean",
+            "title": "Has Learning Curve"
+          },
+          "git_sha": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Git Sha"
+          },
+          "config_hash": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Config Hash"
+          },
+          "data_checksum": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Data Checksum"
+          },
+          "library_versions": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Library Versions"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "run_id",
+          "dataset",
+          "model",
+          "seed",
+          "n_features",
+          "val_pred_std_cycles",
+          "collapsed",
+          "has_learning_curve",
+          "git_sha",
+          "config_hash",
+          "data_checksum",
+          "library_versions"
+        ],
+        "title": "RunMetadataRow"
+      },
+      "RunsResponse": {
+        "properties": {
+          "source_file": {
+            "type": "string",
+            "title": "Source File"
+          },
+          "generated_at": {
+            "type": "string",
+            "title": "Generated At"
+          },
+          "runs": {
+            "items": {
+              "$ref": "#/components/schemas/RunMetadataRow"
+            },
+            "type": "array",
+            "title": "Runs"
+          },
+          "min_val_pred_std_cycles": {
+            "type": "number",
+            "title": "Min Val Pred Std Cycles"
+          },
+          "n_collapsed": {
+            "type": "integer",
+            "title": "N Collapsed"
+          },
+          "split_manifests": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Split Manifests"
+          },
+          "train_seconds_note": {
+            "type": "string",
+            "title": "Train Seconds Note"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "source_file",
+          "generated_at",
+          "runs",
+          "min_val_pred_std_cycles",
+          "n_collapsed",
+          "split_manifests",
+          "train_seconds_note"
+        ],
+        "title": "RunsResponse"
+      },
+      "SensorEffect": {
+        "properties": {
+          "feature": {
+            "type": "string",
+            "title": "Feature"
+          },
+          "kind": {
+            "type": "string",
+            "title": "Kind"
+          },
+          "delta_cycles": {
+            "type": "number",
+            "title": "Delta Cycles"
+          }
+        },
+        "type": "object",
+        "required": [
+          "feature",
+          "kind",
+          "delta_cycles"
+        ],
+        "title": "SensorEffect"
+      },
+      "SensorInfoRow": {
+        "properties": {
+          "sensor_id": {
+            "type": "string",
+            "title": "Sensor Id"
+          },
+          "symbol": {
+            "type": "string",
+            "title": "Symbol"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description"
+          },
+          "unit": {
+            "type": "string",
+            "title": "Unit"
+          },
+          "used_by": {
+            "type": "string",
+            "title": "Used By"
+          },
+          "component": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Component"
+          },
+          "mapping_confidence": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mapping Confidence"
+          },
+          "mapping_why": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mapping Why"
+          },
+          "trends": {
+            "items": {
+              "$ref": "#/components/schemas/SensorTrendOut"
+            },
+            "type": "array",
+            "title": "Trends"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "sensor_id",
+          "symbol",
+          "description",
+          "unit",
+          "used_by",
+          "component",
+          "mapping_confidence",
+          "mapping_why",
+          "trends"
+        ],
+        "title": "SensorInfoRow"
+      },
+      "SensorTrendOut": {
+        "properties": {
+          "dataset": {
+            "type": "string",
+            "title": "Dataset"
+          },
+          "spearman_vs_rul": {
+            "type": "number",
+            "title": "Spearman Vs Rul"
+          },
+          "median_change": {
+            "type": "number",
+            "title": "Median Change"
+          },
+          "frac_engines_rising": {
+            "type": "number",
+            "title": "Frac Engines Rising"
+          },
+          "n_engines": {
+            "type": "integer",
+            "title": "N Engines"
+          },
+          "direction_hint": {
+            "type": "string",
+            "title": "Direction Hint"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "dataset",
+          "spearman_vs_rul",
+          "median_change",
+          "frac_engines_rising",
+          "n_engines",
+          "direction_hint"
+        ],
+        "title": "SensorTrendOut"
+      },
+      "SensorsResponse": {
+        "properties": {
+          "source_file": {
+            "type": "string",
+            "title": "Source File"
+          },
+          "generated_at": {
+            "type": "string",
+            "title": "Generated At"
+          },
+          "sensors": {
+            "items": {
+              "$ref": "#/components/schemas/SensorInfoRow"
+            },
+            "type": "array",
+            "title": "Sensors"
+          },
+          "unreviewed_map": {
+            "type": "boolean",
+            "title": "Unreviewed Map"
+          },
+          "low_confidence_sensors": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Low Confidence Sensors"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "source_file",
+          "generated_at",
+          "sensors",
+          "unreviewed_map",
+          "low_confidence_sensors"
+        ],
+        "title": "SensorsResponse"
+      },
+      "SpotCheckListResponse": {
+        "properties": {
+          "source_file": {
+            "type": "string",
+            "title": "Source File"
+          },
+          "generated_at": {
+            "type": "string",
+            "title": "Generated At"
+          },
+          "n_rated": {
+            "type": "integer",
+            "title": "N Rated"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "rows": {
+            "items": {
+              "$ref": "#/components/schemas/SpotCheckRow"
+            },
+            "type": "array",
+            "title": "Rows"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "source_file",
+          "generated_at",
+          "n_rated",
+          "total",
+          "rows"
+        ],
+        "title": "SpotCheckListResponse"
+      },
+      "SpotCheckRow": {
+        "properties": {
+          "file": {
+            "type": "string",
+            "title": "File"
+          },
+          "dataset": {
+            "type": "string",
+            "title": "Dataset"
+          },
+          "model": {
+            "type": "string",
+            "title": "Model"
+          },
+          "unit_id": {
+            "type": "integer",
+            "title": "Unit Id"
+          },
+          "status": {
+            "type": "string",
+            "title": "Status"
+          },
+          "summary": {
+            "type": "string",
+            "title": "Summary"
+          },
+          "citations_valid": {
+            "type": "string",
+            "title": "Citations Valid"
+          },
+          "reasoning_acceptable": {
+            "type": "string",
+            "title": "Reasoning Acceptable"
+          },
+          "notes": {
+            "type": "string",
+            "title": "Notes"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "file",
+          "dataset",
+          "model",
+          "unit_id",
+          "status",
+          "summary",
+          "citations_valid",
+          "reasoning_acceptable",
+          "notes"
+        ],
+        "title": "SpotCheckRow"
+      },
+      "SpotCheckUpdateRequest": {
+        "properties": {
+          "file": {
+            "type": "string",
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "File"
+          },
+          "reasoning_acceptable": {
+            "type": "string",
+            "enum": [
+              "",
+              "yes",
+              "no"
+            ],
+            "title": "Reasoning Acceptable"
+          },
+          "notes": {
+            "type": "string",
+            "maxLength": 2000,
+            "title": "Notes",
+            "default": ""
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "file",
+          "reasoning_acceptable"
+        ],
+        "title": "SpotCheckUpdateRequest"
+      },
+      "SpotCheckUpdateResponse": {
+        "properties": {
+          "source_file": {
+            "type": "string",
+            "title": "Source File"
+          },
+          "generated_at": {
+            "type": "string",
+            "title": "Generated At"
+          },
+          "row": {
+            "$ref": "#/components/schemas/SpotCheckRow"
+          },
+          "n_rated": {
+            "type": "integer",
+            "title": "N Rated"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "source_file",
+          "generated_at",
+          "row",
+          "n_rated",
+          "total"
+        ],
+        "title": "SpotCheckUpdateResponse"
+      },
+      "StabilityResponse": {
+        "properties": {
+          "source_file": {
+            "type": "string",
+            "title": "Source File"
+          },
+          "generated_at": {
+            "type": "string",
+            "title": "Generated At"
+          },
+          "rows": {
+            "items": {
+              "$ref": "#/components/schemas/StabilityRow"
+            },
+            "type": "array",
+            "title": "Rows"
+          },
+          "flags": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Flags"
+          },
+          "note": {
+            "type": "string",
+            "title": "Note"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "source_file",
+          "generated_at",
+          "rows",
+          "flags",
+          "note"
+        ],
+        "title": "StabilityResponse"
+      },
+      "StabilityRow": {
+        "properties": {
+          "dataset": {
+            "type": "string",
+            "title": "Dataset"
+          },
+          "scope": {
+            "type": "string",
+            "title": "Scope"
+          },
+          "a": {
+            "type": "string",
+            "title": "A"
+          },
+          "b": {
+            "type": "string",
+            "title": "B"
+          },
+          "kendall_tau": {
+            "type": "number",
+            "title": "Kendall Tau"
+          },
+          "top5_overlap": {
+            "type": "number",
+            "title": "Top5 Overlap"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "dataset",
+          "scope",
+          "a",
+          "b",
+          "kendall_tau",
+          "top5_overlap"
+        ],
+        "title": "StabilityRow"
+      },
+      "TestErrorBucketRow": {
+        "properties": {
+          "dataset": {
+            "type": "string",
+            "title": "Dataset"
+          },
+          "model": {
+            "type": "string",
+            "title": "Model"
+          },
+          "bucket": {
+            "type": "string",
+            "title": "Bucket"
+          },
+          "n_engines": {
+            "type": "integer",
+            "title": "N Engines"
+          },
+          "mean_signed_error": {
+            "type": "number",
+            "title": "Mean Signed Error"
+          },
+          "rmse": {
+            "type": "number",
+            "title": "Rmse"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "dataset",
+          "model",
+          "bucket",
+          "n_engines",
+          "mean_signed_error",
+          "rmse"
+        ],
+        "title": "TestErrorBucketRow"
+      },
+      "ThreeAxisRow": {
+        "properties": {
+          "dataset": {
+            "type": "string",
+            "title": "Dataset"
+          },
+          "model": {
+            "type": "string",
+            "title": "Model"
+          },
+          "rmse_test_raw": {
+            "type": "number",
+            "title": "Rmse Test Raw"
+          },
+          "rmse_test_raw_std": {
+            "type": "number",
+            "title": "Rmse Test Raw Std"
+          },
+          "rmse_test_raw_ci_lo": {
+            "type": "number",
+            "title": "Rmse Test Raw Ci Lo"
+          },
+          "rmse_test_raw_ci_hi": {
+            "type": "number",
+            "title": "Rmse Test Raw Ci Hi"
+          },
+          "nasa_test_raw": {
+            "type": "number",
+            "title": "Nasa Test Raw"
+          },
+          "rmse_test_capped": {
+            "type": "number",
+            "title": "Rmse Test Capped"
+          },
+          "rmse_test_capped_std": {
+            "type": "number",
+            "title": "Rmse Test Capped Std"
+          },
+          "rmse_test_capped_ci_lo": {
+            "type": "number",
+            "title": "Rmse Test Capped Ci Lo"
+          },
+          "rmse_test_capped_ci_hi": {
+            "type": "number",
+            "title": "Rmse Test Capped Ci Hi"
+          },
+          "nasa_test_capped": {
+            "type": "number",
+            "title": "Nasa Test Capped"
+          },
+          "picp_val_heldout": {
+            "type": "number",
+            "title": "Picp Val Heldout"
+          },
+          "picp_val_heldout_std": {
+            "type": "number",
+            "title": "Picp Val Heldout Std"
+          },
+          "picp_before_val_heldout": {
+            "type": "number",
+            "title": "Picp Before Val Heldout"
+          },
+          "picp_test_raw": {
+            "type": "number",
+            "title": "Picp Test Raw"
+          },
+          "picp_test_raw_std": {
+            "type": "number",
+            "title": "Picp Test Raw Std"
+          },
+          "picp_before_test_raw": {
+            "type": "number",
+            "title": "Picp Before Test Raw"
+          },
+          "mpiw_after": {
+            "type": "number",
+            "title": "Mpiw After"
+          },
+          "mpiw_before": {
+            "type": "number",
+            "title": "Mpiw Before"
+          },
+          "picp_test_capped": {
+            "type": "number",
+            "title": "Picp Test Capped"
+          },
+          "picp_test_capped_std": {
+            "type": "number",
+            "title": "Picp Test Capped Std"
+          },
+          "picp_before_test_capped": {
+            "type": "number",
+            "title": "Picp Before Test Capped"
+          },
+          "sensor_hit": {
+            "type": "number",
+            "title": "Sensor Hit"
+          },
+          "sensor_hit_ci_lo": {
+            "type": "number",
+            "title": "Sensor Hit Ci Lo"
+          },
+          "sensor_hit_ci_hi": {
+            "type": "number",
+            "title": "Sensor Hit Ci Hi"
+          },
+          "evidence_overlap": {
+            "type": "number",
+            "title": "Evidence Overlap"
+          },
+          "relevance_mean_label": {
+            "type": "number",
+            "title": "Relevance Mean Label"
+          },
+          "relevance_n_pairs": {
+            "type": "integer",
+            "title": "Relevance N Pairs"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "dataset",
+          "model",
+          "rmse_test_raw",
+          "rmse_test_raw_std",
+          "rmse_test_raw_ci_lo",
+          "rmse_test_raw_ci_hi",
+          "nasa_test_raw",
+          "rmse_test_capped",
+          "rmse_test_capped_std",
+          "rmse_test_capped_ci_lo",
+          "rmse_test_capped_ci_hi",
+          "nasa_test_capped",
+          "picp_val_heldout",
+          "picp_val_heldout_std",
+          "picp_before_val_heldout",
+          "picp_test_raw",
+          "picp_test_raw_std",
+          "picp_before_test_raw",
+          "mpiw_after",
+          "mpiw_before",
+          "picp_test_capped",
+          "picp_test_capped_std",
+          "picp_before_test_capped",
+          "sensor_hit",
+          "sensor_hit_ci_lo",
+          "sensor_hit_ci_hi",
+          "evidence_overlap",
+          "relevance_mean_label",
+          "relevance_n_pairs"
+        ],
+        "title": "ThreeAxisRow"
+      },
+      "TopSensorDelta": {
+        "properties": {
+          "feature": {
+            "type": "string",
+            "title": "Feature"
+          },
+          "delta_cycles": {
+            "type": "number",
+            "title": "Delta Cycles"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "feature",
+          "delta_cycles"
+        ],
+        "title": "TopSensorDelta"
+      },
+      "TrainingCurveResponse": {
+        "properties": {
+          "source_file": {
+            "type": "string",
+            "title": "Source File"
+          },
+          "generated_at": {
+            "type": "string",
+            "title": "Generated At"
+          },
+          "dataset": {
+            "type": "string",
+            "title": "Dataset"
+          },
+          "model": {
+            "type": "string",
+            "title": "Model"
+          },
+          "seed": {
+            "type": "integer",
+            "title": "Seed"
+          },
+          "has_epochs": {
+            "type": "boolean",
+            "title": "Has Epochs"
+          },
+          "epochs": {
+            "items": {
+              "$ref": "#/components/schemas/EpochPoint"
+            },
+            "type": "array",
+            "title": "Epochs"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Note"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "source_file",
+          "generated_at",
+          "dataset",
+          "model",
+          "seed",
+          "has_epochs",
+          "epochs"
+        ],
+        "title": "TrainingCurveResponse"
+      },
+      "UncertaintyResponse": {
+        "properties": {
+          "source_file": {
+            "type": "string",
+            "title": "Source File"
+          },
+          "generated_at": {
+            "type": "string",
+            "title": "Generated At"
+          },
+          "summary": {
+            "items": {
+              "$ref": "#/components/schemas/UncertaintyRow"
+            },
+            "type": "array",
+            "title": "Summary"
+          },
+          "per_run": {
+            "items": {
+              "$ref": "#/components/schemas/PerRunConformalRow"
+            },
+            "type": "array",
+            "title": "Per Run"
+          },
+          "calibration_curve": {
+            "items": {
+              "$ref": "#/components/schemas/CalibrationCurveRow"
+            },
+            "type": "array",
+            "title": "Calibration Curve"
+          },
+          "lgbm_quantile_check": {
+            "items": {
+              "$ref": "#/components/schemas/LgbmQuantileCheckRow"
+            },
+            "type": "array",
+            "title": "Lgbm Quantile Check"
+          },
+          "above_cap": {
+            "items": {
+              "$ref": "#/components/schemas/AboveCapRow"
+            },
+            "type": "array",
+            "title": "Above Cap"
+          },
+          "upper_bounds": {
+            "items": {
+              "$ref": "#/components/schemas/UpperBoundRow"
+            },
+            "type": "array",
+            "title": "Upper Bounds"
+          },
+          "binomial_noise_note": {
+            "type": "string",
+            "title": "Binomial Noise Note"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "source_file",
+          "generated_at",
+          "summary",
+          "per_run",
+          "calibration_curve",
+          "lgbm_quantile_check",
+          "above_cap",
+          "upper_bounds",
+          "binomial_noise_note"
+        ],
+        "title": "UncertaintyResponse"
+      },
+      "UncertaintyRow": {
+        "properties": {
+          "dataset": {
+            "type": "string",
+            "title": "Dataset"
+          },
+          "model": {
+            "type": "string",
+            "title": "Model"
+          },
+          "split": {
+            "type": "string",
+            "title": "Split"
+          },
+          "level": {
+            "type": "number",
+            "title": "Level"
+          },
+          "q_cycles": {
+            "type": "number",
+            "title": "Q Cycles"
+          },
+          "before_picp": {
+            "type": "number",
+            "title": "Before Picp"
+          },
+          "after_picp": {
+            "type": "number",
+            "title": "After Picp"
+          },
+          "after_picp_std": {
+            "type": "number",
+            "title": "After Picp Std"
+          },
+          "before_mpiw": {
+            "type": "number",
+            "title": "Before Mpiw"
+          },
+          "after_mpiw": {
+            "type": "number",
+            "title": "After Mpiw"
+          },
+          "before_picp_crit": {
+            "type": "number",
+            "title": "Before Picp Crit"
+          },
+          "after_picp_crit": {
+            "type": "number",
+            "title": "After Picp Crit"
+          },
+          "before_mpiw_crit": {
+            "type": "number",
+            "title": "Before Mpiw Crit"
+          },
+          "after_mpiw_crit": {
+            "type": "number",
+            "title": "After Mpiw Crit"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "dataset",
+          "model",
+          "split",
+          "level",
+          "q_cycles",
+          "before_picp",
+          "after_picp",
+          "after_picp_std",
+          "before_mpiw",
+          "after_mpiw",
+          "before_picp_crit",
+          "after_picp_crit",
+          "before_mpiw_crit",
+          "after_mpiw_crit"
+        ],
+        "title": "UncertaintyRow"
+      },
+      "UnitIntervalsResponse": {
+        "properties": {
+          "source_file": {
+            "type": "string",
+            "title": "Source File"
+          },
+          "generated_at": {
+            "type": "string",
+            "title": "Generated At"
+          },
+          "dataset": {
+            "type": "string",
+            "title": "Dataset"
+          },
+          "model": {
+            "type": "string",
+            "title": "Model"
+          },
+          "seed": {
+            "type": "integer",
+            "title": "Seed"
+          },
+          "unit": {
+            "type": "integer",
+            "title": "Unit"
+          },
+          "split": {
+            "type": "string",
+            "enum": [
+              "val",
+              "test"
+            ],
+            "title": "Split"
+          },
+          "available_units": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "title": "Available Units"
+          },
+          "points": {
+            "items": {
+              "$ref": "#/components/schemas/IntervalPoint"
+            },
+            "type": "array",
+            "title": "Points"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "source_file",
+          "generated_at",
+          "dataset",
+          "model",
+          "seed",
+          "unit",
+          "split",
+          "available_units",
+          "points"
+        ],
+        "title": "UnitIntervalsResponse"
+      },
+      "UpperBoundRow": {
+        "properties": {
+          "dataset": {
+            "type": "string",
+            "title": "Dataset"
+          },
+          "model": {
+            "type": "string",
+            "title": "Model"
+          },
+          "max_test_point": {
+            "type": "number",
+            "title": "Max Test Point"
+          },
+          "max_test_upper_raw": {
+            "type": "number",
+            "title": "Max Test Upper Raw"
+          },
+          "max_test_upper_after": {
+            "type": "number",
+            "title": "Max Test Upper After"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "dataset",
+          "model",
+          "max_test_point",
+          "max_test_upper_raw",
+          "max_test_upper_after"
+        ],
+        "title": "UpperBoundRow"
+      },
+      "ValResidualRow": {
+        "properties": {
+          "dataset": {
+            "type": "string",
+            "title": "Dataset"
+          },
+          "model": {
+            "type": "string",
+            "title": "Model"
+          },
+          "val_resid_mean": {
+            "type": "number",
+            "title": "Val Resid Mean"
+          },
+          "val_resid_std": {
+            "type": "number",
+            "title": "Val Resid Std"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "dataset",
+          "model",
+          "val_resid_mean",
+          "val_resid_std"
+        ],
+        "title": "ValResidualRow"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      },
+      "ValidatorOut": {
+        "properties": {
+          "passed": {
+            "type": "boolean",
+            "title": "Passed"
+          },
+          "errors": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Errors"
+          },
+          "attempts": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Attempts"
+          }
+        },
+        "type": "object",
+        "required": [
+          "passed"
+        ],
+        "title": "ValidatorOut"
+      },
+      "VerifyFileStatus": {
+        "properties": {
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "path": {
+            "type": "string",
+            "title": "Path"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "OK",
+              "MISSING"
+            ],
+            "title": "Status"
+          },
+          "bytes": {
+            "type": "integer",
+            "title": "Bytes"
+          },
+          "mtime_utc": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Mtime Utc"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "label",
+          "path",
+          "status",
+          "bytes"
+        ],
+        "title": "VerifyFileStatus"
+      },
+      "VerifyResponse": {
+        "properties": {
+          "source_file": {
+            "type": "string",
+            "title": "Source File"
+          },
+          "generated_at": {
+            "type": "string",
+            "title": "Generated At"
+          },
+          "files": {
+            "items": {
+              "$ref": "#/components/schemas/VerifyFileStatus"
+            },
+            "type": "array",
+            "title": "Files"
+          },
+          "n_ok": {
+            "type": "integer",
+            "title": "N Ok"
+          },
+          "n_total": {
+            "type": "integer",
+            "title": "N Total"
+          },
+          "kb_chunks": {
+            "type": "integer",
+            "title": "Kb Chunks"
+          },
+          "kb_chunks_shared": {
+            "type": "integer",
+            "title": "Kb Chunks Shared"
+          },
+          "kb_chunks_local": {
+            "type": "integer",
+            "title": "Kb Chunks Local"
+          },
+          "saved_explanations": {
+            "type": "integer",
+            "title": "Saved Explanations"
+          },
+          "training_logs": {
+            "type": "integer",
+            "title": "Training Logs"
+          },
+          "openapi_v4_present": {
+            "type": "boolean",
+            "title": "Openapi V4 Present"
+          },
+          "api_version": {
+            "type": "string",
+            "title": "Api Version"
+          },
+          "api_status": {
+            "type": "string",
+            "title": "Api Status"
+          },
+          "data_fingerprint": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Data Fingerprint"
+          },
+          "test_suite_note": {
+            "type": "string",
+            "title": "Test Suite Note"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "source_file",
+          "generated_at",
+          "files",
+          "n_ok",
+          "n_total",
+          "kb_chunks",
+          "kb_chunks_shared",
+          "kb_chunks_local",
+          "saved_explanations",
+          "training_logs",
+          "openapi_v4_present",
+          "api_version",
+          "api_status",
+          "data_fingerprint",
+          "test_suite_note"
+        ],
+        "title": "VerifyResponse"
+      },
+      "WorstEngineRow": {
+        "properties": {
+          "dataset": {
+            "type": "string",
+            "title": "Dataset"
+          },
+          "model": {
+            "type": "string",
+            "title": "Model"
+          },
+          "rank": {
+            "type": "integer",
+            "title": "Rank"
+          },
+          "engine": {
+            "type": "integer",
+            "title": "Engine"
+          },
+          "true_rul": {
+            "type": "number",
+            "title": "True Rul"
+          },
+          "pred_seed_mean": {
+            "type": "number",
+            "title": "Pred Seed Mean"
+          },
+          "error": {
+            "type": "number",
+            "title": "Error"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "dataset",
+          "model",
+          "rank",
+          "engine",
+          "true_rul",
+          "pred_seed_mean",
+          "error"
+        ],
+        "title": "WorstEngineRow"
+      },
+      "WorstEnginesResponse": {
+        "properties": {
+          "source_file": {
+            "type": "string",
+            "title": "Source File"
+          },
+          "generated_at": {
+            "type": "string",
+            "title": "Generated At"
+          },
+          "engines": {
+            "items": {
+              "$ref": "#/components/schemas/WorstEngineRow"
+            },
+            "type": "array",
+            "title": "Engines"
+          },
+          "overlap": {
+            "items": {
+              "$ref": "#/components/schemas/WorstOverlapRow"
+            },
+            "type": "array",
+            "title": "Overlap"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "source_file",
+          "generated_at",
+          "engines",
+          "overlap"
+        ],
+        "title": "WorstEnginesResponse"
+      },
+      "WorstOverlapRow": {
+        "properties": {
+          "dataset": {
+            "type": "string",
+            "title": "Dataset"
+          },
+          "top_k": {
+            "type": "integer",
+            "title": "Top K"
+          },
+          "shared_by_all_4_models": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "title": "Shared By All 4 Models"
+          },
+          "n_shared": {
+            "type": "integer",
+            "title": "N Shared"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "dataset",
+          "top_k",
+          "shared_by_all_4_models",
+          "n_shared"
+        ],
+        "title": "WorstOverlapRow"
+      }
+    }
+  }
+}

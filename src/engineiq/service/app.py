@@ -8,12 +8,16 @@ reachable. The prediction itself is always available from /v1/predict."""
 from __future__ import annotations
 
 import json
+import os
 from functools import lru_cache
 from pathlib import Path
 from typing import Literal
 
 import numpy as np
 from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from engineiq.config import load_settings
@@ -28,7 +32,20 @@ ModelName = Literal["lstm", "gru", "cnn_lstm", "lightgbm"]
 LEVEL = 0.90
 TAG = int(round(LEVEL * 100))
 
-app = FastAPI(title="EngineIQ", version="0.3.0")
+app = FastAPI(title="EngineIQ", version="0.4.0")
+
+_cors_origins = [
+    o.strip()
+    for o in os.environ.get("ENGINEIQ_CORS_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173").split(",")
+    if o.strip()
+]
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=_cors_origins,
+    allow_credentials=False,
+    allow_methods=["GET", "POST", "PUT", "OPTIONS"],
+    allow_headers=["*"],
+)
 
 
 class PredictRequest(BaseModel):
@@ -330,3 +347,27 @@ def get_chunk(chunk_id: str) -> dict:
         if c.chunk_id == chunk_id:
             return c.model_dump()
     raise HTTPException(404, f"Unknown chunk_id: {chunk_id}")
+
+
+from engineiq.service.routes_results import router as results_router  # noqa: E402
+
+app.include_router(results_router)
+
+_FRONTEND_DIST = Path(__file__).resolve().parents[3] / "frontend" / "dist"
+if (_FRONTEND_DIST / "assets").exists():
+    app.mount("/app/assets", StaticFiles(directory=str(_FRONTEND_DIST / "assets")), name="frontend_assets")
+
+
+@app.get("/app", include_in_schema=False)
+@app.get("/app/{full_path:path}", include_in_schema=False)
+def serve_spa(full_path: str = "") -> FileResponse:
+    if not _FRONTEND_DIST.exists():
+        raise HTTPException(404, "Frontend build not found (run `npm run build` inside frontend/).")
+    if full_path and ".." not in full_path:
+        candidate = _FRONTEND_DIST / full_path
+        if candidate.is_file():
+            return FileResponse(candidate)
+    index_file = _FRONTEND_DIST / "index.html"
+    if not index_file.exists():
+        raise HTTPException(404, "Frontend index.html missing.")
+    return FileResponse(index_file)

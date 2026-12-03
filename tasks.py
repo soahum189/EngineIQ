@@ -9,6 +9,7 @@ macOS, 2026-11-10).
 """
 from __future__ import annotations
 
+import shutil
 import subprocess
 import sys
 
@@ -47,6 +48,10 @@ TASKS: dict[str, tuple[str, list[list[str]]]] = {
                                                                                   "lightgbm")]
               + [M + ["engineiq.rag.axis3", "retrieve"], M + ["engineiq.rag.eval_relevance"]]),
     "results": ("Phase 12: three-axis table and RESULTS.md", [M + ["engineiq.evaluation.three_axis"]]),
+    "ui2": ("Serve FastAPI v0.4.0 API + built React SPA at http://127.0.0.1:8000/app",
+            [M + ["uvicorn", "engineiq.service.app:app", "--host", "127.0.0.1", "--port", "8000"]]),
+    "ui2-dev": ("Start Vite development server for frontend/ at http://127.0.0.1:5173",
+                [[shutil.which("npm") or "npm", "--prefix", "frontend", "run", "dev"]]),
 }
 TASKS["reproduce"] = ("raw data -> RESULTS.md (long; NOT yet run end to end, see CONTEXT.md)",
                       [c for t in ("data", "train", "accuracy", "uncertainty", "attribution", "kb", "retrieval",

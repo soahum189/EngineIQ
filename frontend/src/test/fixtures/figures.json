@@ -1,0 +1,66 @@
+{
+  "source_file": "results/phase5/figures, results/phase6",
+  "generated_at": "2026-10-21T12:11:33+00:00",
+  "figures": [
+    {
+      "id": "FD001_error_vs_rul_test",
+      "title": "FD001 Error vs True RUL (test)",
+      "source_file": "results/phase5/figures/FD001_error_vs_rul_test.png",
+      "generated_at": "2026-10-20T11:34:30+00:00"
+    },
+    {
+      "id": "FD001_residuals_val",
+      "title": "FD001 Validation Residuals",
+      "source_file": "results/phase5/figures/FD001_residuals_val.png",
+      "generated_at": "2026-10-20T11:34:32+00:00"
+    },
+    {
+      "id": "FD001_scatter_test",
+      "title": "FD001 Predicted vs True RUL (test)",
+      "source_file": "results/phase5/figures/FD001_scatter_test.png",
+      "generated_at": "2026-10-20T11:34:29+00:00"
+    },
+    {
+      "id": "FD001_trajectories_val",
+      "title": "FD001 Validation Trajectories",
+      "source_file": "results/phase5/figures/FD001_trajectories_val.png",
+      "generated_at": "2026-10-20T11:34:31+00:00"
+    },
+    {
+      "id": "FD003_error_vs_rul_test",
+      "title": "FD003 Error vs True RUL (test)",
+      "source_file": "results/phase5/figures/FD003_error_vs_rul_test.png",
+      "generated_at": "2026-10-20T11:34:33+00:00"
+    },
+    {
+      "id": "FD003_residuals_val",
+      "title": "FD003 Validation Residuals",
+      "source_file": "results/phase5/figures/FD003_residuals_val.png",
+      "generated_at": "2026-10-20T11:34:35+00:00"
+    },
+    {
+      "id": "FD003_scatter_test",
+      "title": "FD003 Predicted vs True RUL (test)",
+      "source_file": "results/phase5/figures/FD003_scatter_test.png",
+      "generated_at": "2026-10-20T11:34:33+00:00"
+    },
+    {
+      "id": "FD003_trajectories_val",
+      "title": "FD003 Validation Trajectories",
+      "source_file": "results/phase5/figures/FD003_trajectories_val.png",
+      "generated_at": "2026-10-20T11:34:34+00:00"
+    },
+    {
+      "id": "calibration_FD001",
+      "title": "FD001 Calibration Curve (Phase 6)",
+      "source_file": "results/phase6/calibration_FD001.png",
+      "generated_at": "2026-10-21T12:11:32+00:00"
+    },
+    {
+      "id": "calibration_FD003",
+      "title": "FD003 Calibration Curve (Phase 6)",
+      "source_file": "results/phase6/calibration_FD003.png",
+      "generated_at": "2026-10-21T12:11:33+00:00"
+    }
+  ]
+}

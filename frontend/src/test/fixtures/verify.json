@@ -1,0 +1,337 @@
+{
+  "source_file": "src/engineiq/dashboard/data_access.py",
+  "generated_at": "2026-12-03T20:12:08.979862+00:00",
+  "files": [
+    {
+      "label": "Overview results markdown",
+      "path": "RESULTS.md",
+      "status": "OK",
+      "bytes": 4849,
+      "mtime_utc": "2026-12-01 07:10:35 UTC"
+    },
+    {
+      "label": "Limitations markdown",
+      "path": "LIMITATIONS.md",
+      "status": "OK",
+      "bytes": 3596,
+      "mtime_utc": "2026-12-01 08:28:07 UTC"
+    },
+    {
+      "label": "Base configuration",
+      "path": "configs/base.yaml",
+      "status": "OK",
+      "bytes": 2237,
+      "mtime_utc": "2026-11-17 10:26:01 UTC"
+    },
+    {
+      "label": "Split manifest FD001",
+      "path": "results/phase3/split_manifest_FD001.json",
+      "status": "OK",
+      "bytes": 1211,
+      "mtime_utc": "2026-10-21 11:52:12 UTC"
+    },
+    {
+      "label": "Split manifest FD003",
+      "path": "results/phase3/split_manifest_FD003.json",
+      "status": "OK",
+      "bytes": 1223,
+      "mtime_utc": "2026-10-21 11:55:15 UTC"
+    },
+    {
+      "label": "Accuracy table",
+      "path": "results/phase5/accuracy_table.csv",
+      "status": "OK",
+      "bytes": 5175,
+      "mtime_utc": "2026-10-20 11:09:41 UTC"
+    },
+    {
+      "label": "Pairwise bootstrap tests",
+      "path": "results/phase5/pairwise_tests.csv",
+      "status": "OK",
+      "bytes": 3934,
+      "mtime_utc": "2026-10-20 11:09:41 UTC"
+    },
+    {
+      "label": "Per-run metrics",
+      "path": "results/phase5/per_run_metrics.csv",
+      "status": "OK",
+      "bytes": 15750,
+      "mtime_utc": "2026-10-20 11:09:41 UTC"
+    },
+    {
+      "label": "FD001 error vs RUL figure",
+      "path": "results/phase5/figures/FD001_error_vs_rul_test.png",
+      "status": "OK",
+      "bytes": 89316,
+      "mtime_utc": "2026-10-20 11:34:30 UTC"
+    },
+    {
+      "label": "FD001 residuals figure",
+      "path": "results/phase5/figures/FD001_residuals_val.png",
+      "status": "OK",
+      "bytes": 53402,
+      "mtime_utc": "2026-10-20 11:34:32 UTC"
+    },
+    {
+      "label": "FD001 scatter figure",
+      "path": "results/phase5/figures/FD001_scatter_test.png",
+      "status": "OK",
+      "bytes": 124115,
+      "mtime_utc": "2026-10-20 11:34:29 UTC"
+    },
+    {
+      "label": "FD001 trajectories figure",
+      "path": "results/phase5/figures/FD001_trajectories_val.png",
+      "status": "OK",
+      "bytes": 244145,
+      "mtime_utc": "2026-10-20 11:34:31 UTC"
+    },
+    {
+      "label": "FD003 error vs RUL figure",
+      "path": "results/phase5/figures/FD003_error_vs_rul_test.png",
+      "status": "OK",
+      "bytes": 85518,
+      "mtime_utc": "2026-10-20 11:34:33 UTC"
+    },
+    {
+      "label": "FD003 residuals figure",
+      "path": "results/phase5/figures/FD003_residuals_val.png",
+      "status": "OK",
+      "bytes": 53907,
+      "mtime_utc": "2026-10-20 11:34:35 UTC"
+    },
+    {
+      "label": "FD003 scatter figure",
+      "path": "results/phase5/figures/FD003_scatter_test.png",
+      "status": "OK",
+      "bytes": 125697,
+      "mtime_utc": "2026-10-20 11:34:33 UTC"
+    },
+    {
+      "label": "FD003 trajectories figure",
+      "path": "results/phase5/figures/FD003_trajectories_val.png",
+      "status": "OK",
+      "bytes": 251569,
+      "mtime_utc": "2026-10-20 11:34:34 UTC"
+    },
+    {
+      "label": "Uncertainty table",
+      "path": "results/phase6/uncertainty_table.csv",
+      "status": "OK",
+      "bytes": 14049,
+      "mtime_utc": "2026-10-21 13:58:01 UTC"
+    },
+    {
+      "label": "Calibration curve data",
+      "path": "results/phase6/calibration_curve.csv",
+      "status": "OK",
+      "bytes": 38076,
+      "mtime_utc": "2026-10-21 12:11:30 UTC"
+    },
+    {
+      "label": "Calibration figure FD001",
+      "path": "results/phase6/calibration_FD001.png",
+      "status": "OK",
+      "bytes": 103016,
+      "mtime_utc": "2026-10-21 12:11:32 UTC"
+    },
+    {
+      "label": "Calibration figure FD003",
+      "path": "results/phase6/calibration_FD003.png",
+      "status": "OK",
+      "bytes": 99925,
+      "mtime_utc": "2026-10-21 12:11:33 UTC"
+    },
+    {
+      "label": "Permutation importance",
+      "path": "results/phase7/permutation_importance.csv",
+      "status": "OK",
+      "bytes": 63667,
+      "mtime_utc": "2026-10-22 19:06:49 UTC"
+    },
+    {
+      "label": "Attribution rank stability",
+      "path": "results/phase7/stability.csv",
+      "status": "OK",
+      "bytes": 5426,
+      "mtime_utc": "2026-10-22 19:06:52 UTC"
+    },
+    {
+      "label": "Component importance",
+      "path": "results/phase7/component_importance.csv",
+      "status": "OK",
+      "bytes": 3823,
+      "mtime_utc": "2026-10-22 19:23:53 UTC"
+    },
+    {
+      "label": "Local occlusion examples",
+      "path": "results/phase7/local_examples.csv",
+      "status": "OK",
+      "bytes": 41257,
+      "mtime_utc": "2026-10-22 19:06:49 UTC"
+    },
+    {
+      "label": "KB stats",
+      "path": "results/phase8/kb_stats.json",
+      "status": "OK",
+      "bytes": 1006,
+      "mtime_utc": "2026-11-10 09:26:51 UTC"
+    },
+    {
+      "label": "Retrieval metrics",
+      "path": "results/phase9/retrieval_metrics.csv",
+      "status": "OK",
+      "bytes": 591,
+      "mtime_utc": "2026-11-09 20:57:10 UTC"
+    },
+    {
+      "label": "Retrieval paired tests",
+      "path": "results/phase9/retrieval_paired.csv",
+      "status": "OK",
+      "bytes": 570,
+      "mtime_utc": "2026-11-09 20:57:10 UTC"
+    },
+    {
+      "label": "Example retrievals",
+      "path": "results/phase9/example_retrievals.jsonl",
+      "status": "OK",
+      "bytes": 35231,
+      "mtime_utc": "2026-11-15 20:51:15 UTC"
+    },
+    {
+      "label": "Phase 10 summary",
+      "path": "results/phase10/summary.csv",
+      "status": "OK",
+      "bytes": 7364,
+      "mtime_utc": "2026-12-01 07:38:20 UTC"
+    },
+    {
+      "label": "Phase 10 failures",
+      "path": "results/phase10/failures.jsonl",
+      "status": "OK",
+      "bytes": 5536,
+      "mtime_utc": "2026-12-01 12:49:22 UTC"
+    },
+    {
+      "label": "Phase 10 spot-check sheet",
+      "path": "results/phase10/spot_check.csv",
+      "status": "OK",
+      "bytes": 6505,
+      "mtime_utc": "2026-12-01 07:38:20 UTC"
+    },
+    {
+      "label": "Relevance summary",
+      "path": "results/phase11/relevance_summary.csv",
+      "status": "OK",
+      "bytes": 1853,
+      "mtime_utc": "2026-12-01 07:11:25 UTC"
+    },
+    {
+      "label": "Axis 3 summary",
+      "path": "results/phase11/axis3_summary.csv",
+      "status": "OK",
+      "bytes": 1277,
+      "mtime_utc": "2026-11-10 00:04:15 UTC"
+    },
+    {
+      "label": "Axis 3 paired tests",
+      "path": "results/phase11/axis3_paired.csv",
+      "status": "OK",
+      "bytes": 2250,
+      "mtime_utc": "2026-11-10 00:04:15 UTC"
+    },
+    {
+      "label": "Axis 3 evidence overlap",
+      "path": "results/phase11/axis3_overlap.csv",
+      "status": "OK",
+      "bytes": 338,
+      "mtime_utc": "2026-11-10 00:04:15 UTC"
+    },
+    {
+      "label": "Three-axis summary table",
+      "path": "results/phase12/three_axis.csv",
+      "status": "OK",
+      "bytes": 2181,
+      "mtime_utc": "2026-12-01 07:10:34 UTC"
+    },
+    {
+      "label": "Axis 1 verdicts",
+      "path": "results/phase12/axis1_verdicts.csv",
+      "status": "OK",
+      "bytes": 153,
+      "mtime_utc": "2026-12-01 07:10:34 UTC"
+    },
+    {
+      "label": "Paper dataset counts",
+      "path": "results/paper/counts.csv",
+      "status": "OK",
+      "bytes": 397,
+      "mtime_utc": "2026-11-09 19:17:27 UTC"
+    },
+    {
+      "label": "Paper LightGBM quantile check",
+      "path": "results/paper/lgbm_quantile_check.csv",
+      "status": "OK",
+      "bytes": 1236,
+      "mtime_utc": "2026-11-09 19:18:31 UTC"
+    },
+    {
+      "label": "Paper LightGBM best iterations",
+      "path": "results/paper/lgbm_best_iterations.csv",
+      "status": "OK",
+      "bytes": 1284,
+      "mtime_utc": "2026-11-09 19:18:31 UTC"
+    },
+    {
+      "label": "Paper raw coverage by bucket",
+      "path": "results/paper/raw_coverage_by_bucket.csv",
+      "status": "OK",
+      "bytes": 1493,
+      "mtime_utc": "2026-11-09 19:17:27 UTC"
+    },
+    {
+      "label": "Paper test coverage above cap",
+      "path": "results/paper/test_coverage_above_cap.csv",
+      "status": "OK",
+      "bytes": 326,
+      "mtime_utc": "2026-11-09 19:17:27 UTC"
+    },
+    {
+      "label": "Paper test error by bucket",
+      "path": "results/paper/test_error_by_bucket.csv",
+      "status": "OK",
+      "bytes": 2421,
+      "mtime_utc": "2026-11-09 19:17:27 UTC"
+    },
+    {
+      "label": "Relevance labels CSV",
+      "path": "data/knowledge_base/relevance_labels.csv",
+      "status": "OK",
+      "bytes": 40338,
+      "mtime_utc": "2026-11-17 14:27:08 UTC"
+    }
+  ],
+  "n_ok": 44,
+  "n_total": 44,
+  "kb_chunks": 162,
+  "kb_chunks_shared": 135,
+  "kb_chunks_local": 27,
+  "saved_explanations": 17,
+  "training_logs": 30,
+  "openapi_v4_present": true,
+  "api_version": "0.4.0",
+  "api_status": "ok",
+  "data_fingerprint": {
+    "FD001": {
+      "train": [20631, 26],
+      "test": [13096, 26],
+      "rul": [100, 1]
+    },
+    "FD003": {
+      "train": [24720, 26],
+      "test": [16596, 26],
+      "rul": [100, 1]
+    }
+  },
+  "test_suite_note": "Baseline test count before UI v2 additions: 117 passed (run `python tasks.py test` locally for live test verification)."
+}

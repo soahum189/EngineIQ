@@ -1,0 +1,740 @@
+{
+  "source_file": "results/paper/worst_test_engines.csv",
+  "generated_at": "2026-11-09T19:17:27+00:00",
+  "engines": [
+    {
+      "dataset": "FD001",
+      "model": "lstm",
+      "rank": 1,
+      "engine": 67,
+      "true_rul": 77.0,
+      "pred_seed_mean": 116.29740295410156,
+      "error": 39.29740295410156
+    },
+    {
+      "dataset": "FD001",
+      "model": "lstm",
+      "rank": 2,
+      "engine": 93,
+      "true_rul": 85.0,
+      "pred_seed_mean": 46.8974853515625,
+      "error": -38.1025146484375
+    },
+    {
+      "dataset": "FD001",
+      "model": "lstm",
+      "rank": 3,
+      "engine": 79,
+      "true_rul": 63.0,
+      "pred_seed_mean": 98.06672668457031,
+      "error": 35.06672668457031
+    },
+    {
+      "dataset": "FD001",
+      "model": "lstm",
+      "rank": 4,
+      "engine": 25,
+      "true_rul": 145.0,
+      "pred_seed_mean": 111.6329132080078,
+      "error": -33.36708679199219
+    },
+    {
+      "dataset": "FD001",
+      "model": "lstm",
+      "rank": 5,
+      "engine": 45,
+      "true_rul": 114.0,
+      "pred_seed_mean": 80.66689758300781,
+      "error": -33.33310241699219
+    },
+    {
+      "dataset": "FD001",
+      "model": "lstm",
+      "rank": 6,
+      "engine": 86,
+      "true_rul": 89.0,
+      "pred_seed_mean": 118.75906219482422,
+      "error": 29.759062194824224
+    },
+    {
+      "dataset": "FD001",
+      "model": "lstm",
+      "rank": 7,
+      "engine": 27,
+      "true_rul": 66.0,
+      "pred_seed_mean": 94.66928405761719,
+      "error": 28.66928405761719
+    },
+    {
+      "dataset": "FD001",
+      "model": "lstm",
+      "rank": 8,
+      "engine": 96,
+      "true_rul": 137.0,
+      "pred_seed_mean": 108.5815414428711,
+      "error": -28.4184585571289
+    },
+    {
+      "dataset": "FD001",
+      "model": "lstm",
+      "rank": 9,
+      "engine": 47,
+      "true_rul": 135.0,
+      "pred_seed_mean": 106.87718505859375,
+      "error": -28.122814941406247
+    },
+    {
+      "dataset": "FD001",
+      "model": "lstm",
+      "rank": 10,
+      "engine": 21,
+      "true_rul": 57.0,
+      "pred_seed_mean": 83.53132934570313,
+      "error": 26.531329345703128
+    },
+    {
+      "dataset": "FD001",
+      "model": "gru",
+      "rank": 1,
+      "engine": 93,
+      "true_rul": 85.0,
+      "pred_seed_mean": 45.94012451171875,
+      "error": -39.05987548828125
+    },
+    {
+      "dataset": "FD001",
+      "model": "gru",
+      "rank": 2,
+      "engine": 79,
+      "true_rul": 63.0,
+      "pred_seed_mean": 101.36397552490234,
+      "error": 38.363975524902344
+    },
+    {
+      "dataset": "FD001",
+      "model": "gru",
+      "rank": 3,
+      "engine": 67,
+      "true_rul": 77.0,
+      "pred_seed_mean": 115.03084869384766,
+      "error": 38.03084869384766
+    },
+    {
+      "dataset": "FD001",
+      "model": "gru",
+      "rank": 4,
+      "engine": 96,
+      "true_rul": 137.0,
+      "pred_seed_mean": 103.80975646972657,
+      "error": -33.190243530273435
+    },
+    {
+      "dataset": "FD001",
+      "model": "gru",
+      "rank": 5,
+      "engine": 45,
+      "true_rul": 114.0,
+      "pred_seed_mean": 80.87798614501953,
+      "error": -33.122013854980466
+    },
+    {
+      "dataset": "FD001",
+      "model": "gru",
+      "rank": 6,
+      "engine": 25,
+      "true_rul": 145.0,
+      "pred_seed_mean": 112.20551452636718,
+      "error": -32.79448547363282
+    },
+    {
+      "dataset": "FD001",
+      "model": "gru",
+      "rank": 7,
+      "engine": 86,
+      "true_rul": 89.0,
+      "pred_seed_mean": 118.08402404785156,
+      "error": 29.084024047851557
+    },
+    {
+      "dataset": "FD001",
+      "model": "gru",
+      "rank": 8,
+      "engine": 27,
+      "true_rul": 66.0,
+      "pred_seed_mean": 94.70412902832031,
+      "error": 28.70412902832031
+    },
+    {
+      "dataset": "FD001",
+      "model": "gru",
+      "rank": 9,
+      "engine": 15,
+      "true_rul": 83.0,
+      "pred_seed_mean": 110.75276641845703,
+      "error": 27.75276641845703
+    },
+    {
+      "dataset": "FD001",
+      "model": "gru",
+      "rank": 10,
+      "engine": 47,
+      "true_rul": 135.0,
+      "pred_seed_mean": 109.0434814453125,
+      "error": -25.956518554687506
+    },
+    {
+      "dataset": "FD001",
+      "model": "cnn_lstm",
+      "rank": 1,
+      "engine": 67,
+      "true_rul": 77.0,
+      "pred_seed_mean": 119.2860107421875,
+      "error": 42.2860107421875
+    },
+    {
+      "dataset": "FD001",
+      "model": "cnn_lstm",
+      "rank": 2,
+      "engine": 79,
+      "true_rul": 63.0,
+      "pred_seed_mean": 101.08656158447266,
+      "error": 38.08656158447266
+    },
+    {
+      "dataset": "FD001",
+      "model": "cnn_lstm",
+      "rank": 3,
+      "engine": 93,
+      "true_rul": 85.0,
+      "pred_seed_mean": 48.74054946899414,
+      "error": -36.25945053100586
+    },
+    {
+      "dataset": "FD001",
+      "model": "cnn_lstm",
+      "rank": 4,
+      "engine": 25,
+      "true_rul": 145.0,
+      "pred_seed_mean": 109.98186950683593,
+      "error": -35.018130493164065
+    },
+    {
+      "dataset": "FD001",
+      "model": "cnn_lstm",
+      "rank": 5,
+      "engine": 27,
+      "true_rul": 66.0,
+      "pred_seed_mean": 97.86661071777344,
+      "error": 31.86661071777344
+    },
+    {
+      "dataset": "FD001",
+      "model": "cnn_lstm",
+      "rank": 6,
+      "engine": 45,
+      "true_rul": 114.0,
+      "pred_seed_mean": 82.7401107788086,
+      "error": -31.2598892211914
+    },
+    {
+      "dataset": "FD001",
+      "model": "cnn_lstm",
+      "rank": 7,
+      "engine": 96,
+      "true_rul": 137.0,
+      "pred_seed_mean": 109.57796630859374,
+      "error": -27.422033691406256
+    },
+    {
+      "dataset": "FD001",
+      "model": "cnn_lstm",
+      "rank": 8,
+      "engine": 86,
+      "true_rul": 89.0,
+      "pred_seed_mean": 115.08522491455078,
+      "error": 26.08522491455078
+    },
+    {
+      "dataset": "FD001",
+      "model": "cnn_lstm",
+      "rank": 9,
+      "engine": 15,
+      "true_rul": 83.0,
+      "pred_seed_mean": 108.98432769775391,
+      "error": 25.984327697753912
+    },
+    {
+      "dataset": "FD001",
+      "model": "cnn_lstm",
+      "rank": 10,
+      "engine": 47,
+      "true_rul": 135.0,
+      "pred_seed_mean": 109.09599304199219,
+      "error": -25.904006958007812
+    },
+    {
+      "dataset": "FD001",
+      "model": "lightgbm",
+      "rank": 1,
+      "engine": 45,
+      "true_rul": 114.0,
+      "pred_seed_mean": 67.86697942327943,
+      "error": -46.13302057672057
+    },
+    {
+      "dataset": "FD001",
+      "model": "lightgbm",
+      "rank": 2,
+      "engine": 93,
+      "true_rul": 85.0,
+      "pred_seed_mean": 49.22840607196731,
+      "error": -35.77159392803269
+    },
+    {
+      "dataset": "FD001",
+      "model": "lightgbm",
+      "rank": 3,
+      "engine": 94,
+      "true_rul": 55.0,
+      "pred_seed_mean": 90.56730784243746,
+      "error": 35.56730784243746
+    },
+    {
+      "dataset": "FD001",
+      "model": "lightgbm",
+      "rank": 4,
+      "engine": 67,
+      "true_rul": 77.0,
+      "pred_seed_mean": 111.63912577580984,
+      "error": 34.639125775809845
+    },
+    {
+      "dataset": "FD001",
+      "model": "lightgbm",
+      "rank": 5,
+      "engine": 47,
+      "true_rul": 135.0,
+      "pred_seed_mean": 101.0970626483261,
+      "error": -33.9029373516739
+    },
+    {
+      "dataset": "FD001",
+      "model": "lightgbm",
+      "rank": 6,
+      "engine": 96,
+      "true_rul": 137.0,
+      "pred_seed_mean": 106.77623636092343,
+      "error": -30.223763639076566
+    },
+    {
+      "dataset": "FD001",
+      "model": "lightgbm",
+      "rank": 7,
+      "engine": 25,
+      "true_rul": 145.0,
+      "pred_seed_mean": 116.33097634193089,
+      "error": -28.669023658069108
+    },
+    {
+      "dataset": "FD001",
+      "model": "lightgbm",
+      "rank": 8,
+      "engine": 3,
+      "true_rul": 69.0,
+      "pred_seed_mean": 41.60839942296086,
+      "error": -27.391600577039142
+    },
+    {
+      "dataset": "FD001",
+      "model": "lightgbm",
+      "rank": 9,
+      "engine": 55,
+      "true_rul": 137.0,
+      "pred_seed_mean": 110.32527424851155,
+      "error": -26.674725751488452
+    },
+    {
+      "dataset": "FD001",
+      "model": "lightgbm",
+      "rank": 10,
+      "engine": 27,
+      "true_rul": 66.0,
+      "pred_seed_mean": 92.62694281516063,
+      "error": 26.626942815160632
+    },
+    {
+      "dataset": "FD003",
+      "model": "lstm",
+      "rank": 1,
+      "engine": 34,
+      "true_rul": 65.0,
+      "pred_seed_mean": 106.41265106201172,
+      "error": 41.41265106201172
+    },
+    {
+      "dataset": "FD003",
+      "model": "lstm",
+      "rank": 2,
+      "engine": 19,
+      "true_rul": 85.0,
+      "pred_seed_mean": 118.76197052001953,
+      "error": 33.76197052001953
+    },
+    {
+      "dataset": "FD003",
+      "model": "lstm",
+      "rank": 3,
+      "engine": 96,
+      "true_rul": 113.0,
+      "pred_seed_mean": 79.81342468261718,
+      "error": -33.18657531738282
+    },
+    {
+      "dataset": "FD003",
+      "model": "lstm",
+      "rank": 4,
+      "engine": 18,
+      "true_rul": 132.0,
+      "pred_seed_mean": 99.88598937988282,
+      "error": -32.114010620117185
+    },
+    {
+      "dataset": "FD003",
+      "model": "lstm",
+      "rank": 5,
+      "engine": 54,
+      "true_rul": 87.0,
+      "pred_seed_mean": 119.00899047851563,
+      "error": 32.00899047851563
+    },
+    {
+      "dataset": "FD003",
+      "model": "lstm",
+      "rank": 6,
+      "engine": 17,
+      "true_rul": 136.0,
+      "pred_seed_mean": 105.90682373046874,
+      "error": -30.093176269531256
+    },
+    {
+      "dataset": "FD003",
+      "model": "lstm",
+      "rank": 7,
+      "engine": 83,
+      "true_rul": 145.0,
+      "pred_seed_mean": 115.65304260253906,
+      "error": -29.34695739746094
+    },
+    {
+      "dataset": "FD003",
+      "model": "lstm",
+      "rank": 8,
+      "engine": 95,
+      "true_rul": 127.0,
+      "pred_seed_mean": 98.56930236816406,
+      "error": -28.43069763183594
+    },
+    {
+      "dataset": "FD003",
+      "model": "lstm",
+      "rank": 9,
+      "engine": 37,
+      "true_rul": 145.0,
+      "pred_seed_mean": 118.95497283935546,
+      "error": -26.045027160644537
+    },
+    {
+      "dataset": "FD003",
+      "model": "lstm",
+      "rank": 10,
+      "engine": 28,
+      "true_rul": 144.0,
+      "pred_seed_mean": 118.8078857421875,
+      "error": -25.192114257812506
+    },
+    {
+      "dataset": "FD003",
+      "model": "gru",
+      "rank": 1,
+      "engine": 34,
+      "true_rul": 65.0,
+      "pred_seed_mean": 107.91463317871094,
+      "error": 42.91463317871094
+    },
+    {
+      "dataset": "FD003",
+      "model": "gru",
+      "rank": 2,
+      "engine": 96,
+      "true_rul": 113.0,
+      "pred_seed_mean": 72.30438003540038,
+      "error": -40.695619964599615
+    },
+    {
+      "dataset": "FD003",
+      "model": "gru",
+      "rank": 3,
+      "engine": 54,
+      "true_rul": 87.0,
+      "pred_seed_mean": 121.3375228881836,
+      "error": 34.3375228881836
+    },
+    {
+      "dataset": "FD003",
+      "model": "gru",
+      "rank": 4,
+      "engine": 19,
+      "true_rul": 85.0,
+      "pred_seed_mean": 117.79519958496094,
+      "error": 32.79519958496094
+    },
+    {
+      "dataset": "FD003",
+      "model": "gru",
+      "rank": 5,
+      "engine": 95,
+      "true_rul": 127.0,
+      "pred_seed_mean": 96.50354309082032,
+      "error": -30.496456909179685
+    },
+    {
+      "dataset": "FD003",
+      "model": "gru",
+      "rank": 6,
+      "engine": 17,
+      "true_rul": 136.0,
+      "pred_seed_mean": 105.7369598388672,
+      "error": -30.263040161132807
+    },
+    {
+      "dataset": "FD003",
+      "model": "gru",
+      "rank": 7,
+      "engine": 83,
+      "true_rul": 145.0,
+      "pred_seed_mean": 114.92960205078126,
+      "error": -30.070397949218744
+    },
+    {
+      "dataset": "FD003",
+      "model": "gru",
+      "rank": 8,
+      "engine": 28,
+      "true_rul": 144.0,
+      "pred_seed_mean": 116.271435546875,
+      "error": -27.728564453125003
+    },
+    {
+      "dataset": "FD003",
+      "model": "gru",
+      "rank": 9,
+      "engine": 18,
+      "true_rul": 132.0,
+      "pred_seed_mean": 104.65459899902343,
+      "error": -27.345401000976565
+    },
+    {
+      "dataset": "FD003",
+      "model": "gru",
+      "rank": 10,
+      "engine": 37,
+      "true_rul": 145.0,
+      "pred_seed_mean": 120.34505004882813,
+      "error": -24.654949951171872
+    },
+    {
+      "dataset": "FD003",
+      "model": "cnn_lstm",
+      "rank": 1,
+      "engine": 34,
+      "true_rul": 65.0,
+      "pred_seed_mean": 109.14033508300781,
+      "error": 44.14033508300781
+    },
+    {
+      "dataset": "FD003",
+      "model": "cnn_lstm",
+      "rank": 2,
+      "engine": 54,
+      "true_rul": 87.0,
+      "pred_seed_mean": 122.66578674316406,
+      "error": 35.66578674316406
+    },
+    {
+      "dataset": "FD003",
+      "model": "cnn_lstm",
+      "rank": 3,
+      "engine": 19,
+      "true_rul": 85.0,
+      "pred_seed_mean": 119.05422973632812,
+      "error": 34.054229736328125
+    },
+    {
+      "dataset": "FD003",
+      "model": "cnn_lstm",
+      "rank": 4,
+      "engine": 96,
+      "true_rul": 113.0,
+      "pred_seed_mean": 82.97852630615235,
+      "error": -30.021473693847653
+    },
+    {
+      "dataset": "FD003",
+      "model": "cnn_lstm",
+      "rank": 5,
+      "engine": 28,
+      "true_rul": 144.0,
+      "pred_seed_mean": 115.46033325195313,
+      "error": -28.53966674804687
+    },
+    {
+      "dataset": "FD003",
+      "model": "cnn_lstm",
+      "rank": 6,
+      "engine": 83,
+      "true_rul": 145.0,
+      "pred_seed_mean": 117.43778839111329,
+      "error": -27.562211608886713
+    },
+    {
+      "dataset": "FD003",
+      "model": "cnn_lstm",
+      "rank": 7,
+      "engine": 37,
+      "true_rul": 145.0,
+      "pred_seed_mean": 119.62197265625,
+      "error": -25.378027343750006
+    },
+    {
+      "dataset": "FD003",
+      "model": "cnn_lstm",
+      "rank": 8,
+      "engine": 7,
+      "true_rul": 71.0,
+      "pred_seed_mean": 46.22571640014648,
+      "error": -24.77428359985352
+    },
+    {
+      "dataset": "FD003",
+      "model": "cnn_lstm",
+      "rank": 9,
+      "engine": 27,
+      "true_rul": 88.0,
+      "pred_seed_mean": 112.66187286376953,
+      "error": 24.66187286376953
+    },
+    {
+      "dataset": "FD003",
+      "model": "cnn_lstm",
+      "rank": 10,
+      "engine": 95,
+      "true_rul": 127.0,
+      "pred_seed_mean": 102.4736541748047,
+      "error": -24.526345825195307
+    },
+    {
+      "dataset": "FD003",
+      "model": "lightgbm",
+      "rank": 1,
+      "engine": 16,
+      "true_rul": 56.0,
+      "pred_seed_mean": 101.15274811426333,
+      "error": 45.15274811426333
+    },
+    {
+      "dataset": "FD003",
+      "model": "lightgbm",
+      "rank": 2,
+      "engine": 83,
+      "true_rul": 145.0,
+      "pred_seed_mean": 106.86167858547836,
+      "error": -38.13832141452164
+    },
+    {
+      "dataset": "FD003",
+      "model": "lightgbm",
+      "rank": 3,
+      "engine": 10,
+      "true_rul": 66.0,
+      "pred_seed_mean": 102.94224430320507,
+      "error": 36.94224430320507
+    },
+    {
+      "dataset": "FD003",
+      "model": "lightgbm",
+      "rank": 4,
+      "engine": 54,
+      "true_rul": 87.0,
+      "pred_seed_mean": 119.86310821417274,
+      "error": 32.86310821417274
+    },
+    {
+      "dataset": "FD003",
+      "model": "lightgbm",
+      "rank": 5,
+      "engine": 27,
+      "true_rul": 88.0,
+      "pred_seed_mean": 118.4756326959537,
+      "error": 30.475632695953706
+    },
+    {
+      "dataset": "FD003",
+      "model": "lightgbm",
+      "rank": 6,
+      "engine": 19,
+      "true_rul": 85.0,
+      "pred_seed_mean": 113.9426053566372,
+      "error": 28.942605356637202
+    },
+    {
+      "dataset": "FD003",
+      "model": "lightgbm",
+      "rank": 7,
+      "engine": 95,
+      "true_rul": 127.0,
+      "pred_seed_mean": 98.83125630370064,
+      "error": -28.16874369629936
+    },
+    {
+      "dataset": "FD003",
+      "model": "lightgbm",
+      "rank": 8,
+      "engine": 37,
+      "true_rul": 145.0,
+      "pred_seed_mean": 118.54143057784083,
+      "error": -26.458569422159172
+    },
+    {
+      "dataset": "FD003",
+      "model": "lightgbm",
+      "rank": 9,
+      "engine": 49,
+      "true_rul": 135.0,
+      "pred_seed_mean": 110.54585582096459,
+      "error": -24.45414417903541
+    },
+    {
+      "dataset": "FD003",
+      "model": "lightgbm",
+      "rank": 10,
+      "engine": 51,
+      "true_rul": 78.0,
+      "pred_seed_mean": 102.4512850993166,
+      "error": 24.451285099316607
+    }
+  ],
+  "overlap": [
+    {
+      "dataset": "FD001",
+      "top_k": 10,
+      "shared_by_all_4_models": [25, 27, 45, 47, 67, 93, 96],
+      "n_shared": 7
+    },
+    {
+      "dataset": "FD003",
+      "top_k": 10,
+      "shared_by_all_4_models": [19, 37, 54, 83, 95],
+      "n_shared": 5
+    }
+  ]
+}

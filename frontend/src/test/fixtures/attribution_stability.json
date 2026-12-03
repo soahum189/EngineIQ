@@ -1,0 +1,919 @@
+{
+  "source_file": "results/phase7/stability.csv",
+  "generated_at": "2026-10-22T19:06:52+00:00",
+  "rows": [
+    {
+      "dataset": "FD001",
+      "scope": "across_seeds",
+      "a": "cnn_lstm:42",
+      "b": "cnn_lstm:43",
+      "kendall_tau": 0.8169934640522877,
+      "top5_overlap": 0.8
+    },
+    {
+      "dataset": "FD001",
+      "scope": "across_seeds",
+      "a": "cnn_lstm:42",
+      "b": "cnn_lstm:44",
+      "kendall_tau": 0.7647058823529412,
+      "top5_overlap": 1.0
+    },
+    {
+      "dataset": "FD001",
+      "scope": "across_seeds",
+      "a": "cnn_lstm:42",
+      "b": "cnn_lstm:45",
+      "kendall_tau": 0.8300653594771243,
+      "top5_overlap": 0.8
+    },
+    {
+      "dataset": "FD001",
+      "scope": "across_seeds",
+      "a": "cnn_lstm:42",
+      "b": "cnn_lstm:46",
+      "kendall_tau": 0.8169934640522877,
+      "top5_overlap": 0.8
+    },
+    {
+      "dataset": "FD001",
+      "scope": "across_seeds",
+      "a": "cnn_lstm:43",
+      "b": "cnn_lstm:44",
+      "kendall_tau": 0.8169934640522877,
+      "top5_overlap": 0.8
+    },
+    {
+      "dataset": "FD001",
+      "scope": "across_seeds",
+      "a": "cnn_lstm:43",
+      "b": "cnn_lstm:45",
+      "kendall_tau": 0.8823529411764707,
+      "top5_overlap": 0.8
+    },
+    {
+      "dataset": "FD001",
+      "scope": "across_seeds",
+      "a": "cnn_lstm:43",
+      "b": "cnn_lstm:46",
+      "kendall_tau": 0.8169934640522877,
+      "top5_overlap": 0.8
+    },
+    {
+      "dataset": "FD001",
+      "scope": "across_seeds",
+      "a": "cnn_lstm:44",
+      "b": "cnn_lstm:45",
+      "kendall_tau": 0.7777777777777779,
+      "top5_overlap": 0.8
+    },
+    {
+      "dataset": "FD001",
+      "scope": "across_seeds",
+      "a": "cnn_lstm:44",
+      "b": "cnn_lstm:46",
+      "kendall_tau": 0.7124183006535948,
+      "top5_overlap": 0.8
+    },
+    {
+      "dataset": "FD001",
+      "scope": "across_seeds",
+      "a": "cnn_lstm:45",
+      "b": "cnn_lstm:46",
+      "kendall_tau": 0.8300653594771243,
+      "top5_overlap": 0.8
+    },
+    {
+      "dataset": "FD001",
+      "scope": "across_seeds",
+      "a": "gru:42",
+      "b": "gru:43",
+      "kendall_tau": 0.8562091503267976,
+      "top5_overlap": 0.8
+    },
+    {
+      "dataset": "FD001",
+      "scope": "across_seeds",
+      "a": "gru:42",
+      "b": "gru:44",
+      "kendall_tau": 0.7908496732026145,
+      "top5_overlap": 1.0
+    },
+    {
+      "dataset": "FD001",
+      "scope": "across_seeds",
+      "a": "gru:42",
+      "b": "gru:45",
+      "kendall_tau": 0.8692810457516341,
+      "top5_overlap": 0.8
+    },
+    {
+      "dataset": "FD001",
+      "scope": "across_seeds",
+      "a": "gru:42",
+      "b": "gru:46",
+      "kendall_tau": 0.803921568627451,
+      "top5_overlap": 0.6
+    },
+    {
+      "dataset": "FD001",
+      "scope": "across_seeds",
+      "a": "gru:43",
+      "b": "gru:44",
+      "kendall_tau": 0.8300653594771243,
+      "top5_overlap": 0.8
+    },
+    {
+      "dataset": "FD001",
+      "scope": "across_seeds",
+      "a": "gru:43",
+      "b": "gru:45",
+      "kendall_tau": 0.8300653594771243,
+      "top5_overlap": 0.6
+    },
+    {
+      "dataset": "FD001",
+      "scope": "across_seeds",
+      "a": "gru:43",
+      "b": "gru:46",
+      "kendall_tau": 0.8431372549019609,
+      "top5_overlap": 0.6
+    },
+    {
+      "dataset": "FD001",
+      "scope": "across_seeds",
+      "a": "gru:44",
+      "b": "gru:45",
+      "kendall_tau": 0.8431372549019609,
+      "top5_overlap": 0.8
+    },
+    {
+      "dataset": "FD001",
+      "scope": "across_seeds",
+      "a": "gru:44",
+      "b": "gru:46",
+      "kendall_tau": 0.7516339869281047,
+      "top5_overlap": 0.6
+    },
+    {
+      "dataset": "FD001",
+      "scope": "across_seeds",
+      "a": "gru:45",
+      "b": "gru:46",
+      "kendall_tau": 0.803921568627451,
+      "top5_overlap": 0.6
+    },
+    {
+      "dataset": "FD001",
+      "scope": "across_seeds",
+      "a": "lightgbm:42",
+      "b": "lightgbm:43",
+      "kendall_tau": 1.0,
+      "top5_overlap": 1.0
+    },
+    {
+      "dataset": "FD001",
+      "scope": "across_seeds",
+      "a": "lightgbm:42",
+      "b": "lightgbm:44",
+      "kendall_tau": 1.0,
+      "top5_overlap": 1.0
+    },
+    {
+      "dataset": "FD001",
+      "scope": "across_seeds",
+      "a": "lightgbm:42",
+      "b": "lightgbm:45",
+      "kendall_tau": 1.0,
+      "top5_overlap": 1.0
+    },
+    {
+      "dataset": "FD001",
+      "scope": "across_seeds",
+      "a": "lightgbm:42",
+      "b": "lightgbm:46",
+      "kendall_tau": 1.0,
+      "top5_overlap": 1.0
+    },
+    {
+      "dataset": "FD001",
+      "scope": "across_seeds",
+      "a": "lightgbm:43",
+      "b": "lightgbm:44",
+      "kendall_tau": 1.0,
+      "top5_overlap": 1.0
+    },
+    {
+      "dataset": "FD001",
+      "scope": "across_seeds",
+      "a": "lightgbm:43",
+      "b": "lightgbm:45",
+      "kendall_tau": 1.0,
+      "top5_overlap": 1.0
+    },
+    {
+      "dataset": "FD001",
+      "scope": "across_seeds",
+      "a": "lightgbm:43",
+      "b": "lightgbm:46",
+      "kendall_tau": 1.0,
+      "top5_overlap": 1.0
+    },
+    {
+      "dataset": "FD001",
+      "scope": "across_seeds",
+      "a": "lightgbm:44",
+      "b": "lightgbm:45",
+      "kendall_tau": 1.0,
+      "top5_overlap": 1.0
+    },
+    {
+      "dataset": "FD001",
+      "scope": "across_seeds",
+      "a": "lightgbm:44",
+      "b": "lightgbm:46",
+      "kendall_tau": 1.0,
+      "top5_overlap": 1.0
+    },
+    {
+      "dataset": "FD001",
+      "scope": "across_seeds",
+      "a": "lightgbm:45",
+      "b": "lightgbm:46",
+      "kendall_tau": 1.0,
+      "top5_overlap": 1.0
+    },
+    {
+      "dataset": "FD001",
+      "scope": "across_seeds",
+      "a": "lstm:42",
+      "b": "lstm:43",
+      "kendall_tau": 0.6339869281045752,
+      "top5_overlap": 0.8
+    },
+    {
+      "dataset": "FD001",
+      "scope": "across_seeds",
+      "a": "lstm:42",
+      "b": "lstm:44",
+      "kendall_tau": 0.5947712418300655,
+      "top5_overlap": 0.8
+    },
+    {
+      "dataset": "FD001",
+      "scope": "across_seeds",
+      "a": "lstm:42",
+      "b": "lstm:45",
+      "kendall_tau": 0.673202614379085,
+      "top5_overlap": 1.0
+    },
+    {
+      "dataset": "FD001",
+      "scope": "across_seeds",
+      "a": "lstm:42",
+      "b": "lstm:46",
+      "kendall_tau": 0.6209150326797386,
+      "top5_overlap": 0.6
+    },
+    {
+      "dataset": "FD001",
+      "scope": "across_seeds",
+      "a": "lstm:43",
+      "b": "lstm:44",
+      "kendall_tau": 0.673202614379085,
+      "top5_overlap": 0.6
+    },
+    {
+      "dataset": "FD001",
+      "scope": "across_seeds",
+      "a": "lstm:43",
+      "b": "lstm:45",
+      "kendall_tau": 0.803921568627451,
+      "top5_overlap": 0.8
+    },
+    {
+      "dataset": "FD001",
+      "scope": "across_seeds",
+      "a": "lstm:43",
+      "b": "lstm:46",
+      "kendall_tau": 0.6470588235294119,
+      "top5_overlap": 0.6
+    },
+    {
+      "dataset": "FD001",
+      "scope": "across_seeds",
+      "a": "lstm:44",
+      "b": "lstm:45",
+      "kendall_tau": 0.6862745098039217,
+      "top5_overlap": 0.8
+    },
+    {
+      "dataset": "FD001",
+      "scope": "across_seeds",
+      "a": "lstm:44",
+      "b": "lstm:46",
+      "kendall_tau": 0.5816993464052289,
+      "top5_overlap": 0.4
+    },
+    {
+      "dataset": "FD001",
+      "scope": "across_seeds",
+      "a": "lstm:45",
+      "b": "lstm:46",
+      "kendall_tau": 0.607843137254902,
+      "top5_overlap": 0.6
+    },
+    {
+      "dataset": "FD001",
+      "scope": "across_models",
+      "a": "cnn_lstm",
+      "b": "gru",
+      "kendall_tau": 0.8562091503267976,
+      "top5_overlap": 0.8
+    },
+    {
+      "dataset": "FD001",
+      "scope": "across_models",
+      "a": "cnn_lstm",
+      "b": "lightgbm",
+      "kendall_tau": 0.5555555555555556,
+      "top5_overlap": 0.6
+    },
+    {
+      "dataset": "FD001",
+      "scope": "across_models",
+      "a": "cnn_lstm",
+      "b": "lstm",
+      "kendall_tau": 0.8562091503267976,
+      "top5_overlap": 0.8
+    },
+    {
+      "dataset": "FD001",
+      "scope": "across_models",
+      "a": "gru",
+      "b": "lightgbm",
+      "kendall_tau": 0.542483660130719,
+      "top5_overlap": 0.6
+    },
+    {
+      "dataset": "FD001",
+      "scope": "across_models",
+      "a": "gru",
+      "b": "lstm",
+      "kendall_tau": 0.8954248366013072,
+      "top5_overlap": 1.0
+    },
+    {
+      "dataset": "FD001",
+      "scope": "across_models",
+      "a": "lightgbm",
+      "b": "lstm",
+      "kendall_tau": 0.46405228758169936,
+      "top5_overlap": 0.6
+    },
+    {
+      "dataset": "FD003",
+      "scope": "across_seeds",
+      "a": "cnn_lstm:42",
+      "b": "cnn_lstm:43",
+      "kendall_tau": 0.9181286549707602,
+      "top5_overlap": 1.0
+    },
+    {
+      "dataset": "FD003",
+      "scope": "across_seeds",
+      "a": "cnn_lstm:42",
+      "b": "cnn_lstm:44",
+      "kendall_tau": 0.894736842105263,
+      "top5_overlap": 1.0
+    },
+    {
+      "dataset": "FD003",
+      "scope": "across_seeds",
+      "a": "cnn_lstm:42",
+      "b": "cnn_lstm:45",
+      "kendall_tau": 0.8245614035087718,
+      "top5_overlap": 0.8
+    },
+    {
+      "dataset": "FD003",
+      "scope": "across_seeds",
+      "a": "cnn_lstm:42",
+      "b": "cnn_lstm:46",
+      "kendall_tau": 0.871345029239766,
+      "top5_overlap": 1.0
+    },
+    {
+      "dataset": "FD003",
+      "scope": "across_seeds",
+      "a": "cnn_lstm:43",
+      "b": "cnn_lstm:44",
+      "kendall_tau": 0.9064327485380117,
+      "top5_overlap": 1.0
+    },
+    {
+      "dataset": "FD003",
+      "scope": "across_seeds",
+      "a": "cnn_lstm:43",
+      "b": "cnn_lstm:45",
+      "kendall_tau": 0.8362573099415204,
+      "top5_overlap": 0.8
+    },
+    {
+      "dataset": "FD003",
+      "scope": "across_seeds",
+      "a": "cnn_lstm:43",
+      "b": "cnn_lstm:46",
+      "kendall_tau": 0.9064327485380117,
+      "top5_overlap": 1.0
+    },
+    {
+      "dataset": "FD003",
+      "scope": "across_seeds",
+      "a": "cnn_lstm:44",
+      "b": "cnn_lstm:45",
+      "kendall_tau": 0.9064327485380117,
+      "top5_overlap": 0.8
+    },
+    {
+      "dataset": "FD003",
+      "scope": "across_seeds",
+      "a": "cnn_lstm:44",
+      "b": "cnn_lstm:46",
+      "kendall_tau": 0.8362573099415204,
+      "top5_overlap": 1.0
+    },
+    {
+      "dataset": "FD003",
+      "scope": "across_seeds",
+      "a": "cnn_lstm:45",
+      "b": "cnn_lstm:46",
+      "kendall_tau": 0.7894736842105262,
+      "top5_overlap": 0.8
+    },
+    {
+      "dataset": "FD003",
+      "scope": "across_seeds",
+      "a": "gru:42",
+      "b": "gru:43",
+      "kendall_tau": 0.7894736842105262,
+      "top5_overlap": 1.0
+    },
+    {
+      "dataset": "FD003",
+      "scope": "across_seeds",
+      "a": "gru:42",
+      "b": "gru:44",
+      "kendall_tau": 0.7894736842105262,
+      "top5_overlap": 1.0
+    },
+    {
+      "dataset": "FD003",
+      "scope": "across_seeds",
+      "a": "gru:42",
+      "b": "gru:45",
+      "kendall_tau": 0.8830409356725145,
+      "top5_overlap": 1.0
+    },
+    {
+      "dataset": "FD003",
+      "scope": "across_seeds",
+      "a": "gru:42",
+      "b": "gru:46",
+      "kendall_tau": 0.7660818713450293,
+      "top5_overlap": 0.8
+    },
+    {
+      "dataset": "FD003",
+      "scope": "across_seeds",
+      "a": "gru:43",
+      "b": "gru:44",
+      "kendall_tau": 0.8128654970760234,
+      "top5_overlap": 1.0
+    },
+    {
+      "dataset": "FD003",
+      "scope": "across_seeds",
+      "a": "gru:43",
+      "b": "gru:45",
+      "kendall_tau": 0.8596491228070176,
+      "top5_overlap": 1.0
+    },
+    {
+      "dataset": "FD003",
+      "scope": "across_seeds",
+      "a": "gru:43",
+      "b": "gru:46",
+      "kendall_tau": 0.7660818713450293,
+      "top5_overlap": 0.8
+    },
+    {
+      "dataset": "FD003",
+      "scope": "across_seeds",
+      "a": "gru:44",
+      "b": "gru:45",
+      "kendall_tau": 0.8128654970760234,
+      "top5_overlap": 1.0
+    },
+    {
+      "dataset": "FD003",
+      "scope": "across_seeds",
+      "a": "gru:44",
+      "b": "gru:46",
+      "kendall_tau": 0.8362573099415204,
+      "top5_overlap": 0.8
+    },
+    {
+      "dataset": "FD003",
+      "scope": "across_seeds",
+      "a": "gru:45",
+      "b": "gru:46",
+      "kendall_tau": 0.8128654970760234,
+      "top5_overlap": 0.8
+    },
+    {
+      "dataset": "FD003",
+      "scope": "across_seeds",
+      "a": "lightgbm:42",
+      "b": "lightgbm:43",
+      "kendall_tau": 1.0,
+      "top5_overlap": 1.0
+    },
+    {
+      "dataset": "FD003",
+      "scope": "across_seeds",
+      "a": "lightgbm:42",
+      "b": "lightgbm:44",
+      "kendall_tau": 1.0,
+      "top5_overlap": 1.0
+    },
+    {
+      "dataset": "FD003",
+      "scope": "across_seeds",
+      "a": "lightgbm:42",
+      "b": "lightgbm:45",
+      "kendall_tau": 1.0,
+      "top5_overlap": 1.0
+    },
+    {
+      "dataset": "FD003",
+      "scope": "across_seeds",
+      "a": "lightgbm:42",
+      "b": "lightgbm:46",
+      "kendall_tau": 1.0,
+      "top5_overlap": 1.0
+    },
+    {
+      "dataset": "FD003",
+      "scope": "across_seeds",
+      "a": "lightgbm:43",
+      "b": "lightgbm:44",
+      "kendall_tau": 1.0,
+      "top5_overlap": 1.0
+    },
+    {
+      "dataset": "FD003",
+      "scope": "across_seeds",
+      "a": "lightgbm:43",
+      "b": "lightgbm:45",
+      "kendall_tau": 1.0,
+      "top5_overlap": 1.0
+    },
+    {
+      "dataset": "FD003",
+      "scope": "across_seeds",
+      "a": "lightgbm:43",
+      "b": "lightgbm:46",
+      "kendall_tau": 1.0,
+      "top5_overlap": 1.0
+    },
+    {
+      "dataset": "FD003",
+      "scope": "across_seeds",
+      "a": "lightgbm:44",
+      "b": "lightgbm:45",
+      "kendall_tau": 1.0,
+      "top5_overlap": 1.0
+    },
+    {
+      "dataset": "FD003",
+      "scope": "across_seeds",
+      "a": "lightgbm:44",
+      "b": "lightgbm:46",
+      "kendall_tau": 1.0,
+      "top5_overlap": 1.0
+    },
+    {
+      "dataset": "FD003",
+      "scope": "across_seeds",
+      "a": "lightgbm:45",
+      "b": "lightgbm:46",
+      "kendall_tau": 1.0,
+      "top5_overlap": 1.0
+    },
+    {
+      "dataset": "FD003",
+      "scope": "across_seeds",
+      "a": "lstm:42",
+      "b": "lstm:43",
+      "kendall_tau": 0.7426900584795321,
+      "top5_overlap": 1.0
+    },
+    {
+      "dataset": "FD003",
+      "scope": "across_seeds",
+      "a": "lstm:42",
+      "b": "lstm:44",
+      "kendall_tau": 0.6959064327485379,
+      "top5_overlap": 0.6
+    },
+    {
+      "dataset": "FD003",
+      "scope": "across_seeds",
+      "a": "lstm:42",
+      "b": "lstm:45",
+      "kendall_tau": 0.6842105263157894,
+      "top5_overlap": 0.6
+    },
+    {
+      "dataset": "FD003",
+      "scope": "across_seeds",
+      "a": "lstm:42",
+      "b": "lstm:46",
+      "kendall_tau": 0.8596491228070176,
+      "top5_overlap": 1.0
+    },
+    {
+      "dataset": "FD003",
+      "scope": "across_seeds",
+      "a": "lstm:43",
+      "b": "lstm:44",
+      "kendall_tau": 0.6257309941520467,
+      "top5_overlap": 0.6
+    },
+    {
+      "dataset": "FD003",
+      "scope": "across_seeds",
+      "a": "lstm:43",
+      "b": "lstm:45",
+      "kendall_tau": 0.8245614035087718,
+      "top5_overlap": 0.6
+    },
+    {
+      "dataset": "FD003",
+      "scope": "across_seeds",
+      "a": "lstm:43",
+      "b": "lstm:46",
+      "kendall_tau": 0.8128654970760234,
+      "top5_overlap": 1.0
+    },
+    {
+      "dataset": "FD003",
+      "scope": "across_seeds",
+      "a": "lstm:44",
+      "b": "lstm:45",
+      "kendall_tau": 0.7309941520467835,
+      "top5_overlap": 0.8
+    },
+    {
+      "dataset": "FD003",
+      "scope": "across_seeds",
+      "a": "lstm:44",
+      "b": "lstm:46",
+      "kendall_tau": 0.6725146198830408,
+      "top5_overlap": 0.6
+    },
+    {
+      "dataset": "FD003",
+      "scope": "across_seeds",
+      "a": "lstm:45",
+      "b": "lstm:46",
+      "kendall_tau": 0.7777777777777777,
+      "top5_overlap": 0.6
+    },
+    {
+      "dataset": "FD003",
+      "scope": "across_models",
+      "a": "cnn_lstm",
+      "b": "gru",
+      "kendall_tau": 0.7076023391812866,
+      "top5_overlap": 0.6
+    },
+    {
+      "dataset": "FD003",
+      "scope": "across_models",
+      "a": "cnn_lstm",
+      "b": "lightgbm",
+      "kendall_tau": 0.5555555555555555,
+      "top5_overlap": 0.8
+    },
+    {
+      "dataset": "FD003",
+      "scope": "across_models",
+      "a": "cnn_lstm",
+      "b": "lstm",
+      "kendall_tau": 0.8128654970760234,
+      "top5_overlap": 1.0
+    },
+    {
+      "dataset": "FD003",
+      "scope": "across_models",
+      "a": "gru",
+      "b": "lightgbm",
+      "kendall_tau": 0.7076023391812866,
+      "top5_overlap": 0.6
+    },
+    {
+      "dataset": "FD003",
+      "scope": "across_models",
+      "a": "gru",
+      "b": "lstm",
+      "kendall_tau": 0.8011695906432749,
+      "top5_overlap": 0.6
+    },
+    {
+      "dataset": "FD003",
+      "scope": "across_models",
+      "a": "lightgbm",
+      "b": "lstm",
+      "kendall_tau": 0.6959064327485379,
+      "top5_overlap": 0.8
+    }
+  ],
+  "flags": {
+    "FD001": {
+      "identical_ranking_all_models": false,
+      "rankings": {
+        "cnn_lstm": [
+          "s11",
+          "s9",
+          "s12",
+          "s7",
+          "s14",
+          "s4",
+          "s20",
+          "s8",
+          "s13",
+          "s2",
+          "s21",
+          "s15",
+          "s17",
+          "s3",
+          "s6",
+          "op3",
+          "op1",
+          "op2"
+        ],
+        "gru": [
+          "s11",
+          "s9",
+          "s7",
+          "s4",
+          "s12",
+          "s14",
+          "s2",
+          "s13",
+          "s8",
+          "s20",
+          "s15",
+          "s21",
+          "s17",
+          "s3",
+          "op3",
+          "s6",
+          "op1",
+          "op2"
+        ],
+        "lightgbm": [
+          "s11",
+          "s3",
+          "s4",
+          "s14",
+          "s9",
+          "s17",
+          "s12",
+          "s20",
+          "s13",
+          "s7",
+          "s8",
+          "s2",
+          "s15",
+          "s21",
+          "op1",
+          "op3",
+          "s6",
+          "op2"
+        ],
+        "lstm": [
+          "s11",
+          "s7",
+          "s9",
+          "s12",
+          "s4",
+          "s8",
+          "s2",
+          "s14",
+          "s13",
+          "s20",
+          "s15",
+          "s21",
+          "s17",
+          "s3",
+          "s6",
+          "op3",
+          "op2",
+          "op1"
+        ]
+      }
+    },
+    "FD003": {
+      "identical_ranking_all_models": false,
+      "rankings": {
+        "cnn_lstm": [
+          "s12",
+          "s7",
+          "s9",
+          "s11",
+          "s14",
+          "s13",
+          "s4",
+          "s8",
+          "s15",
+          "s21",
+          "s20",
+          "s6",
+          "s2",
+          "s17",
+          "s10",
+          "s3",
+          "op1",
+          "op3",
+          "op2"
+        ],
+        "gru": [
+          "s12",
+          "s9",
+          "s11",
+          "s8",
+          "s13",
+          "s14",
+          "s4",
+          "s7",
+          "s20",
+          "s17",
+          "s21",
+          "s3",
+          "s2",
+          "s6",
+          "s15",
+          "s10",
+          "op1",
+          "op2",
+          "op3"
+        ],
+        "lightgbm": [
+          "s11",
+          "s12",
+          "s9",
+          "s3",
+          "s14",
+          "s4",
+          "s8",
+          "s7",
+          "s17",
+          "s13",
+          "s2",
+          "s20",
+          "s15",
+          "s21",
+          "s6",
+          "op2",
+          "op1",
+          "op3",
+          "s10"
+        ],
+        "lstm": [
+          "s12",
+          "s11",
+          "s9",
+          "s14",
+          "s7",
+          "s4",
+          "s8",
+          "s13",
+          "s20",
+          "s21",
+          "s15",
+          "s2",
+          "s17",
+          "s3",
+          "s6",
+          "s10",
+          "op2",
+          "op3",
+          "op1"
+        ]
+      }
+    }
+  },
+  "note": "LightGBM seed stability is 1.000 by construction (deterministic single seed run, not stochastic agreement)."
+}

@@ -1,0 +1,226 @@
+{
+  "source_file": "results/phase9/retrieval_metrics.csv",
+  "generated_at": "2026-11-09T20:57:10+00:00",
+  "metrics": [
+    {
+      "mode": "bm25",
+      "metric": "recall@1",
+      "mean": 0.3375,
+      "ci_low": 0.1833,
+      "ci_high": 0.5042,
+      "n_queries": 20
+    },
+    {
+      "mode": "bm25",
+      "metric": "recall@3",
+      "mean": 0.5625,
+      "ci_low": 0.3875,
+      "ci_high": 0.7376,
+      "n_queries": 20
+    },
+    {
+      "mode": "bm25",
+      "metric": "recall@5",
+      "mean": 0.6708,
+      "ci_low": 0.5125,
+      "ci_high": 0.825,
+      "n_queries": 20
+    },
+    {
+      "mode": "bm25",
+      "metric": "mrr",
+      "mean": 0.6958,
+      "ci_low": 0.5478,
+      "ci_high": 0.8395,
+      "n_queries": 20
+    },
+    {
+      "mode": "bm25",
+      "metric": "ndcg@5",
+      "mean": 0.5983,
+      "ci_low": 0.457,
+      "ci_high": 0.7377,
+      "n_queries": 20
+    },
+    {
+      "mode": "dense",
+      "metric": "recall@1",
+      "mean": 0.325,
+      "ci_low": 0.1583,
+      "ci_high": 0.5,
+      "n_queries": 20
+    },
+    {
+      "mode": "dense",
+      "metric": "recall@3",
+      "mean": 0.525,
+      "ci_low": 0.3415,
+      "ci_high": 0.6917,
+      "n_queries": 20
+    },
+    {
+      "mode": "dense",
+      "metric": "recall@5",
+      "mean": 0.5917,
+      "ci_low": 0.4167,
+      "ci_high": 0.75,
+      "n_queries": 20
+    },
+    {
+      "mode": "dense",
+      "metric": "mrr",
+      "mean": 0.6263,
+      "ci_low": 0.4419,
+      "ci_high": 0.7958,
+      "n_queries": 20
+    },
+    {
+      "mode": "dense",
+      "metric": "ndcg@5",
+      "mean": 0.5321,
+      "ci_low": 0.3644,
+      "ci_high": 0.6862,
+      "n_queries": 20
+    },
+    {
+      "mode": "rrf",
+      "metric": "recall@1",
+      "mean": 0.375,
+      "ci_low": 0.2083,
+      "ci_high": 0.55,
+      "n_queries": 20
+    },
+    {
+      "mode": "rrf",
+      "metric": "recall@3",
+      "mean": 0.5792,
+      "ci_low": 0.4125,
+      "ci_high": 0.7292,
+      "n_queries": 20
+    },
+    {
+      "mode": "rrf",
+      "metric": "recall@5",
+      "mean": 0.6708,
+      "ci_low": 0.5125,
+      "ci_high": 0.8168,
+      "n_queries": 20
+    },
+    {
+      "mode": "rrf",
+      "metric": "mrr",
+      "mean": 0.6977,
+      "ci_low": 0.5412,
+      "ci_high": 0.8488,
+      "n_queries": 20
+    },
+    {
+      "mode": "rrf",
+      "metric": "ndcg@5",
+      "mean": 0.6084,
+      "ci_low": 0.4532,
+      "ci_high": 0.7525,
+      "n_queries": 20
+    }
+  ],
+  "paired": [
+    {
+      "comparison": "rrf_minus_bm25",
+      "metric": "recall@1",
+      "mean_diff": 0.0375,
+      "ci_low": -0.125,
+      "ci_high": 0.2,
+      "ci_excludes_zero": false
+    },
+    {
+      "comparison": "rrf_minus_bm25",
+      "metric": "recall@3",
+      "mean_diff": 0.0167,
+      "ci_low": -0.15,
+      "ci_high": 0.1833,
+      "ci_excludes_zero": false
+    },
+    {
+      "comparison": "rrf_minus_bm25",
+      "metric": "recall@5",
+      "mean_diff": 0.0,
+      "ci_low": -0.1583,
+      "ci_high": 0.1333,
+      "ci_excludes_zero": false
+    },
+    {
+      "comparison": "rrf_minus_bm25",
+      "metric": "mrr",
+      "mean_diff": 0.0019,
+      "ci_low": -0.1446,
+      "ci_high": 0.1385,
+      "ci_excludes_zero": false
+    },
+    {
+      "comparison": "rrf_minus_bm25",
+      "metric": "ndcg@5",
+      "mean_diff": 0.0101,
+      "ci_low": -0.1391,
+      "ci_high": 0.1316,
+      "ci_excludes_zero": false
+    },
+    {
+      "comparison": "rrf_minus_dense",
+      "metric": "recall@1",
+      "mean_diff": 0.05,
+      "ci_low": -0.05,
+      "ci_high": 0.175,
+      "ci_excludes_zero": false
+    },
+    {
+      "comparison": "rrf_minus_dense",
+      "metric": "recall@3",
+      "mean_diff": 0.0542,
+      "ci_low": -0.0668,
+      "ci_high": 0.2,
+      "ci_excludes_zero": false
+    },
+    {
+      "comparison": "rrf_minus_dense",
+      "metric": "recall@5",
+      "mean_diff": 0.0792,
+      "ci_low": 0.0,
+      "ci_high": 0.1958,
+      "ci_excludes_zero": false
+    },
+    {
+      "comparison": "rrf_minus_dense",
+      "metric": "mrr",
+      "mean_diff": 0.0714,
+      "ci_low": -0.0579,
+      "ci_high": 0.2031,
+      "ci_excludes_zero": false
+    },
+    {
+      "comparison": "rrf_minus_dense",
+      "metric": "ndcg@5",
+      "mean_diff": 0.0762,
+      "ci_low": -0.0104,
+      "ci_high": 0.1764,
+      "ci_excludes_zero": false
+    }
+  ],
+  "run_info": {
+    "embedder": "BAAI/bge-small-en-v1.5",
+    "dense_backend": "numpy",
+    "modes": ["bm25", "dense", "rrf"],
+    "n_queries": 20,
+    "n_chunks": 162,
+    "gold_verified_by_human": 0,
+    "retrieval": {
+      "top_k": 5,
+      "rrf_k": 60,
+      "dense_candidates": 20,
+      "bm25_candidates": 20,
+      "dense_backend": "auto"
+    },
+    "bootstrap_resamples": 2000,
+    "seed": 42
+  },
+  "verdict": "No paired bootstrap confidence interval excludes zero across the 20 draft queries; do not claim RRF wins over BM25 or dense."
+}

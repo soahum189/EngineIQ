@@ -1,0 +1,660 @@
+{
+  "source_file": "results/phase11/axis3_summary.csv",
+  "generated_at": "2026-11-10T00:04:15+00:00",
+  "summary": [
+    {
+      "dataset": "FD001",
+      "model": "cnn_lstm",
+      "metric": "tag_precision",
+      "mean": 0.986,
+      "ci_low": 0.976,
+      "ci_high": 0.996,
+      "n_engines": 100
+    },
+    {
+      "dataset": "FD001",
+      "model": "gru",
+      "metric": "tag_precision",
+      "mean": 0.994,
+      "ci_low": 0.986,
+      "ci_high": 1.0,
+      "n_engines": 100
+    },
+    {
+      "dataset": "FD001",
+      "model": "lightgbm",
+      "metric": "tag_precision",
+      "mean": 0.978,
+      "ci_low": 0.964,
+      "ci_high": 0.99,
+      "n_engines": 100
+    },
+    {
+      "dataset": "FD001",
+      "model": "lstm",
+      "metric": "tag_precision",
+      "mean": 0.982,
+      "ci_low": 0.97,
+      "ci_high": 0.992,
+      "n_engines": 100
+    },
+    {
+      "dataset": "FD001",
+      "model": "cnn_lstm",
+      "metric": "sensor_hit",
+      "mean": 0.962,
+      "ci_low": 0.942,
+      "ci_high": 0.978,
+      "n_engines": 100
+    },
+    {
+      "dataset": "FD001",
+      "model": "gru",
+      "metric": "sensor_hit",
+      "mean": 0.956,
+      "ci_low": 0.94,
+      "ci_high": 0.972,
+      "n_engines": 100
+    },
+    {
+      "dataset": "FD001",
+      "model": "lightgbm",
+      "metric": "sensor_hit",
+      "mean": 0.964,
+      "ci_low": 0.9459,
+      "ci_high": 0.98,
+      "n_engines": 100
+    },
+    {
+      "dataset": "FD001",
+      "model": "lstm",
+      "metric": "sensor_hit",
+      "mean": 0.96,
+      "ci_low": 0.942,
+      "ci_high": 0.976,
+      "n_engines": 100
+    },
+    {
+      "dataset": "FD001",
+      "model": "cnn_lstm",
+      "metric": "share_authored",
+      "mean": 0.69,
+      "ci_low": 0.664,
+      "ci_high": 0.716,
+      "n_engines": 100
+    },
+    {
+      "dataset": "FD001",
+      "model": "gru",
+      "metric": "share_authored",
+      "mean": 0.702,
+      "ci_low": 0.68,
+      "ci_high": 0.722,
+      "n_engines": 100
+    },
+    {
+      "dataset": "FD001",
+      "model": "lightgbm",
+      "metric": "share_authored",
+      "mean": 0.672,
+      "ci_low": 0.646,
+      "ci_high": 0.698,
+      "n_engines": 100
+    },
+    {
+      "dataset": "FD001",
+      "model": "lstm",
+      "metric": "share_authored",
+      "mean": 0.674,
+      "ci_low": 0.6499,
+      "ci_high": 0.696,
+      "n_engines": 100
+    },
+    {
+      "dataset": "FD003",
+      "model": "cnn_lstm",
+      "metric": "tag_precision",
+      "mean": 0.998,
+      "ci_low": 0.994,
+      "ci_high": 1.0,
+      "n_engines": 100
+    },
+    {
+      "dataset": "FD003",
+      "model": "gru",
+      "metric": "tag_precision",
+      "mean": 0.988,
+      "ci_low": 0.978,
+      "ci_high": 0.996,
+      "n_engines": 100
+    },
+    {
+      "dataset": "FD003",
+      "model": "lightgbm",
+      "metric": "tag_precision",
+      "mean": 0.994,
+      "ci_low": 0.986,
+      "ci_high": 1.0,
+      "n_engines": 100
+    },
+    {
+      "dataset": "FD003",
+      "model": "lstm",
+      "metric": "tag_precision",
+      "mean": 0.968,
+      "ci_low": 0.952,
+      "ci_high": 0.982,
+      "n_engines": 100
+    },
+    {
+      "dataset": "FD003",
+      "model": "cnn_lstm",
+      "metric": "sensor_hit",
+      "mean": 0.968,
+      "ci_low": 0.95,
+      "ci_high": 0.984,
+      "n_engines": 100
+    },
+    {
+      "dataset": "FD003",
+      "model": "gru",
+      "metric": "sensor_hit",
+      "mean": 0.944,
+      "ci_low": 0.924,
+      "ci_high": 0.962,
+      "n_engines": 100
+    },
+    {
+      "dataset": "FD003",
+      "model": "lightgbm",
+      "metric": "sensor_hit",
+      "mean": 0.938,
+      "ci_low": 0.918,
+      "ci_high": 0.958,
+      "n_engines": 100
+    },
+    {
+      "dataset": "FD003",
+      "model": "lstm",
+      "metric": "sensor_hit",
+      "mean": 0.95,
+      "ci_low": 0.93,
+      "ci_high": 0.968,
+      "n_engines": 100
+    },
+    {
+      "dataset": "FD003",
+      "model": "cnn_lstm",
+      "metric": "share_authored",
+      "mean": 0.704,
+      "ci_low": 0.68,
+      "ci_high": 0.726,
+      "n_engines": 100
+    },
+    {
+      "dataset": "FD003",
+      "model": "gru",
+      "metric": "share_authored",
+      "mean": 0.688,
+      "ci_low": 0.666,
+      "ci_high": 0.71,
+      "n_engines": 100
+    },
+    {
+      "dataset": "FD003",
+      "model": "lightgbm",
+      "metric": "share_authored",
+      "mean": 0.702,
+      "ci_low": 0.676,
+      "ci_high": 0.726,
+      "n_engines": 100
+    },
+    {
+      "dataset": "FD003",
+      "model": "lstm",
+      "metric": "share_authored",
+      "mean": 0.72,
+      "ci_low": 0.698,
+      "ci_high": 0.74,
+      "n_engines": 100
+    }
+  ],
+  "paired": [
+    {
+      "dataset": "FD001",
+      "metric": "tag_precision",
+      "a": "cnn_lstm",
+      "b": "gru",
+      "mean_diff": -0.008,
+      "ci_low": -0.018,
+      "ci_high": 0.002,
+      "ci_excludes_zero": false
+    },
+    {
+      "dataset": "FD001",
+      "metric": "tag_precision",
+      "a": "cnn_lstm",
+      "b": "lightgbm",
+      "mean_diff": 0.008,
+      "ci_low": -0.006,
+      "ci_high": 0.024,
+      "ci_excludes_zero": false
+    },
+    {
+      "dataset": "FD001",
+      "metric": "tag_precision",
+      "a": "cnn_lstm",
+      "b": "lstm",
+      "mean_diff": 0.004,
+      "ci_low": -0.01,
+      "ci_high": 0.02,
+      "ci_excludes_zero": false
+    },
+    {
+      "dataset": "FD001",
+      "metric": "tag_precision",
+      "a": "gru",
+      "b": "lightgbm",
+      "mean_diff": 0.016,
+      "ci_low": 0.002,
+      "ci_high": 0.032,
+      "ci_excludes_zero": true
+    },
+    {
+      "dataset": "FD001",
+      "metric": "tag_precision",
+      "a": "gru",
+      "b": "lstm",
+      "mean_diff": 0.012,
+      "ci_low": 0.002,
+      "ci_high": 0.024,
+      "ci_excludes_zero": true
+    },
+    {
+      "dataset": "FD001",
+      "metric": "tag_precision",
+      "a": "lightgbm",
+      "b": "lstm",
+      "mean_diff": -0.004,
+      "ci_low": -0.02,
+      "ci_high": 0.012,
+      "ci_excludes_zero": false
+    },
+    {
+      "dataset": "FD001",
+      "metric": "sensor_hit",
+      "a": "cnn_lstm",
+      "b": "gru",
+      "mean_diff": 0.006,
+      "ci_low": -0.014,
+      "ci_high": 0.024,
+      "ci_excludes_zero": false
+    },
+    {
+      "dataset": "FD001",
+      "metric": "sensor_hit",
+      "a": "cnn_lstm",
+      "b": "lightgbm",
+      "mean_diff": -0.002,
+      "ci_low": -0.028,
+      "ci_high": 0.024,
+      "ci_excludes_zero": false
+    },
+    {
+      "dataset": "FD001",
+      "metric": "sensor_hit",
+      "a": "cnn_lstm",
+      "b": "lstm",
+      "mean_diff": 0.002,
+      "ci_low": -0.018,
+      "ci_high": 0.026,
+      "ci_excludes_zero": false
+    },
+    {
+      "dataset": "FD001",
+      "metric": "sensor_hit",
+      "a": "gru",
+      "b": "lightgbm",
+      "mean_diff": -0.008,
+      "ci_low": -0.032,
+      "ci_high": 0.018,
+      "ci_excludes_zero": false
+    },
+    {
+      "dataset": "FD001",
+      "metric": "sensor_hit",
+      "a": "gru",
+      "b": "lstm",
+      "mean_diff": -0.004,
+      "ci_low": -0.022,
+      "ci_high": 0.014,
+      "ci_excludes_zero": false
+    },
+    {
+      "dataset": "FD001",
+      "metric": "sensor_hit",
+      "a": "lightgbm",
+      "b": "lstm",
+      "mean_diff": 0.004,
+      "ci_low": -0.018,
+      "ci_high": 0.026,
+      "ci_excludes_zero": false
+    },
+    {
+      "dataset": "FD001",
+      "metric": "share_authored",
+      "a": "cnn_lstm",
+      "b": "gru",
+      "mean_diff": -0.012,
+      "ci_low": -0.04,
+      "ci_high": 0.016,
+      "ci_excludes_zero": false
+    },
+    {
+      "dataset": "FD001",
+      "metric": "share_authored",
+      "a": "cnn_lstm",
+      "b": "lightgbm",
+      "mean_diff": 0.018,
+      "ci_low": -0.018,
+      "ci_high": 0.054,
+      "ci_excludes_zero": false
+    },
+    {
+      "dataset": "FD001",
+      "metric": "share_authored",
+      "a": "cnn_lstm",
+      "b": "lstm",
+      "mean_diff": 0.016,
+      "ci_low": -0.012,
+      "ci_high": 0.046,
+      "ci_excludes_zero": false
+    },
+    {
+      "dataset": "FD001",
+      "metric": "share_authored",
+      "a": "gru",
+      "b": "lightgbm",
+      "mean_diff": 0.03,
+      "ci_low": -0.004,
+      "ci_high": 0.064,
+      "ci_excludes_zero": false
+    },
+    {
+      "dataset": "FD001",
+      "metric": "share_authored",
+      "a": "gru",
+      "b": "lstm",
+      "mean_diff": 0.028,
+      "ci_low": 0.006,
+      "ci_high": 0.052,
+      "ci_excludes_zero": true
+    },
+    {
+      "dataset": "FD001",
+      "metric": "share_authored",
+      "a": "lightgbm",
+      "b": "lstm",
+      "mean_diff": -0.002,
+      "ci_low": -0.0381,
+      "ci_high": 0.034,
+      "ci_excludes_zero": false
+    },
+    {
+      "dataset": "FD003",
+      "metric": "tag_precision",
+      "a": "cnn_lstm",
+      "b": "gru",
+      "mean_diff": 0.01,
+      "ci_low": 0.0,
+      "ci_high": 0.02,
+      "ci_excludes_zero": false
+    },
+    {
+      "dataset": "FD003",
+      "metric": "tag_precision",
+      "a": "cnn_lstm",
+      "b": "lightgbm",
+      "mean_diff": 0.004,
+      "ci_low": -0.004,
+      "ci_high": 0.012,
+      "ci_excludes_zero": false
+    },
+    {
+      "dataset": "FD003",
+      "metric": "tag_precision",
+      "a": "cnn_lstm",
+      "b": "lstm",
+      "mean_diff": 0.03,
+      "ci_low": 0.016,
+      "ci_high": 0.046,
+      "ci_excludes_zero": true
+    },
+    {
+      "dataset": "FD003",
+      "metric": "tag_precision",
+      "a": "gru",
+      "b": "lightgbm",
+      "mean_diff": -0.006,
+      "ci_low": -0.018,
+      "ci_high": 0.006,
+      "ci_excludes_zero": false
+    },
+    {
+      "dataset": "FD003",
+      "metric": "tag_precision",
+      "a": "gru",
+      "b": "lstm",
+      "mean_diff": 0.02,
+      "ci_low": 0.004,
+      "ci_high": 0.036,
+      "ci_excludes_zero": true
+    },
+    {
+      "dataset": "FD003",
+      "metric": "tag_precision",
+      "a": "lightgbm",
+      "b": "lstm",
+      "mean_diff": 0.026,
+      "ci_low": 0.01,
+      "ci_high": 0.042,
+      "ci_excludes_zero": true
+    },
+    {
+      "dataset": "FD003",
+      "metric": "sensor_hit",
+      "a": "cnn_lstm",
+      "b": "gru",
+      "mean_diff": 0.024,
+      "ci_low": -0.004,
+      "ci_high": 0.05,
+      "ci_excludes_zero": false
+    },
+    {
+      "dataset": "FD003",
+      "metric": "sensor_hit",
+      "a": "cnn_lstm",
+      "b": "lightgbm",
+      "mean_diff": 0.03,
+      "ci_low": 0.002,
+      "ci_high": 0.056,
+      "ci_excludes_zero": true
+    },
+    {
+      "dataset": "FD003",
+      "metric": "sensor_hit",
+      "a": "cnn_lstm",
+      "b": "lstm",
+      "mean_diff": 0.018,
+      "ci_low": -0.006,
+      "ci_high": 0.042,
+      "ci_excludes_zero": false
+    },
+    {
+      "dataset": "FD003",
+      "metric": "sensor_hit",
+      "a": "gru",
+      "b": "lightgbm",
+      "mean_diff": 0.006,
+      "ci_low": -0.018,
+      "ci_high": 0.03,
+      "ci_excludes_zero": false
+    },
+    {
+      "dataset": "FD003",
+      "metric": "sensor_hit",
+      "a": "gru",
+      "b": "lstm",
+      "mean_diff": -0.006,
+      "ci_low": -0.026,
+      "ci_high": 0.014,
+      "ci_excludes_zero": false
+    },
+    {
+      "dataset": "FD003",
+      "metric": "sensor_hit",
+      "a": "lightgbm",
+      "b": "lstm",
+      "mean_diff": -0.012,
+      "ci_low": -0.038,
+      "ci_high": 0.016,
+      "ci_excludes_zero": false
+    },
+    {
+      "dataset": "FD003",
+      "metric": "share_authored",
+      "a": "cnn_lstm",
+      "b": "gru",
+      "mean_diff": 0.016,
+      "ci_low": -0.014,
+      "ci_high": 0.044,
+      "ci_excludes_zero": false
+    },
+    {
+      "dataset": "FD003",
+      "metric": "share_authored",
+      "a": "cnn_lstm",
+      "b": "lightgbm",
+      "mean_diff": 0.002,
+      "ci_low": -0.032,
+      "ci_high": 0.036,
+      "ci_excludes_zero": false
+    },
+    {
+      "dataset": "FD003",
+      "metric": "share_authored",
+      "a": "cnn_lstm",
+      "b": "lstm",
+      "mean_diff": -0.016,
+      "ci_low": -0.04,
+      "ci_high": 0.008,
+      "ci_excludes_zero": false
+    },
+    {
+      "dataset": "FD003",
+      "metric": "share_authored",
+      "a": "gru",
+      "b": "lightgbm",
+      "mean_diff": -0.014,
+      "ci_low": -0.042,
+      "ci_high": 0.014,
+      "ci_excludes_zero": false
+    },
+    {
+      "dataset": "FD003",
+      "metric": "share_authored",
+      "a": "gru",
+      "b": "lstm",
+      "mean_diff": -0.032,
+      "ci_low": -0.054,
+      "ci_high": -0.012,
+      "ci_excludes_zero": true
+    },
+    {
+      "dataset": "FD003",
+      "metric": "share_authored",
+      "a": "lightgbm",
+      "b": "lstm",
+      "mean_diff": -0.018,
+      "ci_low": -0.05,
+      "ci_high": 0.012,
+      "ci_excludes_zero": false
+    }
+  ],
+  "overlap": [
+    {
+      "dataset": "FD001",
+      "a": "cnn_lstm",
+      "b": "gru",
+      "jaccard": 0.7393
+    },
+    {
+      "dataset": "FD001",
+      "a": "cnn_lstm",
+      "b": "lightgbm",
+      "jaccard": 0.6438
+    },
+    {
+      "dataset": "FD001",
+      "a": "cnn_lstm",
+      "b": "lstm",
+      "jaccard": 0.7658
+    },
+    {
+      "dataset": "FD001",
+      "a": "gru",
+      "b": "lightgbm",
+      "jaccard": 0.6385
+    },
+    {
+      "dataset": "FD001",
+      "a": "gru",
+      "b": "lstm",
+      "jaccard": 0.7912
+    },
+    {
+      "dataset": "FD001",
+      "a": "lightgbm",
+      "b": "lstm",
+      "jaccard": 0.6321
+    },
+    {
+      "dataset": "FD003",
+      "a": "cnn_lstm",
+      "b": "gru",
+      "jaccard": 0.6832
+    },
+    {
+      "dataset": "FD003",
+      "a": "cnn_lstm",
+      "b": "lightgbm",
+      "jaccard": 0.6455
+    },
+    {
+      "dataset": "FD003",
+      "a": "cnn_lstm",
+      "b": "lstm",
+      "jaccard": 0.7213
+    },
+    {
+      "dataset": "FD003",
+      "a": "gru",
+      "b": "lightgbm",
+      "jaccard": 0.6455
+    },
+    {
+      "dataset": "FD003",
+      "a": "gru",
+      "b": "lstm",
+      "jaccard": 0.7983
+    },
+    {
+      "dataset": "FD003",
+      "a": "lightgbm",
+      "b": "lstm",
+      "jaccard": 0.6588
+    }
+  ],
+  "circular_saturated_flag": true,
+  "warning": "Automatic tag_precision is circular and near ceiling (~0.97\u20131.00); rely on blinded relevance judgments and sensor_hit@5 instead."
+}

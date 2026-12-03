@@ -1,0 +1,91 @@
+{
+  "source_file": "configs/base.yaml",
+  "generated_at": "2026-11-17T10:26:01.356071+00:00",
+  "project_name": "EngineIQ",
+  "api_version": "0.4.0",
+  "datasets": ["FD001", "FD003"],
+  "models": ["lstm", "gru", "cnn_lstm", "lightgbm"],
+  "model_labels": {
+    "lstm": "LSTM",
+    "gru": "GRU",
+    "cnn_lstm": "CNN-LSTM",
+    "lightgbm": "LightGBM"
+  },
+  "seeds": [42, 43, 44, 45, 46],
+  "rul_cap": 125,
+  "window_size": 30,
+  "health_thresholds": {
+    "healthy_above": 100,
+    "critical_below": 30
+  },
+  "notices": {
+    "notice_a": "Research prototype on simulated C-MAPSS data. Not for maintenance or safety decisions.",
+    "notice_b": "Relevance labels were assigned by an LLM (single annotator) and are not human-reviewed.",
+    "notice_c": "The validator checks that cited sources exist and were retrieved and that numbers match. It does not verify that the reasoning is correct."
+  },
+  "limitations": [
+    "EngineIQ is a research prototype. **It is not certified for aviation maintenance decisions.**",
+    "1. C-MAPSS is a physics-based simulation, not real flight data. Known gaps to real engines: cruise snapshots only, fault onset unrelated to operating history, faults limited to flow/efficiency changes, maintenance folded into noise (see `data/knowledge_base/authored/note_simulation_limits.md`).",
+    "2. RUL labels are capped at 125 cycles. Models cannot predict above 125, while official test RULs reach 145, so the highest-RUL test engines are always under-predicted.",
+    "3. The cap puts about 30% of training windows at the label ceiling; this broke naive LightGBM upper-quantile heads (fixed with `boost_from_average=False`).",
+    "4. FD003 has two fault modes (HPC, fan) but no per-engine fault labels. EngineIQ never states which fault an engine has. The 56/44 split of FD003 training engines by sensor direction is an inference, not ground truth.",
+    "5. Accuracy differences between the four models are small relative to seed variance: 0 of 24 test-set model pairs are distinguishable (`RESULTS.md`).",
+    "6. Mid-life engines (true RUL 30-100) are over-predicted most.",
+    "7. The raw-label test coverage shortfall of the calibrated 90% intervals is largely a label-ceiling artifact (engines with true RUL above 125).",
+    "8. LightGBM training is deterministic: its five \"seeds\" give identical results.",
+    "9. The service uses the seed-42 model only, with one constant conformal widening per (dataset, model, seed), fitted on all validation engines.",
+    "10. Occlusion and permutation importance describe what a model relied on, not physical causes.",
+    "11. The knowledge base is small (13 documents, 162 chunks) and curated; retrieval quality does not generalise beyond it. Two sources (the PHM08 paper and the dataset readme) are local-use only because their redistribution terms are unverified.",
+    "12. The retrieval gold set (20 queries) and relevance labels have a single annotator and a small n; retrieval and Axis 3 conclusions carry wide uncertainty. On the draft gold set BM25, dense and RRF retrieval are statistically indistinguishable.",
+    "13. Axis 3's automatic proxy depends on author-defined sensor-to-component tags; the same map tags chunks and queries' sensors, so the proxy is circular and is used as secondary evidence only. The map itself has not been reviewed by a domain expert.",
+    "14. LLM output can be wrong even with citations. The validator checks that cited sources exist and were retrieved and that numbers match the prediction or the evidence; it does not check that the reasoning is correct.",
+    "15. Phase 10 saved explanations cover a single model and seed (GRU, seed 42) using one local 7B model (`qwen2.5:7b` via Ollama on CPU) over 10 unseen engines (10 of 10 validated with prompt `v4`) plus 7 development engines (6 of 7 on `v4`; saved FD003 unit 54 is the earlier `v3` pass). The prompt (`explain_v4`) was tuned on observed failures from the development engines.",
+    "16. The 40 relevance labels in `data/knowledge_base/relevance_labels.csv` were assigned by an LLM (Claude) as a single annotator and have not yet been human-reviewed.",
+    "17. Axis 3 automatic retrieval evaluation uses seed 42 only.",
+    "18. Retrieval on macOS uses exact numpy search instead of FAISS (FAISS and PyTorch crash together there); the ranking is identical.",
+    "19. Small numeric differences between machines (for example LightGBM FD003 predictions differing by up to about 1.4 cycles between Windows and macOS/Linux) can change near-tied sensor rankings."
+  ],
+  "git_sha": "90eb6e5",
+  "data_fingerprint": {
+    "FD001": {
+      "train": [20631, 26],
+      "test": [13096, 26],
+      "rul": [100, 1]
+    },
+    "FD003": {
+      "train": [24720, 26],
+      "test": [16596, 26],
+      "rul": [100, 1]
+    }
+  },
+  "counts": [
+    {
+      "dataset": "FD001",
+      "n_features": 18,
+      "n_train_windows": 14241,
+      "frac_train_windows_at_cap": 0.3033494838845587,
+      "n_test_engines": 100,
+      "n_test_above_cap": 11,
+      "n_test_eol_lt30": 25,
+      "max_test_rul": 145.0,
+      "n_val_engines": 20,
+      "n_val_windows": 3490,
+      "frac_val_windows_at_cap": 0.28911174785100285,
+      "binomial_se_coverage_p085": 0.035707142142714254
+    },
+    {
+      "dataset": "FD003",
+      "n_features": 19,
+      "n_train_windows": 17692,
+      "frac_train_windows_at_cap": 0.4358467103775718,
+      "n_test_engines": 100,
+      "n_test_above_cap": 15,
+      "n_test_eol_lt30": 20,
+      "max_test_rul": 145.0,
+      "n_val_engines": 20,
+      "n_val_windows": 4128,
+      "frac_val_windows_at_cap": 0.3943798449612403,
+      "binomial_se_coverage_p085": 0.035707142142714254
+    }
+  ]
+}

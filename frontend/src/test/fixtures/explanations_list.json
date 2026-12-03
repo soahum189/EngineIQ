@@ -1,0 +1,191 @@
+{
+  "items": [
+    {
+      "file": "FD001_gru_42_10.json",
+      "dataset": "FD001",
+      "model": "gru",
+      "seed": 42,
+      "unit_id": 10,
+      "status": "ok",
+      "prompt_version": "explain_v4@eeccb2bc63ac",
+      "validator_passed": true,
+      "rul_pred": 90.02654266357422
+    },
+    {
+      "file": "FD001_gru_42_20.json",
+      "dataset": "FD001",
+      "model": "gru",
+      "seed": 42,
+      "unit_id": 20,
+      "status": "ok",
+      "prompt_version": "explain_v4@eeccb2bc63ac",
+      "validator_passed": true,
+      "rul_pred": 18.177337646484375
+    },
+    {
+      "file": "FD001_gru_42_25.json",
+      "dataset": "FD001",
+      "model": "gru",
+      "seed": 42,
+      "unit_id": 25,
+      "status": "ok",
+      "prompt_version": "explain_v4@eeccb2bc63ac",
+      "validator_passed": true,
+      "rul_pred": 111.67565155029297
+    },
+    {
+      "file": "FD001_gru_42_34.json",
+      "dataset": "FD001",
+      "model": "gru",
+      "seed": 42,
+      "unit_id": 34,
+      "status": "ok",
+      "prompt_version": "explain_v4@eeccb2bc63ac",
+      "validator_passed": true,
+      "rul_pred": 7.228855133056641
+    },
+    {
+      "file": "FD001_gru_42_43.json",
+      "dataset": "FD001",
+      "model": "gru",
+      "seed": 42,
+      "unit_id": 43,
+      "status": "ok",
+      "prompt_version": "explain_v4@eeccb2bc63ac",
+      "validator_passed": true,
+      "rul_pred": 61.7309455871582
+    },
+    {
+      "file": "FD001_gru_42_50.json",
+      "dataset": "FD001",
+      "model": "gru",
+      "seed": 42,
+      "unit_id": 50,
+      "status": "ok",
+      "prompt_version": "explain_v4@eeccb2bc63ac",
+      "validator_passed": true,
+      "rul_pred": 97.5388412475586
+    },
+    {
+      "file": "FD001_gru_42_70.json",
+      "dataset": "FD001",
+      "model": "gru",
+      "seed": 42,
+      "unit_id": 70,
+      "status": "ok",
+      "prompt_version": "explain_v4@eeccb2bc63ac",
+      "validator_passed": true,
+      "rul_pred": 89.20123291015625
+    },
+    {
+      "file": "FD001_gru_42_90.json",
+      "dataset": "FD001",
+      "model": "gru",
+      "seed": 42,
+      "unit_id": 90,
+      "status": "ok",
+      "prompt_version": "explain_v4@eeccb2bc63ac",
+      "validator_passed": true,
+      "rul_pred": 29.8741455078125
+    },
+    {
+      "file": "FD003_gru_42_10.json",
+      "dataset": "FD003",
+      "model": "gru",
+      "seed": 42,
+      "unit_id": 10,
+      "status": "ok",
+      "prompt_version": "explain_v4@eeccb2bc63ac",
+      "validator_passed": true,
+      "rul_pred": 70.82261657714844
+    },
+    {
+      "file": "FD003_gru_42_25.json",
+      "dataset": "FD003",
+      "model": "gru",
+      "seed": 42,
+      "unit_id": 25,
+      "status": "ok",
+      "prompt_version": "explain_v4@eeccb2bc63ac",
+      "validator_passed": true,
+      "rul_pred": 72.43303680419922
+    },
+    {
+      "file": "FD003_gru_42_30.json",
+      "dataset": "FD003",
+      "model": "gru",
+      "seed": 42,
+      "unit_id": 30,
+      "status": "ok",
+      "prompt_version": "explain_v4@eeccb2bc63ac",
+      "validator_passed": true,
+      "rul_pred": 76.99530029296875
+    },
+    {
+      "file": "FD003_gru_42_37.json",
+      "dataset": "FD003",
+      "model": "gru",
+      "seed": 42,
+      "unit_id": 37,
+      "status": "ok",
+      "prompt_version": "explain_v4@eeccb2bc63ac",
+      "validator_passed": true,
+      "rul_pred": 119.63923645019531
+    },
+    {
+      "file": "FD003_gru_42_54.json",
+      "dataset": "FD003",
+      "model": "gru",
+      "seed": 42,
+      "unit_id": 54,
+      "status": "ok",
+      "prompt_version": "explain_v3@9a5c89f0a2bd",
+      "validator_passed": true,
+      "rul_pred": 121.14044952392578
+    },
+    {
+      "file": "FD003_gru_42_60.json",
+      "dataset": "FD003",
+      "model": "gru",
+      "seed": 42,
+      "unit_id": 60,
+      "status": "ok",
+      "prompt_version": "explain_v4@eeccb2bc63ac",
+      "validator_passed": true,
+      "rul_pred": 104.34178924560547
+    },
+    {
+      "file": "FD003_gru_42_75.json",
+      "dataset": "FD003",
+      "model": "gru",
+      "seed": 42,
+      "unit_id": 75,
+      "status": "ok",
+      "prompt_version": "explain_v4@eeccb2bc63ac",
+      "validator_passed": true,
+      "rul_pred": 42.78183364868164
+    },
+    {
+      "file": "FD003_gru_42_82.json",
+      "dataset": "FD003",
+      "model": "gru",
+      "seed": 42,
+      "unit_id": 82,
+      "status": "ok",
+      "prompt_version": "explain_v4@eeccb2bc63ac",
+      "validator_passed": true,
+      "rul_pred": 5.714580535888672
+    },
+    {
+      "file": "FD003_gru_42_95.json",
+      "dataset": "FD003",
+      "model": "gru",
+      "seed": 42,
+      "unit_id": 95,
+      "status": "ok",
+      "prompt_version": "explain_v4@eeccb2bc63ac",
+      "validator_passed": true,
+      "rul_pred": 92.49158477783203
+    }
+  ]
+}

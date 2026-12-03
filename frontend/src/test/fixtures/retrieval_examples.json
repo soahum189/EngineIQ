@@ -1,0 +1,1517 @@
+{
+  "source_file": "results/phase9/example_retrievals.jsonl",
+  "generated_at": "2026-11-15T20:51:15.404969+00:00",
+  "examples": [
+    {
+      "dataset": "FD001",
+      "example": "highest_rul",
+      "health_state": "Healthy",
+      "mode": "rrf",
+      "model": "cnn_lstm",
+      "predicted_rul": 114.08,
+      "queries": [
+        "Simulated turbofan engine (C-MAPSS FD001) in Healthy condition, predicted remaining useful life 114 cycles. Largest contributing signals: high-pressure turbine (HPT) coolant bleed (W31), total temperature at the low-pressure turbine (LPT) outlet (T50), total temperature at the low-pressure compressor (LPC) outlet (T24). Fault context: HPC degradation.",
+        "How does the high-pressure turbine (HPT) coolant bleed (W31) change as a turbofan engine degrades towards failure?",
+        "How does the total temperature at the low-pressure turbine (LPT) outlet (T50) change as a turbofan engine degrades towards failure?",
+        "How does the total temperature at the low-pressure compressor (LPC) outlet (T24) change as a turbofan engine degrades towards failure?"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "note_hpc_degradation_signals-0002",
+          "score": 0.12535,
+          "dense_rank": 1,
+          "bm25_rank": 2
+        },
+        {
+          "chunk_id": "note_hpc_degradation_signals-0001",
+          "score": 0.12516,
+          "dense_rank": 1,
+          "bm25_rank": 3
+        },
+        {
+          "chunk_id": "phm08_damage_propagation-0008",
+          "score": 0.12504,
+          "dense_rank": 4,
+          "bm25_rank": 2
+        },
+        {
+          "chunk_id": "note_cmapss_engine_layout-0001",
+          "score": 0.12349,
+          "dense_rank": 1,
+          "bm25_rank": 2
+        },
+        {
+          "chunk_id": "arias_chao_ncmapss_2021-0012",
+          "score": 0.11706,
+          "dense_rank": 5,
+          "bm25_rank": 5
+        }
+      ],
+      "seed": 42,
+      "test_unit": 25,
+      "top_sensors": [
+        {
+          "feature": "s20",
+          "delta_cycles": -7.224021911621094
+        },
+        {
+          "feature": "s4",
+          "delta_cycles": 4.1637420654296875
+        },
+        {
+          "feature": "s2",
+          "delta_cycles": 3.990478515625
+        }
+      ],
+      "true_rul": 145.0
+    },
+    {
+      "dataset": "FD001",
+      "example": "lowest_rul",
+      "health_state": "Critical",
+      "mode": "rrf",
+      "model": "cnn_lstm",
+      "predicted_rul": 7.01,
+      "queries": [
+        "Simulated turbofan engine (C-MAPSS FD001) in Critical condition, predicted remaining useful life 7 cycles. Largest contributing signals: corrected fan speed (NRf), static pressure at the HPC outlet (Ps30), ratio of fuel flow to Ps30 (phi). Fault context: HPC degradation.",
+        "How does the corrected fan speed (NRf) change as a turbofan engine degrades towards failure?",
+        "How does the static pressure at the HPC outlet (Ps30) change as a turbofan engine degrades towards failure?",
+        "How does the ratio of fuel flow to Ps30 (phi) change as a turbofan engine degrades towards failure?"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "note_hpc_degradation_signals-0002",
+          "score": 0.12643,
+          "dense_rank": 1,
+          "bm25_rank": 1
+        },
+        {
+          "chunk_id": "phm08_damage_propagation-0008",
+          "score": 0.12321,
+          "dense_rank": 6,
+          "bm25_rank": 1
+        },
+        {
+          "chunk_id": "note_fan_degradation_fd003-0000",
+          "score": 0.11791,
+          "dense_rank": 4,
+          "bm25_rank": 4
+        },
+        {
+          "chunk_id": "note_fan_degradation_fd003-0001",
+          "score": 0.11728,
+          "dense_rank": 2,
+          "bm25_rank": 6
+        },
+        {
+          "chunk_id": "note_hpc_degradation_signals-0001",
+          "score": 0.11075,
+          "dense_rank": 2,
+          "bm25_rank": 2
+        }
+      ],
+      "seed": 42,
+      "test_unit": 34,
+      "top_sensors": [
+        {
+          "feature": "s13",
+          "delta_cycles": 6.22398042678833
+        },
+        {
+          "feature": "s11",
+          "delta_cycles": 5.2302069664001465
+        },
+        {
+          "feature": "s12",
+          "delta_cycles": 5.044102191925049
+        }
+      ],
+      "true_rul": 7.0
+    },
+    {
+      "dataset": "FD001",
+      "example": "mid_life",
+      "health_state": "Warning",
+      "mode": "rrf",
+      "model": "cnn_lstm",
+      "predicted_rul": 61.76,
+      "queries": [
+        "Simulated turbofan engine (C-MAPSS FD001) in Warning condition, predicted remaining useful life 62 cycles. Largest contributing signals: static pressure at the HPC outlet (Ps30), total temperature at the low-pressure compressor (LPC) outlet (T24), ratio of fuel flow to Ps30 (phi). Fault context: HPC degradation.",
+        "How does the static pressure at the HPC outlet (Ps30) change as a turbofan engine degrades towards failure?",
+        "How does the total temperature at the low-pressure compressor (LPC) outlet (T24) change as a turbofan engine degrades towards failure?",
+        "How does the ratio of fuel flow to Ps30 (phi) change as a turbofan engine degrades towards failure?"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "note_hpc_degradation_signals-0002",
+          "score": 0.12685,
+          "dense_rank": 1,
+          "bm25_rank": 1
+        },
+        {
+          "chunk_id": "note_hpc_degradation_signals-0001",
+          "score": 0.12647,
+          "dense_rank": 1,
+          "bm25_rank": 2
+        },
+        {
+          "chunk_id": "phm08_damage_propagation-0008",
+          "score": 0.12486,
+          "dense_rank": 4,
+          "bm25_rank": 1
+        },
+        {
+          "chunk_id": "cmapss_users_guide_2007-0010",
+          "score": 0.11786,
+          "dense_rank": 3,
+          "bm25_rank": 3
+        },
+        {
+          "chunk_id": "arias_chao_ncmapss_2021-0012",
+          "score": 0.11699,
+          "dense_rank": 3,
+          "bm25_rank": 7
+        }
+      ],
+      "seed": 42,
+      "test_unit": 43,
+      "top_sensors": [
+        {
+          "feature": "s11",
+          "delta_cycles": 13.439949035644531
+        },
+        {
+          "feature": "s2",
+          "delta_cycles": 9.700973510742188
+        },
+        {
+          "feature": "s12",
+          "delta_cycles": 8.515068054199219
+        }
+      ],
+      "true_rul": 59.0
+    },
+    {
+      "dataset": "FD001",
+      "example": "highest_rul",
+      "health_state": "Healthy",
+      "mode": "rrf",
+      "model": "gru",
+      "predicted_rul": 111.68,
+      "queries": [
+        "Simulated turbofan engine (C-MAPSS FD001) in Healthy condition, predicted remaining useful life 112 cycles. Largest contributing signals: high-pressure turbine (HPT) coolant bleed (W31), total temperature at the low-pressure compressor (LPC) outlet (T24), total temperature at the low-pressure turbine (LPT) outlet (T50). Fault context: HPC degradation.",
+        "How does the high-pressure turbine (HPT) coolant bleed (W31) change as a turbofan engine degrades towards failure?",
+        "How does the total temperature at the low-pressure compressor (LPC) outlet (T24) change as a turbofan engine degrades towards failure?",
+        "How does the total temperature at the low-pressure turbine (LPT) outlet (T50) change as a turbofan engine degrades towards failure?"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "note_hpc_degradation_signals-0002",
+          "score": 0.12535,
+          "dense_rank": 1,
+          "bm25_rank": 2
+        },
+        {
+          "chunk_id": "note_hpc_degradation_signals-0001",
+          "score": 0.12516,
+          "dense_rank": 1,
+          "bm25_rank": 3
+        },
+        {
+          "chunk_id": "phm08_damage_propagation-0008",
+          "score": 0.12504,
+          "dense_rank": 4,
+          "bm25_rank": 2
+        },
+        {
+          "chunk_id": "note_cmapss_engine_layout-0001",
+          "score": 0.12349,
+          "dense_rank": 1,
+          "bm25_rank": 2
+        },
+        {
+          "chunk_id": "arias_chao_ncmapss_2021-0012",
+          "score": 0.11706,
+          "dense_rank": 5,
+          "bm25_rank": 5
+        }
+      ],
+      "seed": 42,
+      "test_unit": 25,
+      "top_sensors": [
+        {
+          "feature": "s20",
+          "delta_cycles": -7.338035583496094
+        },
+        {
+          "feature": "s2",
+          "delta_cycles": 4.670539855957031
+        },
+        {
+          "feature": "s4",
+          "delta_cycles": 2.527191162109375
+        }
+      ],
+      "true_rul": 145.0
+    },
+    {
+      "dataset": "FD001",
+      "example": "lowest_rul",
+      "health_state": "Critical",
+      "mode": "rrf",
+      "model": "gru",
+      "predicted_rul": 7.23,
+      "queries": [
+        "Simulated turbofan engine (C-MAPSS FD001) in Critical condition, predicted remaining useful life 7 cycles. Largest contributing signals: static pressure at the HPC outlet (Ps30), physical fan speed (Nf), corrected fan speed (NRf). Fault context: HPC degradation.",
+        "How does the static pressure at the HPC outlet (Ps30) change as a turbofan engine degrades towards failure?",
+        "How does the physical fan speed (Nf) change as a turbofan engine degrades towards failure?",
+        "How does the corrected fan speed (NRf) change as a turbofan engine degrades towards failure?"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "note_hpc_degradation_signals-0002",
+          "score": 0.12389,
+          "dense_rank": 1,
+          "bm25_rank": 1
+        },
+        {
+          "chunk_id": "phm08_damage_propagation-0008",
+          "score": 0.1216,
+          "dense_rank": 6,
+          "bm25_rank": 1
+        },
+        {
+          "chunk_id": "note_fan_degradation_fd003-0001",
+          "score": 0.11961,
+          "dense_rank": 2,
+          "bm25_rank": 6
+        },
+        {
+          "chunk_id": "note_fan_degradation_fd003-0000",
+          "score": 0.11555,
+          "dense_rank": 4,
+          "bm25_rank": 8
+        },
+        {
+          "chunk_id": "note_hpc_degradation_signals-0001",
+          "score": 0.09653,
+          "dense_rank": 2,
+          "bm25_rank": 1
+        }
+      ],
+      "seed": 42,
+      "test_unit": 34,
+      "top_sensors": [
+        {
+          "feature": "s11",
+          "delta_cycles": 9.321102142333984
+        },
+        {
+          "feature": "s8",
+          "delta_cycles": 5.723152160644531
+        },
+        {
+          "feature": "s13",
+          "delta_cycles": 5.486234664916992
+        }
+      ],
+      "true_rul": 7.0
+    },
+    {
+      "dataset": "FD001",
+      "example": "mid_life",
+      "health_state": "Warning",
+      "mode": "rrf",
+      "model": "gru",
+      "predicted_rul": 61.73,
+      "queries": [
+        "Simulated turbofan engine (C-MAPSS FD001) in Warning condition, predicted remaining useful life 62 cycles. Largest contributing signals: static pressure at the HPC outlet (Ps30), total temperature at the low-pressure compressor (LPC) outlet (T24), corrected fan speed (NRf). Fault context: HPC degradation.",
+        "How does the static pressure at the HPC outlet (Ps30) change as a turbofan engine degrades towards failure?",
+        "How does the total temperature at the low-pressure compressor (LPC) outlet (T24) change as a turbofan engine degrades towards failure?",
+        "How does the corrected fan speed (NRf) change as a turbofan engine degrades towards failure?"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "note_hpc_degradation_signals-0002",
+          "score": 0.12542,
+          "dense_rank": 1,
+          "bm25_rank": 1
+        },
+        {
+          "chunk_id": "phm08_damage_propagation-0008",
+          "score": 0.12359,
+          "dense_rank": 4,
+          "bm25_rank": 1
+        },
+        {
+          "chunk_id": "note_hpc_degradation_signals-0001",
+          "score": 0.11148,
+          "dense_rank": 1,
+          "bm25_rank": 2
+        },
+        {
+          "chunk_id": "note_cmapss_engine_layout-0001",
+          "score": 0.11014,
+          "dense_rank": 2,
+          "bm25_rank": 3
+        },
+        {
+          "chunk_id": "cmapss_users_guide_2007-0009",
+          "score": 0.10351,
+          "dense_rank": 12,
+          "bm25_rank": 2
+        }
+      ],
+      "seed": 42,
+      "test_unit": 43,
+      "top_sensors": [
+        {
+          "feature": "s11",
+          "delta_cycles": 14.628761291503906
+        },
+        {
+          "feature": "s2",
+          "delta_cycles": 9.896354675292969
+        },
+        {
+          "feature": "s13",
+          "delta_cycles": 7.9097442626953125
+        }
+      ],
+      "true_rul": 59.0
+    },
+    {
+      "dataset": "FD001",
+      "example": "highest_rul",
+      "health_state": "Healthy",
+      "mode": "rrf",
+      "model": "lightgbm",
+      "predicted_rul": 116.33,
+      "queries": [
+        "Simulated turbofan engine (C-MAPSS FD001) in Healthy condition, predicted remaining useful life 116 cycles. Largest contributing signals: LPT coolant bleed (W32), total temperature at the low-pressure compressor (LPC) outlet (T24). Fault context: HPC degradation.",
+        "How does the LPT coolant bleed (W32) change as a turbofan engine degrades towards failure?",
+        "How does the total temperature at the low-pressure compressor (LPC) outlet (T24) change as a turbofan engine degrades towards failure?"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "note_hpc_degradation_signals-0002",
+          "score": 0.09633,
+          "dense_rank": 1,
+          "bm25_rank": 1
+        },
+        {
+          "chunk_id": "phm08_damage_propagation-0008",
+          "score": 0.09477,
+          "dense_rank": 2,
+          "bm25_rank": 2
+        },
+        {
+          "chunk_id": "note_hpc_degradation_signals-0001",
+          "score": 0.09363,
+          "dense_rank": 1,
+          "bm25_rank": 5
+        },
+        {
+          "chunk_id": "note_cmapss_engine_layout-0001",
+          "score": 0.0905,
+          "dense_rank": 2,
+          "bm25_rank": 3
+        },
+        {
+          "chunk_id": "arias_chao_ncmapss_2021-0012",
+          "score": 0.08683,
+          "dense_rank": 6,
+          "bm25_rank": 4
+        }
+      ],
+      "seed": 42,
+      "test_unit": 25,
+      "top_sensors": [
+        {
+          "feature": "op2",
+          "delta_cycles": 3.295518781739318
+        },
+        {
+          "feature": "s21",
+          "delta_cycles": -3.1103030363481707
+        },
+        {
+          "feature": "s2",
+          "delta_cycles": -2.836309899584876
+        }
+      ],
+      "true_rul": 145.0
+    },
+    {
+      "dataset": "FD001",
+      "example": "lowest_rul",
+      "health_state": "Critical",
+      "mode": "rrf",
+      "model": "lightgbm",
+      "predicted_rul": 8.94,
+      "queries": [
+        "Simulated turbofan engine (C-MAPSS FD001) in Critical condition, predicted remaining useful life 9 cycles. Largest contributing signals: total temperature at the low-pressure turbine (LPT) outlet (T50), total temperature at the high-pressure compressor (HPC) outlet (T30), static pressure at the HPC outlet (Ps30). Fault context: HPC degradation.",
+        "How does the total temperature at the low-pressure turbine (LPT) outlet (T50) change as a turbofan engine degrades towards failure?",
+        "How does the total temperature at the high-pressure compressor (HPC) outlet (T30) change as a turbofan engine degrades towards failure?",
+        "How does the static pressure at the HPC outlet (Ps30) change as a turbofan engine degrades towards failure?"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "note_cmapss_engine_layout-0001",
+          "score": 0.1283,
+          "dense_rank": 1,
+          "bm25_rank": 2
+        },
+        {
+          "chunk_id": "note_hpc_degradation_signals-0002",
+          "score": 0.12663,
+          "dense_rank": 1,
+          "bm25_rank": 1
+        },
+        {
+          "chunk_id": "note_hpc_degradation_signals-0001",
+          "score": 0.12585,
+          "dense_rank": 2,
+          "bm25_rank": 2
+        },
+        {
+          "chunk_id": "phm08_damage_propagation-0008",
+          "score": 0.12289,
+          "dense_rank": 5,
+          "bm25_rank": 4
+        },
+        {
+          "chunk_id": "arias_chao_ncmapss_2021-0012",
+          "score": 0.12029,
+          "dense_rank": 3,
+          "bm25_rank": 7
+        }
+      ],
+      "seed": 42,
+      "test_unit": 34,
+      "top_sensors": [
+        {
+          "feature": "s4",
+          "delta_cycles": 14.347370001383178
+        },
+        {
+          "feature": "s3",
+          "delta_cycles": 12.20262660767351
+        },
+        {
+          "feature": "s11",
+          "delta_cycles": 10.485977113113352
+        }
+      ],
+      "true_rul": 7.0
+    },
+    {
+      "dataset": "FD001",
+      "example": "mid_life",
+      "health_state": "Warning",
+      "mode": "rrf",
+      "model": "lightgbm",
+      "predicted_rul": 73.17,
+      "queries": [
+        "Simulated turbofan engine (C-MAPSS FD001) in Warning condition, predicted remaining useful life 73 cycles. Largest contributing signals: static pressure at the HPC outlet (Ps30), total pressure at the HPC outlet (P30), bypass ratio (BPR). Fault context: HPC degradation.",
+        "How does the static pressure at the HPC outlet (Ps30) change as a turbofan engine degrades towards failure?",
+        "How does the total pressure at the HPC outlet (P30) change as a turbofan engine degrades towards failure?",
+        "How does the bypass ratio (BPR) change as a turbofan engine degrades towards failure?"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "note_hpc_degradation_signals-0002",
+          "score": 0.12709,
+          "dense_rank": 1,
+          "bm25_rank": 1
+        },
+        {
+          "chunk_id": "phm08_damage_propagation-0008",
+          "score": 0.12484,
+          "dense_rank": 5,
+          "bm25_rank": 1
+        },
+        {
+          "chunk_id": "note_fan_degradation_fd003-0000",
+          "score": 0.11821,
+          "dense_rank": 4,
+          "bm25_rank": 3
+        },
+        {
+          "chunk_id": "cmapss_users_guide_2007-0010",
+          "score": 0.11521,
+          "dense_rank": 4,
+          "bm25_rank": 8
+        },
+        {
+          "chunk_id": "note_fan_degradation_fd003-0001",
+          "score": 0.11485,
+          "dense_rank": 7,
+          "bm25_rank": 7
+        }
+      ],
+      "seed": 42,
+      "test_unit": 43,
+      "top_sensors": [
+        {
+          "feature": "s11",
+          "delta_cycles": 19.30899039496613
+        },
+        {
+          "feature": "s7",
+          "delta_cycles": 12.811319148257041
+        },
+        {
+          "feature": "s15",
+          "delta_cycles": 7.132467918185185
+        }
+      ],
+      "true_rul": 59.0
+    },
+    {
+      "dataset": "FD001",
+      "example": "highest_rul",
+      "health_state": "Healthy",
+      "mode": "rrf",
+      "model": "lstm",
+      "predicted_rul": 111.36,
+      "queries": [
+        "Simulated turbofan engine (C-MAPSS FD001) in Healthy condition, predicted remaining useful life 111 cycles. Largest contributing signals: total temperature at the low-pressure compressor (LPC) outlet (T24), high-pressure turbine (HPT) coolant bleed (W31), total temperature at the low-pressure turbine (LPT) outlet (T50). Fault context: HPC degradation.",
+        "How does the total temperature at the low-pressure compressor (LPC) outlet (T24) change as a turbofan engine degrades towards failure?",
+        "How does the high-pressure turbine (HPT) coolant bleed (W31) change as a turbofan engine degrades towards failure?",
+        "How does the total temperature at the low-pressure turbine (LPT) outlet (T50) change as a turbofan engine degrades towards failure?"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "note_hpc_degradation_signals-0002",
+          "score": 0.12535,
+          "dense_rank": 1,
+          "bm25_rank": 2
+        },
+        {
+          "chunk_id": "phm08_damage_propagation-0008",
+          "score": 0.12504,
+          "dense_rank": 4,
+          "bm25_rank": 2
+        },
+        {
+          "chunk_id": "note_hpc_degradation_signals-0001",
+          "score": 0.1249,
+          "dense_rank": 1,
+          "bm25_rank": 3
+        },
+        {
+          "chunk_id": "note_cmapss_engine_layout-0001",
+          "score": 0.12376,
+          "dense_rank": 1,
+          "bm25_rank": 2
+        },
+        {
+          "chunk_id": "arias_chao_ncmapss_2021-0012",
+          "score": 0.11729,
+          "dense_rank": 5,
+          "bm25_rank": 5
+        }
+      ],
+      "seed": 42,
+      "test_unit": 25,
+      "top_sensors": [
+        {
+          "feature": "s2",
+          "delta_cycles": 6.090538024902344
+        },
+        {
+          "feature": "s20",
+          "delta_cycles": -4.9245452880859375
+        },
+        {
+          "feature": "s4",
+          "delta_cycles": 4.5975799560546875
+        }
+      ],
+      "true_rul": 145.0
+    },
+    {
+      "dataset": "FD001",
+      "example": "lowest_rul",
+      "health_state": "Critical",
+      "mode": "rrf",
+      "model": "lstm",
+      "predicted_rul": 7.35,
+      "queries": [
+        "Simulated turbofan engine (C-MAPSS FD001) in Critical condition, predicted remaining useful life 7 cycles. Largest contributing signals: static pressure at the HPC outlet (Ps30), corrected fan speed (NRf), physical fan speed (Nf). Fault context: HPC degradation.",
+        "How does the static pressure at the HPC outlet (Ps30) change as a turbofan engine degrades towards failure?",
+        "How does the corrected fan speed (NRf) change as a turbofan engine degrades towards failure?",
+        "How does the physical fan speed (Nf) change as a turbofan engine degrades towards failure?"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "note_hpc_degradation_signals-0002",
+          "score": 0.12389,
+          "dense_rank": 1,
+          "bm25_rank": 1
+        },
+        {
+          "chunk_id": "phm08_damage_propagation-0008",
+          "score": 0.1216,
+          "dense_rank": 6,
+          "bm25_rank": 1
+        },
+        {
+          "chunk_id": "note_fan_degradation_fd003-0001",
+          "score": 0.11961,
+          "dense_rank": 2,
+          "bm25_rank": 6
+        },
+        {
+          "chunk_id": "note_fan_degradation_fd003-0000",
+          "score": 0.11555,
+          "dense_rank": 4,
+          "bm25_rank": 8
+        },
+        {
+          "chunk_id": "note_hpc_degradation_signals-0001",
+          "score": 0.09653,
+          "dense_rank": 2,
+          "bm25_rank": 1
+        }
+      ],
+      "seed": 42,
+      "test_unit": 34,
+      "top_sensors": [
+        {
+          "feature": "s11",
+          "delta_cycles": 6.423521995544434
+        },
+        {
+          "feature": "s13",
+          "delta_cycles": 5.306675910949707
+        },
+        {
+          "feature": "s8",
+          "delta_cycles": 4.512809753417969
+        }
+      ],
+      "true_rul": 7.0
+    },
+    {
+      "dataset": "FD001",
+      "example": "mid_life",
+      "health_state": "Warning",
+      "mode": "rrf",
+      "model": "lstm",
+      "predicted_rul": 67.49,
+      "queries": [
+        "Simulated turbofan engine (C-MAPSS FD001) in Warning condition, predicted remaining useful life 67 cycles. Largest contributing signals: static pressure at the HPC outlet (Ps30), total temperature at the low-pressure compressor (LPC) outlet (T24), ratio of fuel flow to Ps30 (phi). Fault context: HPC degradation.",
+        "How does the static pressure at the HPC outlet (Ps30) change as a turbofan engine degrades towards failure?",
+        "How does the total temperature at the low-pressure compressor (LPC) outlet (T24) change as a turbofan engine degrades towards failure?",
+        "How does the ratio of fuel flow to Ps30 (phi) change as a turbofan engine degrades towards failure?"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "note_hpc_degradation_signals-0002",
+          "score": 0.1271,
+          "dense_rank": 1,
+          "bm25_rank": 1
+        },
+        {
+          "chunk_id": "note_hpc_degradation_signals-0001",
+          "score": 0.12672,
+          "dense_rank": 1,
+          "bm25_rank": 2
+        },
+        {
+          "chunk_id": "phm08_damage_propagation-0008",
+          "score": 0.1246,
+          "dense_rank": 4,
+          "bm25_rank": 1
+        },
+        {
+          "chunk_id": "cmapss_users_guide_2007-0010",
+          "score": 0.11786,
+          "dense_rank": 3,
+          "bm25_rank": 3
+        },
+        {
+          "chunk_id": "arias_chao_ncmapss_2021-0012",
+          "score": 0.11699,
+          "dense_rank": 3,
+          "bm25_rank": 7
+        }
+      ],
+      "seed": 42,
+      "test_unit": 43,
+      "top_sensors": [
+        {
+          "feature": "s11",
+          "delta_cycles": 12.564674377441406
+        },
+        {
+          "feature": "s2",
+          "delta_cycles": 9.271080017089844
+        },
+        {
+          "feature": "s12",
+          "delta_cycles": 7.424018859863281
+        }
+      ],
+      "true_rul": 59.0
+    },
+    {
+      "dataset": "FD003",
+      "example": "highest_rul",
+      "health_state": "Healthy",
+      "mode": "rrf",
+      "model": "cnn_lstm",
+      "predicted_rul": 118.8,
+      "queries": [
+        "Simulated turbofan engine (C-MAPSS FD003) in Healthy condition, predicted remaining useful life 119 cycles. Largest contributing signals: physical core speed (Nc), total pressure at the HPC outlet (P30), total temperature at the low-pressure turbine (LPT) outlet (T50). Fault context: HPC degradation or fan degradation (the data do not say which engine has which).",
+        "How does the physical core speed (Nc) change as a turbofan engine degrades towards failure?",
+        "How does the total pressure at the HPC outlet (P30) change as a turbofan engine degrades towards failure?",
+        "How does the total temperature at the low-pressure turbine (LPT) outlet (T50) change as a turbofan engine degrades towards failure?"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "note_hpc_degradation_signals-0002",
+          "score": 0.12462,
+          "dense_rank": 2,
+          "bm25_rank": 4
+        },
+        {
+          "chunk_id": "phm08_damage_propagation-0008",
+          "score": 0.12381,
+          "dense_rank": 4,
+          "bm25_rank": 1
+        },
+        {
+          "chunk_id": "note_cmapss_engine_layout-0001",
+          "score": 0.11098,
+          "dense_rank": 1,
+          "bm25_rank": 2
+        },
+        {
+          "chunk_id": "note_hpc_degradation_signals-0001",
+          "score": 0.11049,
+          "dense_rank": 1,
+          "bm25_rank": 1
+        },
+        {
+          "chunk_id": "cmapss_users_guide_2007-0009",
+          "score": 0.10585,
+          "dense_rank": 9,
+          "bm25_rank": 2
+        }
+      ],
+      "seed": 42,
+      "test_unit": 37,
+      "top_sensors": [
+        {
+          "feature": "s9",
+          "delta_cycles": -2.6835098266601562
+        },
+        {
+          "feature": "s7",
+          "delta_cycles": 1.3274459838867188
+        },
+        {
+          "feature": "s4",
+          "delta_cycles": -1.2228622436523438
+        }
+      ],
+      "true_rul": 145.0
+    },
+    {
+      "dataset": "FD003",
+      "example": "lowest_rul",
+      "health_state": "Critical",
+      "mode": "rrf",
+      "model": "cnn_lstm",
+      "predicted_rul": 8.54,
+      "queries": [
+        "Simulated turbofan engine (C-MAPSS FD003) in Critical condition, predicted remaining useful life 9 cycles. Largest contributing signals: ratio of fuel flow to Ps30 (phi), total pressure at the HPC outlet (P30), corrected fan speed (NRf). Fault context: HPC degradation or fan degradation (the data do not say which engine has which).",
+        "How does the ratio of fuel flow to Ps30 (phi) change as a turbofan engine degrades towards failure?",
+        "How does the total pressure at the HPC outlet (P30) change as a turbofan engine degrades towards failure?",
+        "How does the corrected fan speed (NRf) change as a turbofan engine degrades towards failure?"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "note_hpc_degradation_signals-0002",
+          "score": 0.12442,
+          "dense_rank": 1,
+          "bm25_rank": 5
+        },
+        {
+          "chunk_id": "phm08_damage_propagation-0008",
+          "score": 0.12418,
+          "dense_rank": 5,
+          "bm25_rank": 1
+        },
+        {
+          "chunk_id": "note_fan_degradation_fd003-0000",
+          "score": 0.1206,
+          "dense_rank": 1,
+          "bm25_rank": 4
+        },
+        {
+          "chunk_id": "note_fan_degradation_fd003-0001",
+          "score": 0.11824,
+          "dense_rank": 2,
+          "bm25_rank": 6
+        },
+        {
+          "chunk_id": "note_hpc_degradation_signals-0001",
+          "score": 0.10931,
+          "dense_rank": 1,
+          "bm25_rank": 2
+        }
+      ],
+      "seed": 42,
+      "test_unit": 82,
+      "top_sensors": [
+        {
+          "feature": "s12",
+          "delta_cycles": 20.624683380126953
+        },
+        {
+          "feature": "s7",
+          "delta_cycles": 9.646489143371582
+        },
+        {
+          "feature": "s13",
+          "delta_cycles": 3.92600154876709
+        }
+      ],
+      "true_rul": 6.0
+    },
+    {
+      "dataset": "FD003",
+      "example": "mid_life",
+      "health_state": "Warning",
+      "mode": "rrf",
+      "model": "cnn_lstm",
+      "predicted_rul": 60.58,
+      "queries": [
+        "Simulated turbofan engine (C-MAPSS FD003) in Warning condition, predicted remaining useful life 61 cycles. Largest contributing signals: total pressure at the HPC outlet (P30), static pressure at the HPC outlet (Ps30), bypass ratio (BPR). Fault context: HPC degradation or fan degradation (the data do not say which engine has which).",
+        "How does the total pressure at the HPC outlet (P30) change as a turbofan engine degrades towards failure?",
+        "How does the static pressure at the HPC outlet (Ps30) change as a turbofan engine degrades towards failure?",
+        "How does the bypass ratio (BPR) change as a turbofan engine degrades towards failure?"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "note_hpc_degradation_signals-0002",
+          "score": 0.12709,
+          "dense_rank": 1,
+          "bm25_rank": 1
+        },
+        {
+          "chunk_id": "phm08_damage_propagation-0008",
+          "score": 0.12459,
+          "dense_rank": 5,
+          "bm25_rank": 1
+        },
+        {
+          "chunk_id": "note_fan_degradation_fd003-0000",
+          "score": 0.11919,
+          "dense_rank": 1,
+          "bm25_rank": 3
+        },
+        {
+          "chunk_id": "cmapss_users_guide_2007-0010",
+          "score": 0.11501,
+          "dense_rank": 4,
+          "bm25_rank": 8
+        },
+        {
+          "chunk_id": "note_fan_degradation_fd003-0001",
+          "score": 0.11485,
+          "dense_rank": 7,
+          "bm25_rank": 7
+        }
+      ],
+      "seed": 42,
+      "test_unit": 25,
+      "top_sensors": [
+        {
+          "feature": "s7",
+          "delta_cycles": 25.824504852294922
+        },
+        {
+          "feature": "s11",
+          "delta_cycles": 18.256587982177734
+        },
+        {
+          "feature": "s15",
+          "delta_cycles": 14.197277069091797
+        }
+      ],
+      "true_rul": 58.0
+    },
+    {
+      "dataset": "FD003",
+      "example": "highest_rul",
+      "health_state": "Healthy",
+      "mode": "rrf",
+      "model": "gru",
+      "predicted_rul": 119.64,
+      "queries": [
+        "Simulated turbofan engine (C-MAPSS FD003) in Healthy condition, predicted remaining useful life 120 cycles. Largest contributing signals: total pressure in the bypass duct (P15), physical core speed (Nc), physical fan speed (Nf). Fault context: HPC degradation or fan degradation (the data do not say which engine has which).",
+        "How does the total pressure in the bypass duct (P15) change as a turbofan engine degrades towards failure?",
+        "How does the physical core speed (Nc) change as a turbofan engine degrades towards failure?",
+        "How does the physical fan speed (Nf) change as a turbofan engine degrades towards failure?"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "note_hpc_degradation_signals-0002",
+          "score": 0.12543,
+          "dense_rank": 2,
+          "bm25_rank": 1
+        },
+        {
+          "chunk_id": "phm08_damage_propagation-0008",
+          "score": 0.1225,
+          "dense_rank": 4,
+          "bm25_rank": 2
+        },
+        {
+          "chunk_id": "note_fan_degradation_fd003-0002",
+          "score": 0.12015,
+          "dense_rank": 1,
+          "bm25_rank": 7
+        },
+        {
+          "chunk_id": "note_fan_degradation_fd003-0000",
+          "score": 0.11395,
+          "dense_rank": 1,
+          "bm25_rank": 9
+        },
+        {
+          "chunk_id": "note_fan_degradation_fd003-0001",
+          "score": 0.10344,
+          "dense_rank": 2,
+          "bm25_rank": 6
+        }
+      ],
+      "seed": 42,
+      "test_unit": 37,
+      "top_sensors": [
+        {
+          "feature": "s6",
+          "delta_cycles": 1.8314285278320312
+        },
+        {
+          "feature": "s9",
+          "delta_cycles": -1.5207977294921875
+        },
+        {
+          "feature": "s8",
+          "delta_cycles": -1.0238265991210938
+        }
+      ],
+      "true_rul": 145.0
+    },
+    {
+      "dataset": "FD003",
+      "example": "lowest_rul",
+      "health_state": "Critical",
+      "mode": "rrf",
+      "model": "gru",
+      "predicted_rul": 5.71,
+      "queries": [
+        "Simulated turbofan engine (C-MAPSS FD003) in Critical condition, predicted remaining useful life 6 cycles. Largest contributing signals: ratio of fuel flow to Ps30 (phi), physical fan speed (Nf), static pressure at the HPC outlet (Ps30). Fault context: HPC degradation or fan degradation (the data do not say which engine has which).",
+        "How does the ratio of fuel flow to Ps30 (phi) change as a turbofan engine degrades towards failure?",
+        "How does the physical fan speed (Nf) change as a turbofan engine degrades towards failure?",
+        "How does the static pressure at the HPC outlet (Ps30) change as a turbofan engine degrades towards failure?"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "note_hpc_degradation_signals-0002",
+          "score": 0.12572,
+          "dense_rank": 1,
+          "bm25_rank": 1
+        },
+        {
+          "chunk_id": "phm08_damage_propagation-0008",
+          "score": 0.12311,
+          "dense_rank": 6,
+          "bm25_rank": 1
+        },
+        {
+          "chunk_id": "note_fan_degradation_fd003-0000",
+          "score": 0.11951,
+          "dense_rank": 1,
+          "bm25_rank": 4
+        },
+        {
+          "chunk_id": "note_fan_degradation_fd003-0001",
+          "score": 0.11834,
+          "dense_rank": 2,
+          "bm25_rank": 6
+        },
+        {
+          "chunk_id": "note_hpc_degradation_signals-0001",
+          "score": 0.11028,
+          "dense_rank": 2,
+          "bm25_rank": 1
+        }
+      ],
+      "seed": 42,
+      "test_unit": 82,
+      "top_sensors": [
+        {
+          "feature": "s12",
+          "delta_cycles": 11.740251541137695
+        },
+        {
+          "feature": "s8",
+          "delta_cycles": 5.685243606567383
+        },
+        {
+          "feature": "s11",
+          "delta_cycles": 5.378264427185059
+        }
+      ],
+      "true_rul": 6.0
+    },
+    {
+      "dataset": "FD003",
+      "example": "mid_life",
+      "health_state": "Warning",
+      "mode": "rrf",
+      "model": "gru",
+      "predicted_rul": 72.43,
+      "queries": [
+        "Simulated turbofan engine (C-MAPSS FD003) in Warning condition, predicted remaining useful life 72 cycles. Largest contributing signals: static pressure at the HPC outlet (Ps30), high-pressure turbine (HPT) coolant bleed (W31), bleed enthalpy (htBleed). Fault context: HPC degradation or fan degradation (the data do not say which engine has which).",
+        "How does the static pressure at the HPC outlet (Ps30) change as a turbofan engine degrades towards failure?",
+        "How does the high-pressure turbine (HPT) coolant bleed (W31) change as a turbofan engine degrades towards failure?",
+        "How does the bleed enthalpy (htBleed) change as a turbofan engine degrades towards failure?"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "note_hpc_degradation_signals-0002",
+          "score": 0.12961,
+          "dense_rank": 1,
+          "bm25_rank": 1
+        },
+        {
+          "chunk_id": "note_hpc_degradation_signals-0001",
+          "score": 0.12661,
+          "dense_rank": 2,
+          "bm25_rank": 1
+        },
+        {
+          "chunk_id": "phm08_damage_propagation-0008",
+          "score": 0.12456,
+          "dense_rank": 3,
+          "bm25_rank": 3
+        },
+        {
+          "chunk_id": "note_fan_degradation_fd003-0000",
+          "score": 0.11459,
+          "dense_rank": 5,
+          "bm25_rank": 7
+        },
+        {
+          "chunk_id": "arias_chao_ncmapss_2021-0012",
+          "score": 0.10343,
+          "dense_rank": 3,
+          "bm25_rank": 5
+        }
+      ],
+      "seed": 42,
+      "test_unit": 25,
+      "top_sensors": [
+        {
+          "feature": "s11",
+          "delta_cycles": 25.138442993164062
+        },
+        {
+          "feature": "s20",
+          "delta_cycles": 17.377464294433594
+        },
+        {
+          "feature": "s17",
+          "delta_cycles": 14.877937316894531
+        }
+      ],
+      "true_rul": 58.0
+    },
+    {
+      "dataset": "FD003",
+      "example": "highest_rul",
+      "health_state": "Healthy",
+      "mode": "rrf",
+      "model": "lightgbm",
+      "predicted_rul": 118.54,
+      "queries": [
+        "Simulated turbofan engine (C-MAPSS FD003) in Healthy condition, predicted remaining useful life 119 cycles. Largest contributing signals: corrected core speed (NRc), physical core speed (Nc), total temperature at the high-pressure compressor (HPC) outlet (T30). Fault context: HPC degradation or fan degradation (the data do not say which engine has which).",
+        "How does the corrected core speed (NRc) change as a turbofan engine degrades towards failure?",
+        "How does the physical core speed (Nc) change as a turbofan engine degrades towards failure?",
+        "How does the total temperature at the high-pressure compressor (HPC) outlet (T30) change as a turbofan engine degrades towards failure?"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "note_hpc_degradation_signals-0002",
+          "score": 0.12712,
+          "dense_rank": 1,
+          "bm25_rank": 3
+        },
+        {
+          "chunk_id": "phm08_damage_propagation-0008",
+          "score": 0.12192,
+          "dense_rank": 6,
+          "bm25_rank": 2
+        },
+        {
+          "chunk_id": "note_fan_degradation_fd003-0001",
+          "score": 0.11765,
+          "dense_rank": 2,
+          "bm25_rank": 7
+        },
+        {
+          "chunk_id": "note_fan_degradation_fd003-0000",
+          "score": 0.10827,
+          "dense_rank": 5,
+          "bm25_rank": 15
+        },
+        {
+          "chunk_id": "note_hpc_degradation_signals-0001",
+          "score": 0.10791,
+          "dense_rank": 2,
+          "bm25_rank": 1
+        }
+      ],
+      "seed": 42,
+      "test_unit": 37,
+      "top_sensors": [
+        {
+          "feature": "s14",
+          "delta_cycles": 3.3540787947562336
+        },
+        {
+          "feature": "s9",
+          "delta_cycles": -3.1693038196838756
+        },
+        {
+          "feature": "s3",
+          "delta_cycles": -2.747000114364326
+        }
+      ],
+      "true_rul": 145.0
+    },
+    {
+      "dataset": "FD003",
+      "example": "lowest_rul",
+      "health_state": "Critical",
+      "mode": "rrf",
+      "model": "lightgbm",
+      "predicted_rul": 6.71,
+      "queries": [
+        "Simulated turbofan engine (C-MAPSS FD003) in Critical condition, predicted remaining useful life 7 cycles. Largest contributing signals: static pressure at the HPC outlet (Ps30), total temperature at the low-pressure turbine (LPT) outlet (T50), total temperature at the high-pressure compressor (HPC) outlet (T30). Fault context: HPC degradation or fan degradation (the data do not say which engine has which).",
+        "How does the static pressure at the HPC outlet (Ps30) change as a turbofan engine degrades towards failure?",
+        "How does the total temperature at the low-pressure turbine (LPT) outlet (T50) change as a turbofan engine degrades towards failure?",
+        "How does the total temperature at the high-pressure compressor (HPC) outlet (T30) change as a turbofan engine degrades towards failure?"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "note_cmapss_engine_layout-0001",
+          "score": 0.1283,
+          "dense_rank": 1,
+          "bm25_rank": 2
+        },
+        {
+          "chunk_id": "note_hpc_degradation_signals-0002",
+          "score": 0.12663,
+          "dense_rank": 1,
+          "bm25_rank": 1
+        },
+        {
+          "chunk_id": "note_hpc_degradation_signals-0001",
+          "score": 0.12517,
+          "dense_rank": 2,
+          "bm25_rank": 2
+        },
+        {
+          "chunk_id": "phm08_damage_propagation-0008",
+          "score": 0.12266,
+          "dense_rank": 6,
+          "bm25_rank": 4
+        },
+        {
+          "chunk_id": "arias_chao_ncmapss_2021-0012",
+          "score": 0.12029,
+          "dense_rank": 3,
+          "bm25_rank": 7
+        }
+      ],
+      "seed": 42,
+      "test_unit": 82,
+      "top_sensors": [
+        {
+          "feature": "s11",
+          "delta_cycles": 21.61986132591097
+        },
+        {
+          "feature": "s4",
+          "delta_cycles": 10.769329427389177
+        },
+        {
+          "feature": "s3",
+          "delta_cycles": 7.352686037658636
+        }
+      ],
+      "true_rul": 6.0
+    },
+    {
+      "dataset": "FD003",
+      "example": "mid_life",
+      "health_state": "Warning",
+      "mode": "rrf",
+      "model": "lightgbm",
+      "predicted_rul": 59.32,
+      "queries": [
+        "Simulated turbofan engine (C-MAPSS FD003) in Warning condition, predicted remaining useful life 59 cycles. Largest contributing signals: total temperature at the high-pressure compressor (HPC) outlet (T30), bypass ratio (BPR), physical fan speed (Nf). Fault context: HPC degradation or fan degradation (the data do not say which engine has which).",
+        "How does the total temperature at the high-pressure compressor (HPC) outlet (T30) change as a turbofan engine degrades towards failure?",
+        "How does the bypass ratio (BPR) change as a turbofan engine degrades towards failure?",
+        "How does the physical fan speed (Nf) change as a turbofan engine degrades towards failure?"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "note_hpc_degradation_signals-0002",
+          "score": 0.12494,
+          "dense_rank": 1,
+          "bm25_rank": 2
+        },
+        {
+          "chunk_id": "phm08_damage_propagation-0008",
+          "score": 0.12235,
+          "dense_rank": 5,
+          "bm25_rank": 2
+        },
+        {
+          "chunk_id": "note_fan_degradation_fd003-0001",
+          "score": 0.11744,
+          "dense_rank": 2,
+          "bm25_rank": 6
+        },
+        {
+          "chunk_id": "note_fan_degradation_fd003-0000",
+          "score": 0.11669,
+          "dense_rank": 4,
+          "bm25_rank": 3
+        },
+        {
+          "chunk_id": "note_fan_degradation_fd003-0002",
+          "score": 0.10317,
+          "dense_rank": 1,
+          "bm25_rank": 1
+        }
+      ],
+      "seed": 42,
+      "test_unit": 25,
+      "top_sensors": [
+        {
+          "feature": "s3",
+          "delta_cycles": 21.62016376890145
+        },
+        {
+          "feature": "s15",
+          "delta_cycles": 11.578571903820531
+        },
+        {
+          "feature": "s8",
+          "delta_cycles": 8.674891489245312
+        }
+      ],
+      "true_rul": 58.0
+    },
+    {
+      "dataset": "FD003",
+      "example": "highest_rul",
+      "health_state": "Healthy",
+      "mode": "rrf",
+      "model": "lstm",
+      "predicted_rul": 115.83,
+      "queries": [
+        "Simulated turbofan engine (C-MAPSS FD003) in Healthy condition, predicted remaining useful life 116 cycles. Largest contributing signals: corrected core speed (NRc), total pressure in the bypass duct (P15), ratio of fuel flow to Ps30 (phi). Fault context: HPC degradation or fan degradation (the data do not say which engine has which).",
+        "How does the corrected core speed (NRc) change as a turbofan engine degrades towards failure?",
+        "How does the total pressure in the bypass duct (P15) change as a turbofan engine degrades towards failure?",
+        "How does the ratio of fuel flow to Ps30 (phi) change as a turbofan engine degrades towards failure?"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "note_hpc_degradation_signals-0002",
+          "score": 0.12783,
+          "dense_rank": 1,
+          "bm25_rank": 1
+        },
+        {
+          "chunk_id": "phm08_damage_propagation-0008",
+          "score": 0.12515,
+          "dense_rank": 4,
+          "bm25_rank": 1
+        },
+        {
+          "chunk_id": "note_hpc_degradation_signals-0001",
+          "score": 0.11705,
+          "dense_rank": 7,
+          "bm25_rank": 1
+        },
+        {
+          "chunk_id": "note_fan_degradation_fd003-0000",
+          "score": 0.11632,
+          "dense_rank": 1,
+          "bm25_rank": 4
+        },
+        {
+          "chunk_id": "note_fan_degradation_fd003-0002",
+          "score": 0.10426,
+          "dense_rank": 1,
+          "bm25_rank": 7
+        }
+      ],
+      "seed": 42,
+      "test_unit": 37,
+      "top_sensors": [
+        {
+          "feature": "s14",
+          "delta_cycles": 2.0090408325195312
+        },
+        {
+          "feature": "s6",
+          "delta_cycles": 1.8594436645507812
+        },
+        {
+          "feature": "s12",
+          "delta_cycles": 1.5274276733398438
+        }
+      ],
+      "true_rul": 145.0
+    },
+    {
+      "dataset": "FD003",
+      "example": "lowest_rul",
+      "health_state": "Critical",
+      "mode": "rrf",
+      "model": "lstm",
+      "predicted_rul": 5.33,
+      "queries": [
+        "Simulated turbofan engine (C-MAPSS FD003) in Critical condition, predicted remaining useful life 5 cycles. Largest contributing signals: ratio of fuel flow to Ps30 (phi), corrected core speed (NRc), physical core speed (Nc). Fault context: HPC degradation or fan degradation (the data do not say which engine has which).",
+        "How does the ratio of fuel flow to Ps30 (phi) change as a turbofan engine degrades towards failure?",
+        "How does the corrected core speed (NRc) change as a turbofan engine degrades towards failure?",
+        "How does the physical core speed (Nc) change as a turbofan engine degrades towards failure?"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "note_hpc_degradation_signals-0002",
+          "score": 0.12659,
+          "dense_rank": 1,
+          "bm25_rank": 4
+        },
+        {
+          "chunk_id": "phm08_damage_propagation-0008",
+          "score": 0.12293,
+          "dense_rank": 7,
+          "bm25_rank": 1
+        },
+        {
+          "chunk_id": "note_fan_degradation_fd003-0001",
+          "score": 0.12117,
+          "dense_rank": 2,
+          "bm25_rank": 7
+        },
+        {
+          "chunk_id": "note_fan_degradation_fd003-0000",
+          "score": 0.11597,
+          "dense_rank": 1,
+          "bm25_rank": 4
+        },
+        {
+          "chunk_id": "note_hpc_degradation_signals-0001",
+          "score": 0.10701,
+          "dense_rank": 6,
+          "bm25_rank": 1
+        }
+      ],
+      "seed": 42,
+      "test_unit": 82,
+      "top_sensors": [
+        {
+          "feature": "s12",
+          "delta_cycles": 14.776381492614746
+        },
+        {
+          "feature": "s14",
+          "delta_cycles": 2.938325881958008
+        },
+        {
+          "feature": "s9",
+          "delta_cycles": 2.388186454772949
+        }
+      ],
+      "true_rul": 6.0
+    },
+    {
+      "dataset": "FD003",
+      "example": "mid_life",
+      "health_state": "Warning",
+      "mode": "rrf",
+      "model": "lstm",
+      "predicted_rul": 75.34,
+      "queries": [
+        "Simulated turbofan engine (C-MAPSS FD003) in Warning condition, predicted remaining useful life 75 cycles. Largest contributing signals: static pressure at the HPC outlet (Ps30), high-pressure turbine (HPT) coolant bleed (W31), total pressure at the HPC outlet (P30). Fault context: HPC degradation or fan degradation (the data do not say which engine has which).",
+        "How does the static pressure at the HPC outlet (Ps30) change as a turbofan engine degrades towards failure?",
+        "How does the high-pressure turbine (HPT) coolant bleed (W31) change as a turbofan engine degrades towards failure?",
+        "How does the total pressure at the HPC outlet (P30) change as a turbofan engine degrades towards failure?"
+      ],
+      "retrieved": [
+        {
+          "chunk_id": "note_hpc_degradation_signals-0002",
+          "score": 0.12884,
+          "dense_rank": 1,
+          "bm25_rank": 1
+        },
+        {
+          "chunk_id": "note_hpc_degradation_signals-0001",
+          "score": 0.12706,
+          "dense_rank": 1,
+          "bm25_rank": 2
+        },
+        {
+          "chunk_id": "phm08_damage_propagation-0008",
+          "score": 0.12509,
+          "dense_rank": 5,
+          "bm25_rank": 1
+        },
+        {
+          "chunk_id": "arias_chao_ncmapss_2021-0012",
+          "score": 0.12062,
+          "dense_rank": 3,
+          "bm25_rank": 5
+        },
+        {
+          "chunk_id": "note_cmapss_engine_layout-0001",
+          "score": 0.11982,
+          "dense_rank": 3,
+          "bm25_rank": 3
+        }
+      ],
+      "seed": 42,
+      "test_unit": 25,
+      "top_sensors": [
+        {
+          "feature": "s11",
+          "delta_cycles": 28.776138305664062
+        },
+        {
+          "feature": "s20",
+          "delta_cycles": 24.346084594726562
+        },
+        {
+          "feature": "s7",
+          "delta_cycles": 18.423255920410156
+        }
+      ],
+      "true_rul": 58.0
+    }
+  ]
+}

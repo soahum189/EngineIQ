@@ -1,0 +1,35 @@
+{
+  "dataset": "FD001",
+  "model": "gru",
+  "seed": 42,
+  "unit_id": 10,
+  "rul_pred": 90.02654266357422,
+  "interval_level": 0.9,
+  "rul_lo": 70.72502754946869,
+  "rul_hi": 109.55690909603912,
+  "health_state": "Warning",
+  "top_sensors": [
+    {
+      "feature": "s12",
+      "kind": "sensor",
+      "delta_cycles": 6.84735107421875
+    },
+    {
+      "feature": "s13",
+      "kind": "sensor",
+      "delta_cycles": 5.973480224609375
+    },
+    {
+      "feature": "s7",
+      "kind": "sensor",
+      "delta_cycles": 4.664886474609375
+    }
+  ],
+  "official_true_rul": 96.0,
+  "notes": [
+    "Interval: saved Phase 6 interval (MC Dropout for neural models, quantile heads for LightGBM) widened by a split-conformal correction fitted on validation engines. On the official test set 90% intervals covered about 77-89% (see Phase 6 report).",
+    "Predictions are capped at 125 by design; true RUL can exceed it, and the upper bound is deliberately not clipped.",
+    "Top sensors: delta = occluded minus original prediction (negative = the sensor was pushing RUL up).",
+    "Research prototype on simulated C-MAPSS data. Not certified for aviation maintenance decisions."
+  ]
+}

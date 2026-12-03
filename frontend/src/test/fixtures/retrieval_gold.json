@@ -1,0 +1,1503 @@
+{
+  "source_file": "data/knowledge_base/gold_retrieval.jsonl",
+  "generated_at": "2026-11-09T20:34:07+00:00",
+  "total_questions": 20,
+  "n_verified_by_human": 0,
+  "questions": [
+    {
+      "qid": "q01",
+      "query": "In FD003, which signals split the engines into two groups that move in opposite directions?",
+      "relevant": [
+        {
+          "doc_id": "note_fan_degradation_fd003",
+          "anchor": "split cleanly into two groups"
+        }
+      ],
+      "status": "draft_claude",
+      "verified_by_human": false
+    },
+    {
+      "qid": "q02",
+      "query": "Which sensors climb in every FD001 engine as it gets close to end of life?",
+      "relevant": [
+        {
+          "doc_id": "note_hpc_degradation_signals",
+          "anchor": "rise towards failure in every engine"
+        }
+      ],
+      "status": "draft_claude",
+      "verified_by_human": false
+    },
+    {
+      "qid": "q03",
+      "query": "How did the dataset authors decide that a simulated engine had failed?",
+      "relevant": [
+        {
+          "doc_id": "phm08_damage_propagation",
+          "anchor": "Stop when health H= 0"
+        },
+        {
+          "doc_id": "note_hpc_degradation_signals",
+          "anchor": "counts as failed when this health index reaches zero"
+        }
+      ],
+      "status": "draft_claude",
+      "verified_by_human": false
+    },
+    {
+      "qid": "q04",
+      "query": "What does a Critical health state mean in EngineIQ?",
+      "relevant": [
+        {
+          "doc_id": "engineiq_project_note",
+          "anchor": "Critical: fewer than 30 cycles"
+        }
+      ],
+      "status": "draft_claude",
+      "verified_by_human": false
+    },
+    {
+      "qid": "q05",
+      "query": "Why do the model's predictions never go much above 125 cycles?",
+      "relevant": [
+        {
+          "doc_id": "engineiq_project_note",
+          "anchor": "capped at 125"
+        }
+      ],
+      "status": "draft_claude",
+      "verified_by_human": false
+    },
+    {
+      "qid": "q06",
+      "query": "Is it worse to call a failure too late or too early, and how does the challenge score handle that?",
+      "relevant": [
+        {
+          "doc_id": "note_prognostics_scoring",
+          "anchor": "asymmetric around the true failure time"
+        },
+        {
+          "doc_id": "phm08_damage_propagation",
+          "anchor": "late predictions were more heavily penalized"
+        }
+      ],
+      "status": "draft_claude",
+      "verified_by_human": false
+    },
+    {
+      "qid": "q07",
+      "query": "What units is the HPT coolant bleed reported in?",
+      "relevant": [
+        {
+          "doc_id": "sensor_reference",
+          "anchor": "High-pressure turbine (HPT) coolant bleed"
+        },
+        {
+          "doc_id": "phm08_damage_propagation",
+          "anchor": "W31 HPT coolant bleed lbm/s"
+        }
+      ],
+      "status": "draft_claude",
+      "verified_by_human": false
+    },
+    {
+      "qid": "q08",
+      "query": "Can I tell from the data which fault a particular FD003 engine has?",
+      "relevant": [
+        {
+          "doc_id": "note_fd001_fd003_datasets",
+          "anchor": "no per-engine fault label"
+        },
+        {
+          "doc_id": "note_fan_degradation_fd003",
+          "anchor": "no per-engine fault labels"
+        }
+      ],
+      "status": "draft_claude",
+      "verified_by_human": false
+    },
+    {
+      "qid": "q09",
+      "query": "How many training engines and operating conditions does FD002 have?",
+      "relevant": [
+        {
+          "doc_id": "note_fd001_fd003_datasets",
+          "anchor": "| FD002 | 6 |"
+        },
+        {
+          "doc_id": "ramasso_saxena_cmapss_review_2014",
+          "anchor": "#2 1 6 260 259"
+        },
+        {
+          "doc_id": "cmapss_readme",
+          "anchor": "Data Set: FD002"
+        }
+      ],
+      "status": "draft_claude",
+      "verified_by_human": false
+    },
+    {
+      "qid": "q10",
+      "query": "How is the 90% band around a prediction produced and calibrated?",
+      "relevant": [
+        {
+          "doc_id": "engineiq_project_note",
+          "anchor": "split-conformal calibration"
+        }
+      ],
+      "status": "draft_claude",
+      "verified_by_human": false
+    },
+    {
+      "qid": "q11",
+      "query": "How was noise put into the simulated sensor data?",
+      "relevant": [
+        {
+          "doc_id": "phm08_damage_propagation",
+          "anchor": "mixture of two random distributions"
+        },
+        {
+          "doc_id": "note_fd001_fd003_datasets",
+          "anchor": "mixture-distribution process noise"
+        },
+        {
+          "doc_id": "cmapss_readme",
+          "anchor": "contaminated with sensor noise"
+        }
+      ],
+      "status": "draft_claude",
+      "verified_by_human": false
+    },
+    {
+      "qid": "q12",
+      "query": "What does it mean when hiding a sensor makes the prediction drop?",
+      "relevant": [
+        {
+          "doc_id": "engineiq_project_note",
+          "anchor": "A negative delta means"
+        }
+      ],
+      "status": "draft_claude",
+      "verified_by_human": false
+    },
+    {
+      "qid": "q13",
+      "query": "In what ways is the C-MAPSS data unlike a real engine in airline service?",
+      "relevant": [
+        {
+          "doc_id": "note_simulation_limits",
+          "anchor": "the onset of a fault cannot be predicted from the data"
+        },
+        {
+          "doc_id": "arias_chao_ncmapss_2021",
+          "anchor": "fidelity gap"
+        }
+      ],
+      "status": "draft_claude",
+      "verified_by_human": false
+    },
+    {
+      "qid": "q14",
+      "query": "Which parts of the simulated engine can be made to degrade?",
+      "relevant": [
+        {
+          "doc_id": "note_cmapss_engine_layout",
+          "anchor": "five rotating components that can be degraded"
+        },
+        {
+          "doc_id": "phm08_damage_propagation",
+          "anchor": "faults and deterioration in any of the engine\u2019s five rotating components"
+        },
+        {
+          "doc_id": "cmapss_users_guide_2007",
+          "anchor": "faults and deterioration in any of the engine\u2019s five rotating components"
+        }
+      ],
+      "status": "draft_claude",
+      "verified_by_human": false
+    },
+    {
+      "qid": "q15",
+      "query": "Is there anything in the engine controller that keeps the compressor exit pressure from falling too far?",
+      "relevant": [
+        {
+          "doc_id": "cmapss_users_guide_2007",
+          "anchor": "prevents the static pressure at the HPC exit from going too low"
+        },
+        {
+          "doc_id": "phm08_damage_propagation",
+          "anchor": "static pressure at the High-Pressure Compressor (HPC) exit from going too low"
+        },
+        {
+          "doc_id": "note_cmapss_engine_layout",
+          "anchor": "stops the static pressure at the HPC exit"
+        }
+      ],
+      "status": "draft_claude",
+      "verified_by_human": false
+    },
+    {
+      "qid": "q16",
+      "query": "How worn are the engines at the start of each time series?",
+      "relevant": [
+        {
+          "doc_id": "phm08_damage_propagation",
+          "anchor": "bounded within 1% degradation"
+        },
+        {
+          "doc_id": "note_hpc_degradation_signals",
+          "anchor": "initial wear of at most 1%"
+        },
+        {
+          "doc_id": "cmapss_readme",
+          "anchor": "different degrees of initial wear"
+        }
+      ],
+      "status": "draft_claude",
+      "verified_by_human": false
+    },
+    {
+      "qid": "q17",
+      "query": "Can an RMSE on FD001 be compared with an RMSE reported on FD004?",
+      "relevant": [
+        {
+          "doc_id": "note_prognostics_scoring",
+          "anchor": "cannot be compared directly"
+        },
+        {
+          "doc_id": "ramasso_saxena_cmapss_review_2014",
+          "anchor": "may not always be comparable"
+        }
+      ],
+      "status": "draft_claude",
+      "verified_by_human": false
+    },
+    {
+      "qid": "q18",
+      "query": "Which sensors never change in FD001 and are left out of the models?",
+      "relevant": [
+        {
+          "doc_id": "sensor_reference",
+          "anchor": "No: constant in FD001 and FD003"
+        }
+      ],
+      "status": "draft_claude",
+      "verified_by_human": false
+    },
+    {
+      "qid": "q19",
+      "query": "What does N-CMAPSS add compared with the original turbofan data?",
+      "relevant": [
+        {
+          "doc_id": "arias_chao_ncmapss_2021",
+          "anchor": "two new levels of fidelity"
+        },
+        {
+          "doc_id": "note_simulation_limits",
+          "anchor": "was built with the same simulator to close part of this gap"
+        }
+      ],
+      "status": "draft_claude",
+      "verified_by_human": false
+    },
+    {
+      "qid": "q20",
+      "query": "What does the number 30 stand for in names like T30 and Ps30?",
+      "relevant": [
+        {
+          "doc_id": "note_cmapss_engine_layout",
+          "anchor": "30 the HPC outlet"
+        }
+      ],
+      "status": "draft_claude",
+      "verified_by_human": false
+    }
+  ],
+  "review_pool": [
+    {
+      "qid": "q01",
+      "query": "In FD003, which signals split the engines into two groups that move in opposite directions?",
+      "chunk_id": "note_fan_degradation_fd003-0001",
+      "found_by": "bm25+dense+rrf",
+      "text_start": "BPR, and every engine in which P30 falls shows the reverse. In FD001, which has only HPC degradation, no engine shows the second pattern (0 of 100 engines with rising P30).  Some sensors move the same way in both groups: T24 (s2), T30 (s3), T50 (s4), Ps30 (s11), the fan speeds Nf (s8) and NRf (s13) ",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q01",
+      "query": "In FD003, which signals split the engines into two groups that move in opposite directions?",
+      "chunk_id": "note_fan_degradation_fd003-0002",
+      "found_by": "bm25+dense+rrf",
+      "text_start": "- The fan sets the bypass flow, so a change in fan flow or efficiency is expected to shift the bypass ratio (BPR) and the fan and bypass-duct readings. - With the fan-speed controller holding the fan speed, a degraded fan changes how the rest of the engine has to work, which is why the core pressure",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q01",
+      "query": "In FD003, which signals split the engines into two groups that move in opposite directions?",
+      "chunk_id": "note_fd001_fd003_datasets-0000",
+      "found_by": "bm25+rrf",
+      "text_start": "Synthesized note, not an official manual; based on a simulation dataset. It must not be used for maintenance decisions.  NASA released four C-MAPSS turbofan subsets with known test answers (cmapss_readme; ramasso_saxena_cmapss_review_2014, Table 1):  | Subset | Operating conditions | Fault modes | T",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q01",
+      "query": "In FD003, which signals split the engines into two groups that move in opposite directions?",
+      "chunk_id": "note_fd001_fd003_datasets-0001",
+      "found_by": "dense",
+      "text_start": "Each time series is one engine of a fleet of the same type. Every engine starts with its own, unknown amount of initial wear and manufacturing variation, which counts as normal and not as a fault (cmapss_readme). The engine runs normally at first and develops a fault at some point. In the training f",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q01",
+      "query": "In FD003, which signals split the engines into two groups that move in opposite directions?",
+      "chunk_id": "note_fd001_fd003_datasets-0002",
+      "found_by": "bm25+dense+rrf",
+      "text_start": "- Because test series stop early, a model must estimate RUL from a partial history; engines cut off early in life are harder to predict than engines close to failure.",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q02",
+      "query": "Which sensors climb in every FD001 engine as it gets close to end of life?",
+      "chunk_id": "note_fan_degradation_fd003-0000",
+      "found_by": "bm25+dense+rrf",
+      "text_start": "Synthesized note, not an official manual; based on a simulation dataset. It must not be used for maintenance decisions.  FD003 has one operating condition (sea level) and two fault modes: HPC degradation and fan degradation (cmapss_readme). C-MAPSS can degrade the fan through three health inputs, th",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q02",
+      "query": "Which sensors climb in every FD001 engine as it gets close to end of life?",
+      "chunk_id": "note_fan_degradation_fd003-0001",
+      "found_by": "bm25+dense+rrf",
+      "text_start": "BPR, and every engine in which P30 falls shows the reverse. In FD001, which has only HPC degradation, no engine shows the second pattern (0 of 100 engines with rising P30).  Some sensors move the same way in both groups: T24 (s2), T30 (s3), T50 (s4), Ps30 (s11), the fan speeds Nf (s8) and NRf (s13) ",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q02",
+      "query": "Which sensors climb in every FD001 engine as it gets close to end of life?",
+      "chunk_id": "note_fd001_fd003_datasets-0001",
+      "found_by": "bm25+dense+rrf",
+      "text_start": "Each time series is one engine of a fleet of the same type. Every engine starts with its own, unknown amount of initial wear and manufacturing variation, which counts as normal and not as a fault (cmapss_readme). The engine runs normally at first and develops a fault at some point. In the training f",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q02",
+      "query": "Which sensors climb in every FD001 engine as it gets close to end of life?",
+      "chunk_id": "note_fd001_fd003_datasets-0002",
+      "found_by": "bm25",
+      "text_start": "- Because test series stop early, a model must estimate RUL from a partial history; engines cut off early in life are harder to predict than engines close to failure.",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q02",
+      "query": "Which sensors climb in every FD001 engine as it gets close to end of life?",
+      "chunk_id": "note_hpc_degradation_signals-0000",
+      "found_by": "rrf",
+      "text_start": "Synthesized note, not an official manual; based on a simulation dataset. It must not be used for maintenance decisions.  In C-MAPSS, degradation of the high-pressure compressor (HPC) is simulated by changing two health parameters of that module, its flow and its efficiency (phm08_damage_propagation,",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q02",
+      "query": "Which sensors climb in every FD001 engine as it gets close to end of life?",
+      "chunk_id": "sensor_reference-0002",
+      "found_by": "dense",
+      "text_start": "| ID | Symbol | What it measures | Unit | Used by EngineIQ | |---|---|---|---|---| | s16 | farB | Burner fuel-air ratio | dimensionless | No: constant in FD001 and FD003 | | s17 | htBleed | Bleed enthalpy | dimensionless | FD001, FD003 | | s18 | Nf_dmd | Demanded fan speed | rpm | No: constant in FD",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q03",
+      "query": "How did the dataset authors decide that a simulated engine had failed?",
+      "chunk_id": "arias_chao_ncmapss_2021-0001",
+      "found_by": "dense",
+      "text_start": "Alto, CA 94043, USA * Correspondence: manuel.arias@ethz.ch \u2020 Current address: HIL H 27.3, Stefano-Franscini-Platz 5, 8093 Z\u00fcrich, Switzerland.  Abstract: A key enabler of intelligent maintenance systems is the ability to predict the remaining useful lifetime (RUL) of its components, i.e., prognostic",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q03",
+      "query": "How did the dataset authors decide that a simulated engine had failed?",
+      "chunk_id": "arias_chao_ncmapss_2021-0004",
+      "found_by": "dense+rrf",
+      "text_start": "in the last decade, these datasets lack important factors of complexity that are present in real systems. As a consequence, the developed data-driven prognostics algorithms are often not transferable to real applications.  Since its release as PHM Challenge [10] in 2008, the CMAPSS dataset [11] has ",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q03",
+      "query": "How did the dataset authors decide that a simulated engine had failed?",
+      "chunk_id": "arias_chao_ncmapss_2021-0005",
+      "found_by": "rrf",
+      "text_start": "real engines. Bringing higher fidelity to the degradation and the operating conditions represented in the CMAPSS dataset could improve the usability and the transferability of the developed data-driven models to real-world applications.  In this work, we introduce improvements and further developmen",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q03",
+      "query": "How did the dataset authors decide that a simulated engine had failed?",
+      "chunk_id": "arias_chao_ncmapss_2021-0013",
+      "found_by": "dense+rrf",
+      "text_start": "state - The method used for generation of the N-CMAPSS dataset follows the methodology delineated in [11] and depicted in Figure 1. In brief, the method corresponds to the following process:  1. Define flight conditions. Real flight conditions as recorded on board of a commercial jet (i.e., NASA DAS",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q03",
+      "query": "How did the dataset authors decide that a simulated engine had failed?",
+      "chunk_id": "note_cmapss_engine_layout-0000",
+      "found_by": "bm25",
+      "text_start": "Synthesized note, not an official manual; based on a simulation dataset. It must not be used for maintenance decisions.  C-MAPSS (Commercial Modular Aero-Propulsion System Simulation) is a NASA simulation of a large commercial turbofan engine in the 90,000 lb thrust class, written in MATLAB and Simu",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q03",
+      "query": "How did the dataset authors decide that a simulated engine had failed?",
+      "chunk_id": "note_cmapss_engine_layout-0001",
+      "found_by": "bm25",
+      "text_start": "The output table of the user's guide names quantities by station: 2 is the fan inlet, 21 the fan outlet, 24 the LPC outlet, 30 the HPC outlet, 40 the burner (combustor) outlet, 45 and 48 the HPT outlet, 50 the LPT outlet, and 15 the bypass duct (cmapss_users_guide_2007, Table 1.2). So T30 is the tot",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q03",
+      "query": "How did the dataset authors decide that a simulated engine had failed?",
+      "chunk_id": "note_fd001_fd003_datasets-0001",
+      "found_by": "bm25",
+      "text_start": "Each time series is one engine of a fleet of the same type. Every engine starts with its own, unknown amount of initial wear and manufacturing variation, which counts as normal and not as a fault (cmapss_readme). The engine runs normally at first and develops a fault at some point. In the training f",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q03",
+      "query": "How did the dataset authors decide that a simulated engine had failed?",
+      "chunk_id": "note_simulation_limits-0002",
+      "found_by": "bm25",
+      "text_start": "The N-CMAPSS dataset (arias_chao_ncmapss_2021) was built with the same simulator to close part of this gap: it uses real flight conditions recorded on a commercial jet, covering climb, cruise and descent, relates the onset of degradation to the operating history, and gives health and fault-class lab",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q03",
+      "query": "How did the dataset authors decide that a simulated engine had failed?",
+      "chunk_id": "phm08_damage_propagation-0021",
+      "found_by": "rrf",
+      "text_start": "train, test, and validation data sets for development of data-driven prognostics. To that end, a reasonably large number of trajectories were created from C-MAPSS that had the following properties:  1) Simulation of degradation in HPC module under 6 different combinations of Altitude, TRA, and Mach ",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q03",
+      "query": "How did the dataset authors decide that a simulated engine had failed?",
+      "chunk_id": "ramasso_saxena_cmapss_review_2014-0002",
+      "found_by": "dense",
+      "text_start": "lem and its applications has greatly improved. Both datadriven and physics based methods have been shown to possess unique advantages that are specific to application contexts. However, until very recently, a common bottleneck in development of data-driven methods was the lack of availability of run",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q03",
+      "query": "How did the dataset authors decide that a simulated engine had failed?",
+      "chunk_id": "ramasso_saxena_cmapss_review_2014-0007",
+      "found_by": "dense+rrf",
+      "text_start": "thought to be the unavailability of established performance banchmark. Originally it was planned that the PHM08 challenge winning performances would establish a benchmark that would allow further improvements as new methods are developed. But since that  Table 1. Description of the five turbofan deg",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q04",
+      "query": "What does a Critical health state mean in EngineIQ?",
+      "chunk_id": "arias_chao_ncmapss_2021-0016",
+      "found_by": "dense",
+      "text_start": "and efficiencies (i.e., \u03b8) is governed by the following model: \u03b4a(t) = 1 \u2212exp(atb) + \u03b4n(ts) + \u03be (4)  where a = U(0.001, 0.003), b = U(1.4, 1.6) and \u03be = N(0, c) is the process noise with  c = 0.001 when \u03b8 corresponds to an efficiency and c = 0.002 to a flow capacity.  Since a, b and \u03be are random vari",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q04",
+      "query": "What does a Critical health state mean in EngineIQ?",
+      "chunk_id": "note_fan_degradation_fd003-0000",
+      "found_by": "rrf",
+      "text_start": "Synthesized note, not an official manual; based on a simulation dataset. It must not be used for maintenance decisions.  FD003 has one operating condition (sea level) and two fault modes: HPC degradation and fan degradation (cmapss_readme). C-MAPSS can degrade the fan through three health inputs, th",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q04",
+      "query": "What does a Critical health state mean in EngineIQ?",
+      "chunk_id": "note_hpc_degradation_signals-0000",
+      "found_by": "bm25",
+      "text_start": "Synthesized note, not an official manual; based on a simulation dataset. It must not be used for maintenance decisions.  In C-MAPSS, degradation of the high-pressure compressor (HPC) is simulated by changing two health parameters of that module, its flow and its efficiency (phm08_damage_propagation,",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q04",
+      "query": "What does a Critical health state mean in EngineIQ?",
+      "chunk_id": "note_simulation_limits-0002",
+      "found_by": "dense+rrf",
+      "text_start": "The N-CMAPSS dataset (arias_chao_ncmapss_2021) was built with the same simulator to close part of this gap: it uses real flight conditions recorded on a commercial jet, covering climb, cruise and descent, relates the onset of degradation to the operating history, and gives health and fault-class lab",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q04",
+      "query": "What does a Critical health state mean in EngineIQ?",
+      "chunk_id": "phm08_damage_propagation-0000",
+      "found_by": "dense",
+      "text_start": "Abstract\u2014 This paper describes how damage propagation can be modeled within the modules of aircraft gas turbine engines. To that end, response surfaces of all sensors are generated via a thermo-dynamical simulation model for the engine as a function of variations of flow and efficiency of the module",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q04",
+      "query": "What does a Critical health state mean in EngineIQ?",
+      "chunk_id": "ramasso_saxena_cmapss_review_2014-0027",
+      "found_by": "bm25",
+      "text_start": "of performance benchmarking remains to be explored as part of future work where authors plan to compute performance for challenge entries based on several other metrics that will allow comparisons with performance results reported in many publications.  PHM Prognostics and Health Management RUL Rema",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q04",
+      "query": "What does a Critical health state mean in EngineIQ?",
+      "chunk_id": "sensor_reference-0000",
+      "found_by": "bm25+rrf",
+      "text_start": "Synthesized note written for the EngineIQ knowledge base. It is not an official manual. All EngineIQ data come from a simulation (C-MAPSS) and must not be used for maintenance decisions.  Symbols, descriptions and units follow Table 2 of Saxena, Goebel, Simon and Eklund (2008), \"Damage Propagation M",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q04",
+      "query": "What does a Critical health state mean in EngineIQ?",
+      "chunk_id": "sensor_reference-0002",
+      "found_by": "bm25+dense+rrf",
+      "text_start": "| ID | Symbol | What it measures | Unit | Used by EngineIQ | |---|---|---|---|---| | s16 | farB | Burner fuel-air ratio | dimensionless | No: constant in FD001 and FD003 | | s17 | htBleed | Bleed enthalpy | dimensionless | FD001, FD003 | | s18 | Nf_dmd | Demanded fan speed | rpm | No: constant in FD",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q05",
+      "query": "Why do the model's predictions never go much above 125 cycles?",
+      "chunk_id": "arias_chao_ncmapss_2021-0021",
+      "found_by": "rrf",
+      "text_start": "5. Evolution of the health index with time as a result of the degradation induced in the HPT in the ten units of dataset DS01. 3.4.3. Examination of the Transition Times  The transition time (ts) is dependent on the operating conditions i.e., flight profile. To illustrate the impact of the operative",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q05",
+      "query": "Why do the model's predictions never go much above 125 cycles?",
+      "chunk_id": "cmapss_users_guide_2007-0042",
+      "found_by": "bm25",
+      "text_start": "user\u2019s algorithm can reside in the workspace with the proper names so the analysis and save features of the GUI can be used. 4.2 Adding an Entry to the Flight-Condition Menu  Once the user has saved a flight condition as a binary .MAT file as described in Section 2.3.2, the data can be loaded from t",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q05",
+      "query": "Why do the model's predictions never go much above 125 cycles?",
+      "chunk_id": "engineiq_project_note-0001",
+      "found_by": "bm25+rrf",
+      "text_start": "Every prediction comes with an interval meant to contain the true RUL nine times out of ten. For the neural models (LSTM, GRU, CNN-LSTM) the raw interval comes from MC Dropout, 50 stochastic passes of the network. For LightGBM it comes from separate models trained for the 5th and 95th percentiles. T",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q05",
+      "query": "Why do the model's predictions never go much above 125 cycles?",
+      "chunk_id": "note_fan_degradation_fd003-0001",
+      "found_by": "rrf",
+      "text_start": "BPR, and every engine in which P30 falls shows the reverse. In FD001, which has only HPC degradation, no engine shows the second pattern (0 of 100 engines with rising P30).  Some sensors move the same way in both groups: T24 (s2), T30 (s3), T50 (s4), Ps30 (s11), the fan speeds Nf (s8) and NRf (s13) ",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q05",
+      "query": "Why do the model's predictions never go much above 125 cycles?",
+      "chunk_id": "note_prognostics_scoring-0000",
+      "found_by": "bm25+dense+rrf",
+      "text_start": "Synthesized note, not an official manual; based on a simulation dataset. It must not be used for maintenance decisions.  For an engine, predicting failure too late is worse than predicting it too early, because the point of prognostics is to avoid failures (phm08_damage_propagation). The scoring fun",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q05",
+      "query": "Why do the model's predictions never go much above 125 cycles?",
+      "chunk_id": "phm08_damage_propagation-0011",
+      "found_by": "dense+rrf",
+      "text_start": "of cycles to failure, A is a scaling factor, f is the cycling frequency, \u0394T is the temperature range during a cycle, G(Tmax) is an Arrhenius term evaluated at the maximum  temperature reached in each cycle, \u03b1 is the cycling frequency exponent, and \u03b2 is the temperature range exponent.  The Eyring Mod",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q05",
+      "query": "Why do the model's predictions never go much above 125 cycles?",
+      "chunk_id": "phm08_damage_propagation-0022",
+      "found_by": "bm25",
+      "text_start": "to improve their algorithms. To avoid overfitting to the test data, the validation set was withheld and published later, without feedback of the score until after the competition had closed. VII. PERFORMANCE EVALUATION  Performance evaluation is concerned with employing metrics that help assess if t",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q05",
+      "query": "Why do the model's predictions never go much above 125 cycles?",
+      "chunk_id": "ramasso_saxena_cmapss_review_2014-0003",
+      "found_by": "dense",
+      "text_start": "prognostics data challenge at the PHM\u201908 conference. A subsequent set was then released later with varying degrees of complexity. These datasets have since been used very widely in publications for benchmarking prognostics algorithms.  The turbofan degradation datasets have received over seven thous",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q05",
+      "query": "Why do the model's predictions never go much above 125 cycles?",
+      "chunk_id": "ramasso_saxena_cmapss_review_2014-0006",
+      "found_by": "dense",
+      "text_start": "between these datasets may not always be comparable as these data simulate different levels of complexity, unless a universal generalized model is available that regards datasets 1 \u22123 as special cases of dataset #4.  The PHM challenge datasets are designed in a slightly different way and divided int",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q05",
+      "query": "Why do the model's predictions never go much above 125 cycles?",
+      "chunk_id": "ramasso_saxena_cmapss_review_2014-0007",
+      "found_by": "dense",
+      "text_start": "thought to be the unavailability of established performance banchmark. Originally it was planned that the PHM08 challenge winning performances would establish a benchmark that would allow further improvements as new methods are developed. But since that  Table 1. Description of the five turbofan deg",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q06",
+      "query": "Is it worse to call a failure too late or too early, and how does the challenge score handle that?",
+      "chunk_id": "note_prognostics_scoring-0001",
+      "found_by": "bm25+rrf",
+      "text_start": "A review of about forty publications that used C-MAPSS found serious inconsistency in how performance was evaluated, so not all published comparisons are valid (ramasso_saxena_cmapss_review_2014). The subsets have different numbers of fault modes and operating conditions, so a result on one subset c",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q06",
+      "query": "Is it worse to call a failure too late or too early, and how does the challenge score handle that?",
+      "chunk_id": "phm08_damage_propagation-0023",
+      "found_by": "bm25+dense+rrf",
+      "text_start": "RUL), Figure 9. Score as a function of error. Asymmetric scoring functions like this capture the preference for early prediction pretty well and can be appropriately tuned to quantify the extent of such preference.  While evaluating the results, it was realized that this prognostics metric can be fu",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q06",
+      "query": "Is it worse to call a failure too late or too early, and how does the challenge score handle that?",
+      "chunk_id": "phm08_damage_propagation-0024",
+      "found_by": "bm25+dense+rrf",
+      "text_start": "metric. In some applications a higher correlation score may be preferred over lower aggregated scores, as a higher correlation may indicate a bias in the algorithm output that can be accordingly adjusted. True RUL Late Prediction  Figure 10. A simplified asymmetric scoring function chosen for illust",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q06",
+      "query": "Is it worse to call a failure too late or too early, and how does the challenge score handle that?",
+      "chunk_id": "ramasso_saxena_cmapss_review_2014-0006",
+      "found_by": "dense",
+      "text_start": "between these datasets may not always be comparable as these data simulate different levels of complexity, unless a universal generalized model is available that regards datasets 1 \u22123 as special cases of dataset #4.  The PHM challenge datasets are designed in a slightly different way and divided int",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q07",
+      "query": "What units is the HPT coolant bleed reported in?",
+      "chunk_id": "arias_chao_ncmapss_2021-0012",
+      "found_by": "bm25+dense+rrf",
+      "text_start": "outlet psia 12 Ps30 Static pressure at HPC outlet psia 13 P40 Total pressure at burner outlet psia 14 P50 Total pressure at LPT outlet psia Table 6. Virtual sensors\u2014xv. # Symbol Description Units  T40 Total temp. at burner outlet \u25e6R P30 Total pressure at HPC outlet psia 3 P45 Total pressure at HPT o",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q07",
+      "query": "What units is the HPT coolant bleed reported in?",
+      "chunk_id": "cmapss_users_guide_2007-0009",
+      "found_by": "dense",
+      "text_start": "pressure-ratio modifier HPC_PR_mod 11 HPT efficiency modifier HPT_eff_mod 12 HPT flow modifier HPT_flow_mod 13 LPT efficiency modifier LPT_eff_mod 14 HPT flow modifier LPT_flow_mod TABLE 1.2.\u2014LIST OF 27 OUTPUT VARIABLES, WITH THEIR  INDICES IN THE OUTPUT VECTOR y AND THEIR UNITS. Index Symbol Descri",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q07",
+      "query": "What units is the HPT coolant bleed reported in?",
+      "chunk_id": "cmapss_users_guide_2007-0010",
+      "found_by": "bm25",
+      "text_start": "Percent corrected fan speed pct 26 Ps30 Static pressure at HPC outlet psia 27 phi Ratio of fuel flow to Ps30 pps/psi TABLE 1.3.\u2014NON-OUTPUT VARIABLES WRITTEN TO THE WORKSPACE  Symbol Description Units accel_in Accel limiter input rpm/s accel_out Accel limiter output rpm/s BPR Bypass ratio --- DD Dece",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q07",
+      "query": "What units is the HPT coolant bleed reported in?",
+      "chunk_id": "note_cmapss_engine_layout-0001",
+      "found_by": "dense",
+      "text_start": "The output table of the user's guide names quantities by station: 2 is the fan inlet, 21 the fan outlet, 24 the LPC outlet, 30 the HPC outlet, 40 the burner (combustor) outlet, 45 and 48 the HPT outlet, 50 the LPT outlet, and 15 the bypass duct (cmapss_users_guide_2007, Table 1.2). So T30 is the tot",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q07",
+      "query": "What units is the HPT coolant bleed reported in?",
+      "chunk_id": "note_hpc_degradation_signals-0001",
+      "found_by": "bm25+dense+rrf",
+      "text_start": "| Sensor | Change | Engines rising | rho | |---|---|---|---| | T24 (s2), LPC outlet temperature | +1.2 \u00b0R | 100% | -0.63 | | T30 (s3), HPC outlet temperature | +14.6 \u00b0R | 100% | -0.61 | | T50 (s4), LPT outlet temperature | +24.8 \u00b0R | 100% | -0.70 | | P30 (s7), HPC outlet total pressure | -2.3 psia |",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q07",
+      "query": "What units is the HPT coolant bleed reported in?",
+      "chunk_id": "note_hpc_degradation_signals-0002",
+      "found_by": "dense+rrf",
+      "text_start": "| Sensor | Change | Engines rising | rho | |---|---|---|---| | W32 (s21), LPT coolant bleed | -0.28 lbm/s | 0% | +0.66 | | P15 (s6), bypass duct pressure | 0.0 psia | 33% | -0.13 |  In short: in FD001 the temperatures T24, T30 and T50, the static pressure Ps30, the fan speeds, BPR and htBleed rise t",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q08",
+      "query": "Can I tell from the data which fault a particular FD003 engine has?",
+      "chunk_id": "cmapss_readme-0000",
+      "found_by": "bm25",
+      "text_start": "Data Set: FD001 Train trajectories: 100 Test trajectories: 100 Conditions: ONE (Sea Level) Fault Modes: ONE (HPC Degradation)  Data Set: FD002 Train trajectories: 260 Test trajectories: 259 Conditions: SIX Fault Modes: ONE (HPC Degradation)  Data Set: FD003 Train trajectories: 100 Test trajectories:",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q08",
+      "query": "Can I tell from the data which fault a particular FD003 engine has?",
+      "chunk_id": "engineiq_project_note-0000",
+      "found_by": "bm25",
+      "text_start": "Project note written for the EngineIQ knowledge base. It defines EngineIQ's own terms and is traceable to the project's configuration and code. It is not an official manual. All EngineIQ data come from the C-MAPSS simulation and must not be used for maintenance decisions.  EngineIQ predicts the rema",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q08",
+      "query": "Can I tell from the data which fault a particular FD003 engine has?",
+      "chunk_id": "note_fan_degradation_fd003-0001",
+      "found_by": "bm25+dense+rrf",
+      "text_start": "BPR, and every engine in which P30 falls shows the reverse. In FD001, which has only HPC degradation, no engine shows the second pattern (0 of 100 engines with rising P30).  Some sensors move the same way in both groups: T24 (s2), T30 (s3), T50 (s4), Ps30 (s11), the fan speeds Nf (s8) and NRf (s13) ",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q08",
+      "query": "Can I tell from the data which fault a particular FD003 engine has?",
+      "chunk_id": "note_fd001_fd003_datasets-0000",
+      "found_by": "bm25+dense+rrf",
+      "text_start": "Synthesized note, not an official manual; based on a simulation dataset. It must not be used for maintenance decisions.  NASA released four C-MAPSS turbofan subsets with known test answers (cmapss_readme; ramasso_saxena_cmapss_review_2014, Table 1):  | Subset | Operating conditions | Fault modes | T",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q08",
+      "query": "Can I tell from the data which fault a particular FD003 engine has?",
+      "chunk_id": "note_fd001_fd003_datasets-0002",
+      "found_by": "dense+rrf",
+      "text_start": "- Because test series stop early, a model must estimate RUL from a partial history; engines cut off early in life are harder to predict than engines close to failure.",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q09",
+      "query": "How many training engines and operating conditions does FD002 have?",
+      "chunk_id": "engineiq_project_note-0000",
+      "found_by": "bm25",
+      "text_start": "Project note written for the EngineIQ knowledge base. It defines EngineIQ's own terms and is traceable to the project's configuration and code. It is not an official manual. All EngineIQ data come from the C-MAPSS simulation and must not be used for maintenance decisions.  EngineIQ predicts the rema",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q09",
+      "query": "How many training engines and operating conditions does FD002 have?",
+      "chunk_id": "note_fan_degradation_fd003-0000",
+      "found_by": "bm25+dense+rrf",
+      "text_start": "Synthesized note, not an official manual; based on a simulation dataset. It must not be used for maintenance decisions.  FD003 has one operating condition (sea level) and two fault modes: HPC degradation and fan degradation (cmapss_readme). C-MAPSS can degrade the fan through three health inputs, th",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q09",
+      "query": "How many training engines and operating conditions does FD002 have?",
+      "chunk_id": "note_fan_degradation_fd003-0001",
+      "found_by": "rrf",
+      "text_start": "BPR, and every engine in which P30 falls shows the reverse. In FD001, which has only HPC degradation, no engine shows the second pattern (0 of 100 engines with rising P30).  Some sensors move the same way in both groups: T24 (s2), T30 (s3), T50 (s4), Ps30 (s11), the fan speeds Nf (s8) and NRf (s13) ",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q09",
+      "query": "How many training engines and operating conditions does FD002 have?",
+      "chunk_id": "note_fd001_fd003_datasets-0001",
+      "found_by": "dense",
+      "text_start": "Each time series is one engine of a fleet of the same type. Every engine starts with its own, unknown amount of initial wear and manufacturing variation, which counts as normal and not as a fault (cmapss_readme). The engine runs normally at first and develops a fault at some point. In the training f",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q09",
+      "query": "How many training engines and operating conditions does FD002 have?",
+      "chunk_id": "note_hpc_degradation_signals-0000",
+      "found_by": "bm25",
+      "text_start": "Synthesized note, not an official manual; based on a simulation dataset. It must not be used for maintenance decisions.  In C-MAPSS, degradation of the high-pressure compressor (HPC) is simulated by changing two health parameters of that module, its flow and its efficiency (phm08_damage_propagation,",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q09",
+      "query": "How many training engines and operating conditions does FD002 have?",
+      "chunk_id": "sensor_reference-0002",
+      "found_by": "dense+rrf",
+      "text_start": "| ID | Symbol | What it measures | Unit | Used by EngineIQ | |---|---|---|---|---| | s16 | farB | Burner fuel-air ratio | dimensionless | No: constant in FD001 and FD003 | | s17 | htBleed | Bleed enthalpy | dimensionless | FD001, FD003 | | s18 | Nf_dmd | Demanded fan speed | rpm | No: constant in FD",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q10",
+      "query": "How is the 90% band around a prediction produced and calibrated?",
+      "chunk_id": "arias_chao_ncmapss_2021-0015",
+      "found_by": "bm25",
+      "text_start": "an eventual failure at tEOL (i.e., end-of-life). We model the onset of a fault as a stochastic process governed by past operation history. While the detailed  computation of the micro-level processes leading to a degraded state was not within the scope of this analysis, we capture the macro-level de",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q10",
+      "query": "How is the 90% band around a prediction produced and calibrated?",
+      "chunk_id": "note_prognostics_scoring-0000",
+      "found_by": "bm25+rrf",
+      "text_start": "Synthesized note, not an official manual; based on a simulation dataset. It must not be used for maintenance decisions.  For an engine, predicting failure too late is worse than predicting it too early, because the point of prognostics is to avoid failures (phm08_damage_propagation). The scoring fun",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q10",
+      "query": "How is the 90% band around a prediction produced and calibrated?",
+      "chunk_id": "phm08_damage_propagation-0005",
+      "found_by": "bm25",
+      "text_start": "recently released C-MAPSS (Commercial Modular Aero- Propulsion System Simulation) [11] meets these requirements and was chosen for this work. C-MAPSS is a tool for simulating a realistic large  commercial turbofan engine. The software is coded in the MATLAB\u00ae and Simulink\u00ae environment, and includes a",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q10",
+      "query": "How is the 90% band around a prediction produced and calibrated?",
+      "chunk_id": "phm08_damage_propagation-0022",
+      "found_by": "bm25+rrf",
+      "text_start": "to improve their algorithms. To avoid overfitting to the test data, the validation set was withheld and published later, without feedback of the score until after the competition had closed. VII. PERFORMANCE EVALUATION  Performance evaluation is concerned with employing metrics that help assess if t",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q10",
+      "query": "How is the 90% band around a prediction produced and calibrated?",
+      "chunk_id": "phm08_damage_propagation-0023",
+      "found_by": "dense+rrf",
+      "text_start": "RUL), Figure 9. Score as a function of error. Asymmetric scoring functions like this capture the preference for early prediction pretty well and can be appropriately tuned to quantify the extent of such preference.  While evaluating the results, it was realized that this prognostics metric can be fu",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q10",
+      "query": "How is the 90% band around a prediction produced and calibrated?",
+      "chunk_id": "ramasso_saxena_cmapss_review_2014-0013",
+      "found_by": "dense",
+      "text_start": "in prediction. 6. Information fusion step by merging multiple RUL estimates through Bayesian updating as pointed in publications 4, 21 or in similarity-based matching as in publications 1, 27, 40.  A variety of different uncertainty representation theories are found to be used. Table 4 classifies di",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q10",
+      "query": "How is the 90% band around a prediction produced and calibrated?",
+      "chunk_id": "ramasso_saxena_cmapss_review_2014-0014",
+      "found_by": "dense",
+      "text_start": "as some measures dedicated specifically to prognostics (PHM metrics). Since this problem involves predictions on multiple units it is expected that the majority of publications would use error-based accuracy and precision metrics.  Metric like the Mean Squared Error (MSE) has been used in two differ",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q10",
+      "query": "How is the 90% band around a prediction produced and calibrated?",
+      "chunk_id": "ramasso_saxena_cmapss_review_2014-0018",
+      "found_by": "dense",
+      "text_start": "Some of these approaches also update classifier parameters with new measurements using some Bayesian updating rules as mentioned previously. These methods were however applied only on dataset #1 in which sensors depict clear monotonic trends.  Table 8. Category 2 methods based on individual sensor m",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q10",
+      "query": "How is the 90% band around a prediction produced and calibrated?",
+      "chunk_id": "ramasso_saxena_cmapss_review_2014-0024",
+      "found_by": "rrf",
+      "text_start": "the authors above, or one may directly use the parameters described in publication 18 to validate the performance of segmentation. Some variants for health indicator estimation can also be picked from publications 21 and 40.  [Step 5:] Performance evaluation \u2013 Once a learned model results in to sati",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q11",
+      "query": "How was noise put into the simulated sensor data?",
+      "chunk_id": "arias_chao_ncmapss_2021-0005",
+      "found_by": "bm25",
+      "text_start": "real engines. Bringing higher fidelity to the degradation and the operating conditions represented in the CMAPSS dataset could improve the usability and the transferability of the developed data-driven models to real-world applications.  In this work, we introduce improvements and further developmen",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q11",
+      "query": "How was noise put into the simulated sensor data?",
+      "chunk_id": "arias_chao_ncmapss_2021-0006",
+      "found_by": "rrf",
+      "text_start": "i.e., HI = 0, which defines the end-of-life. Finally, sensor noise is added to the simulated engine response. 2. Data Description 2.1. CMAPSS Model  An important requirement for the generation of realistic run-to-failure trajectories is the availability of a suitable system model that allows variati",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q11",
+      "query": "How was noise put into the simulated sensor data?",
+      "chunk_id": "arias_chao_ncmapss_2021-0013",
+      "found_by": "bm25+rrf",
+      "text_start": "state - The method used for generation of the N-CMAPSS dataset follows the methodology delineated in [11] and depicted in Figure 1. In brief, the method corresponds to the following process:  1. Define flight conditions. Real flight conditions as recorded on board of a commercial jet (i.e., NASA DAS",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q11",
+      "query": "How was noise put into the simulated sensor data?",
+      "chunk_id": "arias_chao_ncmapss_2021-0018",
+      "found_by": "bm25+dense+rrf",
+      "text_start": "thw and normalizing it with respect to the upper threshold: i.e., altitude = 20 Kft, flight match number = 0.7, and throttle\u2013resolver angle = 100%.  Measurement noise is an important source of variability present in real systems. A typical approach to model it is to add the white noise model to the ",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q11",
+      "query": "How was noise put into the simulated sensor data?",
+      "chunk_id": "note_hpc_degradation_signals-0000",
+      "found_by": "bm25",
+      "text_start": "Synthesized note, not an official manual; based on a simulation dataset. It must not be used for maintenance decisions.  In C-MAPSS, degradation of the high-pressure compressor (HPC) is simulated by changing two health parameters of that module, its flow and its efficiency (phm08_damage_propagation,",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q11",
+      "query": "How was noise put into the simulated sensor data?",
+      "chunk_id": "phm08_damage_propagation-0015",
+      "found_by": "rrf",
+      "text_start": "for one Engine Figure 5. Performance parameters like efficiency and flow may not change monotonically to model process noise that also incorporates between flight maintenance operations, which may lead to improved performance in subsequent flights.  Initial wear can occur due to manufacturing ineffi",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q11",
+      "query": "How was noise put into the simulated sensor data?",
+      "chunk_id": "phm08_damage_propagation-0016",
+      "found_by": "dense",
+      "text_start": "techniques may be employed [15] if real data are available for such analyses. In both situations a PHM practitioner is faced with characterizing and de-noising tasks before developing diagnostics or prognostics algorithms.  In this study, since there was no real data available to characterize true n",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q11",
+      "query": "How was noise put into the simulated sensor data?",
+      "chunk_id": "ramasso_saxena_cmapss_review_2014-0004",
+      "found_by": "dense",
+      "text_start": "closed-loop controllers, environmental conditions (various altitudes and temperatures), etc. Additionally, there are provisions to modify some efficiency parameters to simulate various degradations in different sections of the engine system.  Using this simulation environment five datasets were gene",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q11",
+      "query": "How was noise put into the simulated sensor data?",
+      "chunk_id": "ramasso_saxena_cmapss_review_2014-0022",
+      "found_by": "dense",
+      "text_start": "[Step 3:] Data preparation \u2013 After a dataset (turbofan or data challenge) is selected, it is suggested to split the original training dataset into two subsets: a training dataset for model parameter estimation (learning) and a testing dataset to test the learned model 7 (see for example publications",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q12",
+      "query": "What does it mean when hiding a sensor makes the prediction drop?",
+      "chunk_id": "arias_chao_ncmapss_2021-0023",
+      "found_by": "rrf",
+      "text_start": "signal for the i-th unit is given by mi, which can, in general, differ from unit to unit. The total combined length of the available data set is m = \u2211N  i=1 mi. More compactly, we denote the available dataset as D = {Wi, Xsi, Yi}N  i=1. Given this set-up, the task is to obtain a predictive model G t",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q12",
+      "query": "What does it mean when hiding a sensor makes the prediction drop?",
+      "chunk_id": "cmapss_users_guide_2007-0007",
+      "found_by": "bm25",
+      "text_start": "LPT). Using the GUIs provided for open-loop analysis, it is a simple matter for the user to save the LEM for later use and to compare its response with that of the nonlinear engine.  A controller-design GUI guides the user in the design of fan-speed controllers and limit regulators, using a LEM to r",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q12",
+      "query": "What does it mean when hiding a sensor makes the prediction drop?",
+      "chunk_id": "note_fan_degradation_fd003-0000",
+      "found_by": "bm25+rrf",
+      "text_start": "Synthesized note, not an official manual; based on a simulation dataset. It must not be used for maintenance decisions.  FD003 has one operating condition (sea level) and two fault modes: HPC degradation and fan degradation (cmapss_readme). C-MAPSS can degrade the fan through three health inputs, th",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q12",
+      "query": "What does it mean when hiding a sensor makes the prediction drop?",
+      "chunk_id": "note_fan_degradation_fd003-0001",
+      "found_by": "dense",
+      "text_start": "BPR, and every engine in which P30 falls shows the reverse. In FD001, which has only HPC degradation, no engine shows the second pattern (0 of 100 engines with rising P30).  Some sensors move the same way in both groups: T24 (s2), T30 (s3), T50 (s4), Ps30 (s11), the fan speeds Nf (s8) and NRf (s13) ",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q12",
+      "query": "What does it mean when hiding a sensor makes the prediction drop?",
+      "chunk_id": "note_fan_degradation_fd003-0002",
+      "found_by": "dense",
+      "text_start": "- The fan sets the bypass flow, so a change in fan flow or efficiency is expected to shift the bypass ratio (BPR) and the fan and bypass-duct readings. - With the fan-speed controller holding the fan speed, a degraded fan changes how the rest of the engine has to work, which is why the core pressure",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q12",
+      "query": "What does it mean when hiding a sensor makes the prediction drop?",
+      "chunk_id": "note_hpc_degradation_signals-0000",
+      "found_by": "bm25+rrf",
+      "text_start": "Synthesized note, not an official manual; based on a simulation dataset. It must not be used for maintenance decisions.  In C-MAPSS, degradation of the high-pressure compressor (HPC) is simulated by changing two health parameters of that module, its flow and its efficiency (phm08_damage_propagation,",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q12",
+      "query": "What does it mean when hiding a sensor makes the prediction drop?",
+      "chunk_id": "note_hpc_degradation_signals-0002",
+      "found_by": "dense",
+      "text_start": "| Sensor | Change | Engines rising | rho | |---|---|---|---| | W32 (s21), LPT coolant bleed | -0.28 lbm/s | 0% | +0.66 | | P15 (s6), bypass duct pressure | 0.0 psia | 33% | -0.13 |  In short: in FD001 the temperatures T24, T30 and T50, the static pressure Ps30, the fan speeds, BPR and htBleed rise t",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q12",
+      "query": "What does it mean when hiding a sensor makes the prediction drop?",
+      "chunk_id": "ramasso_saxena_cmapss_review_2014-0004",
+      "found_by": "dense",
+      "text_start": "closed-loop controllers, environmental conditions (various altitudes and temperatures), etc. Additionally, there are provisions to modify some efficiency parameters to simulate various degradations in different sections of the engine system.  Using this simulation environment five datasets were gene",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q12",
+      "query": "What does it mean when hiding a sensor makes the prediction drop?",
+      "chunk_id": "ramasso_saxena_cmapss_review_2014-0012",
+      "found_by": "rrf",
+      "text_start": "specific information on the effects of operational conditions it is important for algorithms to model and account for uncertainty in the system. Different publications have dealt with uncertainty at various stages of processing as described below:  1. Signal processing step such as noise filtering u",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q12",
+      "query": "What does it mean when hiding a sensor makes the prediction drop?",
+      "chunk_id": "ramasso_saxena_cmapss_review_2014-0027",
+      "found_by": "bm25",
+      "text_start": "of performance benchmarking remains to be explored as part of future work where authors plan to compute performance for challenge entries based on several other metrics that will allow comparisons with performance results reported in many publications.  PHM Prognostics and Health Management RUL Rema",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q13",
+      "query": "In what ways is the C-MAPSS data unlike a real engine in airline service?",
+      "chunk_id": "cmapss_users_guide_2007-0002",
+      "found_by": "bm25",
+      "text_start": "Inc., Saratoga Springs, New York Jonathan A. DeCastro ASRC Aerospace Corporation, Cleveland, Ohio Jonathan S. Litt U.S. Army Research Laboratory, Glenn Research Center, Cleveland, Ohio  The authors appreciate the assistance of the following past and present Glenn Research Center personnel: Donald Si",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q13",
+      "query": "In what ways is the C-MAPSS data unlike a real engine in airline service?",
+      "chunk_id": "cmapss_users_guide_2007-0004",
+      "found_by": "dense",
+      "text_start": "Q(s) desired closed-loop transfer function rps radians per second TRA throttle-resolver angle Tsl sea level temperature \u03c9n undamped angular natural frequency \u03b6 damping ratio 1.0 Introduction to C-MAPSS  C-MAPSS stands for \u2018Commercial Modular Aero-Propulsion System Simulation\u2019 and it is a tool for th",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q13",
+      "query": "In what ways is the C-MAPSS data unlike a real engine in airline service?",
+      "chunk_id": "cmapss_users_guide_2007-0012",
+      "found_by": "rrf",
+      "text_start": "1623 42,562 FC13 0 0 59 20 2.013 1497 7946 1.073 1433 28,016 FC14 0 0 59 0 1.123 1146 7503 1.044 1214 13,448  This guide is intended to be used with the initial release of the C-MAPSS software (version 1.0). The tutorials throughout this guide have been generated using Matlab R14 Service Pack 2 (Mat",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q13",
+      "query": "In what ways is the C-MAPSS data unlike a real engine in airline service?",
+      "chunk_id": "cmapss_users_guide_2007-0035",
+      "found_by": "bm25",
+      "text_start": "for this example run the fan-speed only controller was used, the limit regulators were not active. 2450 \u2191 Nf limit actual \u2212 solid demand \u2212 dashed Wf/Ps30 (pph/psi)  Time (s) Figure 3.3.\u2014Responses of key variables to a fan fault at constant TRA. Example generated at FC05.  Figure 3.4.\u2014Health-paramete",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q13",
+      "query": "In what ways is the C-MAPSS data unlike a real engine in airline service?",
+      "chunk_id": "note_cmapss_engine_layout-0000",
+      "found_by": "dense",
+      "text_start": "Synthesized note, not an official manual; based on a simulation dataset. It must not be used for maintenance decisions.  C-MAPSS (Commercial Modular Aero-Propulsion System Simulation) is a NASA simulation of a large commercial turbofan engine in the 90,000 lb thrust class, written in MATLAB and Simu",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q13",
+      "query": "In what ways is the C-MAPSS data unlike a real engine in airline service?",
+      "chunk_id": "note_simulation_limits-0000",
+      "found_by": "rrf",
+      "text_start": "Synthesized note, not an official manual; based on a simulation dataset. It must not be used for maintenance decisions.  Real run-to-failure data are rare: fielded systems seldom record a fault all the way to failure, collecting such data is slow and expensive, and operators often cannot share it (r",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q13",
+      "query": "In what ways is the C-MAPSS data unlike a real engine in airline service?",
+      "chunk_id": "note_simulation_limits-0002",
+      "found_by": "bm25+dense+rrf",
+      "text_start": "The N-CMAPSS dataset (arias_chao_ncmapss_2021) was built with the same simulator to close part of this gap: it uses real flight conditions recorded on a commercial jet, covering climb, cruise and descent, relates the onset of degradation to the operating history, and gives health and fault-class lab",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q13",
+      "query": "In what ways is the C-MAPSS data unlike a real engine in airline service?",
+      "chunk_id": "phm08_damage_propagation-0005",
+      "found_by": "dense",
+      "text_start": "recently released C-MAPSS (Commercial Modular Aero- Propulsion System Simulation) [11] meets these requirements and was chosen for this work. C-MAPSS is a tool for simulating a realistic large  commercial turbofan engine. The software is coded in the MATLAB\u00ae and Simulink\u00ae environment, and includes a",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q13",
+      "query": "In what ways is the C-MAPSS data unlike a real engine in airline service?",
+      "chunk_id": "ramasso_saxena_cmapss_review_2014-0025",
+      "found_by": "bm25+rrf",
+      "text_start": "al., 2008; Saxena et al., 2010) as the actual EOL is known apriori. This allows testing the critical time aspect of a prediction in addition to accuracy and precision measures.  As observed from published PHM literature the most widely used datasets for data-driven prognostics come from the C- MAPSS",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q14",
+      "query": "Which parts of the simulated engine can be made to degrade?",
+      "chunk_id": "arias_chao_ncmapss_2021-0013",
+      "found_by": "bm25+dense+rrf",
+      "text_start": "state - The method used for generation of the N-CMAPSS dataset follows the methodology delineated in [11] and depicted in Figure 1. In brief, the method corresponds to the following process:  1. Define flight conditions. Real flight conditions as recorded on board of a commercial jet (i.e., NASA DAS",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q14",
+      "query": "Which parts of the simulated engine can be made to degrade?",
+      "chunk_id": "cmapss_users_guide_2007-0017",
+      "found_by": "bm25",
+      "text_start": "2.3.\u2014GUI for simulation of the open-loop engine. Figure 2.4\u2013 GUI for comparing the LEM with the open-loop engine. 2.2 Controller Design With the Model-Matching Algorithm  The REGULATOR DESIGN GUI (Figure 2.5), accessed by clicking MODEL-MATCHING METHOD in the TOP-LEVEL GUI allows the user to design ",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q14",
+      "query": "Which parts of the simulated engine can be made to degrade?",
+      "chunk_id": "cmapss_users_guide_2007-0034",
+      "found_by": "dense",
+      "text_start": "In the health-parameter subsystem, we change the step function input to a ramp with a negative slope that simulates an overall deterioration level that increases with time (Figure 3.4). We will run the simulation for 40 sec, using a slope of \u20130.001, which will give a total deterioration level of \u20130.",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q14",
+      "query": "Which parts of the simulated engine can be made to degrade?",
+      "chunk_id": "note_fan_degradation_fd003-0000",
+      "found_by": "bm25",
+      "text_start": "Synthesized note, not an official manual; based on a simulation dataset. It must not be used for maintenance decisions.  FD003 has one operating condition (sea level) and two fault modes: HPC degradation and fan degradation (cmapss_readme). C-MAPSS can degrade the fan through three health inputs, th",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q14",
+      "query": "Which parts of the simulated engine can be made to degrade?",
+      "chunk_id": "phm08_damage_propagation-0004",
+      "found_by": "rrf",
+      "text_start": "Next we will describe how a system model can be used to generate run-to-failure data that can then be utilized to develop, train, and test prognostic algorithms. III. SYSTEM MODEL  Tracking and predicting the progression of damage in aircraft engine turbo machinery has some roots in the work of Kuro",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q14",
+      "query": "Which parts of the simulated engine can be made to degrade?",
+      "chunk_id": "phm08_damage_propagation-0014",
+      "found_by": "dense",
+      "text_start": "(8) where, the margins m in turn are functions of efficiency e(t) and flow f(t). Calculation of the health index is further discussed in section V.D  The scenario developed for the challenge data tracks a number of aircraft engines throughout their usage history. A particular engine unit may be empl",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q14",
+      "query": "Which parts of the simulated engine can be made to degrade?",
+      "chunk_id": "phm08_damage_propagation-0017",
+      "found_by": "dense",
+      "text_start": "the maximum initial deterioration is bounded within 1% degradation of the healthy condition as cited in [14]. Therefore, each health index trajectory starts with a number between 1 and 0.99.  To model the process noise, first the degradation trajectory parameters, ak and bk, corresponding to a unit ",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q14",
+      "query": "Which parts of the simulated engine can be made to degrade?",
+      "chunk_id": "ramasso_saxena_cmapss_review_2014-0004",
+      "found_by": "bm25+rrf",
+      "text_start": "closed-loop controllers, environmental conditions (various altitudes and temperatures), etc. Additionally, there are provisions to modify some efficiency parameters to simulate various degradations in different sections of the engine system.  Using this simulation environment five datasets were gene",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q15",
+      "query": "Is there anything in the engine controller that keeps the compressor exit pressure from falling too far?",
+      "chunk_id": "cmapss_users_guide_2007-0003",
+      "found_by": "bm25",
+      "text_start": "paper, intended to solicit comments and ideas from a technical peer group. This report contains preliminary findings, subject to revision as analysis proceeds. User\u2019s Guide for the Commercial Modular Aero-Propulsion  System Simulation (C-MAPSS)  Dean K. Frederick Saratoga Control Systems, Inc. Sarat",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q15",
+      "query": "Is there anything in the engine controller that keeps the compressor exit pressure from falling too far?",
+      "chunk_id": "cmapss_users_guide_2007-0031",
+      "found_by": "dense+rrf",
+      "text_start": "fan-pressure-ratio modifier will see half of this change. The same procedure is used for the other rotating components. Note that the two turbines have only two modifiers each, efficiency and flow.  To simulate the response to an engine fault, the user must (i) set the final value of the step input ",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q15",
+      "query": "Is there anything in the engine controller that keeps the compressor exit pressure from falling too far?",
+      "chunk_id": "cmapss_users_guide_2007-0034",
+      "found_by": "dense",
+      "text_start": "In the health-parameter subsystem, we change the step function input to a ramp with a negative slope that simulates an overall deterioration level that increases with time (Figure 3.4). We will run the simulation for 40 sec, using a slope of \u20130.001, which will give a total deterioration level of \u20130.",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q15",
+      "query": "Is there anything in the engine controller that keeps the compressor exit pressure from falling too far?",
+      "chunk_id": "note_hpc_degradation_signals-0000",
+      "found_by": "rrf",
+      "text_start": "Synthesized note, not an official manual; based on a simulation dataset. It must not be used for maintenance decisions.  In C-MAPSS, degradation of the high-pressure compressor (HPC) is simulated by changing two health parameters of that module, its flow and its efficiency (phm08_damage_propagation,",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q15",
+      "query": "Is there anything in the engine controller that keeps the compressor exit pressure from falling too far?",
+      "chunk_id": "note_hpc_degradation_signals-0002",
+      "found_by": "bm25+dense+rrf",
+      "text_start": "| Sensor | Change | Engines rising | rho | |---|---|---|---| | W32 (s21), LPT coolant bleed | -0.28 lbm/s | 0% | +0.66 | | P15 (s6), bypass duct pressure | 0.0 psia | 33% | -0.13 |  In short: in FD001 the temperatures T24, T30 and T50, the static pressure Ps30, the fan speeds, BPR and htBleed rise t",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q16",
+      "query": "How worn are the engines at the start of each time series?",
+      "chunk_id": "arias_chao_ncmapss_2021-0014",
+      "found_by": "dense+rrf",
+      "text_start": "LPC, HPC, HPT and LPT. The degradation effects are modelled by adjustments of flow capacity and efficiency of these engine sub-components (i.e., the engine health parameters \u03b8).  Initial degradation. Due to manufacturing and assembly tolerances, each unit of the fleet has sightly different initial w",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q16",
+      "query": "How worn are the engines at the start of each time series?",
+      "chunk_id": "arias_chao_ncmapss_2021-0017",
+      "found_by": "dense+rrf",
+      "text_start": "or the system has reached more that 100 operative cycles. The overall health index is modelled as aggregation of four normalized remaining operative margins (hi\u00b5) that characterize the wear/health of the engine:  HI(t) = min(hi\u00b5(t)) (5)  In particular, the surge margins of the fan (SmFan), LPC (SmLP",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q16",
+      "query": "How worn are the engines at the start of each time series?",
+      "chunk_id": "arias_chao_ncmapss_2021-0021",
+      "found_by": "dense",
+      "text_start": "5. Evolution of the health index with time as a result of the degradation induced in the HPT in the ten units of dataset DS01. 3.4.3. Examination of the Transition Times  The transition time (ts) is dependent on the operating conditions i.e., flight profile. To illustrate the impact of the operative",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q16",
+      "query": "How worn are the engines at the start of each time series?",
+      "chunk_id": "cmapss_users_guide_2007-0026",
+      "found_by": "bm25",
+      "text_start": "the final time in the simulation must be greater than the \u2018hold at C\u2019 start time. Figure 2.14.\u2014GUI for flying from Point A to Point B to Point C.  First, the user must select one of the 14 flight conditions from the popup menu to define Point A. Then the three edit fields in the first row in the DEF",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q16",
+      "query": "How worn are the engines at the start of each time series?",
+      "chunk_id": "note_fd001_fd003_datasets-0001",
+      "found_by": "bm25+dense+rrf",
+      "text_start": "Each time series is one engine of a fleet of the same type. Every engine starts with its own, unknown amount of initial wear and manufacturing variation, which counts as normal and not as a fault (cmapss_readme). The engine runs normally at first and develops a fault at some point. In the training f",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q16",
+      "query": "How worn are the engines at the start of each time series?",
+      "chunk_id": "note_fd001_fd003_datasets-0002",
+      "found_by": "bm25+rrf",
+      "text_start": "- Because test series stop early, a model must estimate RUL from a partial history; engines cut off early in life are harder to predict than engines close to failure.",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q16",
+      "query": "How worn are the engines at the start of each time series?",
+      "chunk_id": "phm08_damage_propagation-0000",
+      "found_by": "bm25",
+      "text_start": "Abstract\u2014 This paper describes how damage propagation can be modeled within the modules of aircraft gas turbine engines. To that end, response surfaces of all sensors are generated via a thermo-dynamical simulation model for the engine as a function of variations of flow and efficiency of the module",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q16",
+      "query": "How worn are the engines at the start of each time series?",
+      "chunk_id": "phm08_damage_propagation-0015",
+      "found_by": "dense",
+      "text_start": "for one Engine Figure 5. Performance parameters like efficiency and flow may not change monotonically to model process noise that also incorporates between flight maintenance operations, which may lead to improved performance in subsequent flights.  Initial wear can occur due to manufacturing ineffi",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q17",
+      "query": "Can an RMSE on FD001 be compared with an RMSE reported on FD004?",
+      "chunk_id": "arias_chao_ncmapss_2021-0023",
+      "found_by": "bm25+rrf",
+      "text_start": "signal for the i-th unit is given by mi, which can, in general, differ from unit to unit. The total combined length of the available data set is m = \u2211N  i=1 mi. More compactly, we denote the available dataset as D = {Wi, Xsi, Yi}N  i=1. Given this set-up, the task is to obtain a predictive model G t",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q17",
+      "query": "Can an RMSE on FD001 be compared with an RMSE reported on FD004?",
+      "chunk_id": "note_fan_degradation_fd003-0001",
+      "found_by": "dense+rrf",
+      "text_start": "BPR, and every engine in which P30 falls shows the reverse. In FD001, which has only HPC degradation, no engine shows the second pattern (0 of 100 engines with rising P30).  Some sensors move the same way in both groups: T24 (s2), T30 (s3), T50 (s4), Ps30 (s11), the fan speeds Nf (s8) and NRf (s13) ",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q17",
+      "query": "Can an RMSE on FD001 be compared with an RMSE reported on FD004?",
+      "chunk_id": "note_fd001_fd003_datasets-0000",
+      "found_by": "bm25+dense+rrf",
+      "text_start": "Synthesized note, not an official manual; based on a simulation dataset. It must not be used for maintenance decisions.  NASA released four C-MAPSS turbofan subsets with known test answers (cmapss_readme; ramasso_saxena_cmapss_review_2014, Table 1):  | Subset | Operating conditions | Fault modes | T",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q17",
+      "query": "Can an RMSE on FD001 be compared with an RMSE reported on FD004?",
+      "chunk_id": "note_fd001_fd003_datasets-0001",
+      "found_by": "dense",
+      "text_start": "Each time series is one engine of a fleet of the same type. Every engine starts with its own, unknown amount of initial wear and manufacturing variation, which counts as normal and not as a fault (cmapss_readme). The engine runs normally at first and develops a fault at some point. In the training f",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q17",
+      "query": "Can an RMSE on FD001 be compared with an RMSE reported on FD004?",
+      "chunk_id": "note_fd001_fd003_datasets-0002",
+      "found_by": "dense",
+      "text_start": "- Because test series stop early, a model must estimate RUL from a partial history; engines cut off early in life are harder to predict than engines close to failure.",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q17",
+      "query": "Can an RMSE on FD001 be compared with an RMSE reported on FD004?",
+      "chunk_id": "note_hpc_degradation_signals-0002",
+      "found_by": "bm25+rrf",
+      "text_start": "| Sensor | Change | Engines rising | rho | |---|---|---|---| | W32 (s21), LPT coolant bleed | -0.28 lbm/s | 0% | +0.66 | | P15 (s6), bypass duct pressure | 0.0 psia | 33% | -0.13 |  In short: in FD001 the temperatures T24, T30 and T50, the static pressure Ps30, the fan speeds, BPR and htBleed rise t",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q17",
+      "query": "Can an RMSE on FD001 be compared with an RMSE reported on FD004?",
+      "chunk_id": "ramasso_saxena_cmapss_review_2014-0026",
+      "found_by": "bm25",
+      "text_start": "problem may be set up in few different ways. Furthermore, a description of all five C-MAPSS datasets is provided identifying their distinguishing characteristics and clearing up some misunderstandings as identified from the survey.  \u2022 Among the 70 papers, only a few actually used the testing dataset",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q18",
+      "query": "Which sensors never change in FD001 and are left out of the models?",
+      "chunk_id": "engineiq_project_note-0000",
+      "found_by": "bm25",
+      "text_start": "Project note written for the EngineIQ knowledge base. It defines EngineIQ's own terms and is traceable to the project's configuration and code. It is not an official manual. All EngineIQ data come from the C-MAPSS simulation and must not be used for maintenance decisions.  EngineIQ predicts the rema",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q18",
+      "query": "Which sensors never change in FD001 and are left out of the models?",
+      "chunk_id": "engineiq_project_note-0001",
+      "found_by": "bm25",
+      "text_start": "Every prediction comes with an interval meant to contain the true RUL nine times out of ten. For the neural models (LSTM, GRU, CNN-LSTM) the raw interval comes from MC Dropout, 50 stochastic passes of the network. For LightGBM it comes from separate models trained for the 5th and 95th percentiles. T",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q18",
+      "query": "Which sensors never change in FD001 and are left out of the models?",
+      "chunk_id": "note_fan_degradation_fd003-0000",
+      "found_by": "rrf",
+      "text_start": "Synthesized note, not an official manual; based on a simulation dataset. It must not be used for maintenance decisions.  FD003 has one operating condition (sea level) and two fault modes: HPC degradation and fan degradation (cmapss_readme). C-MAPSS can degrade the fan through three health inputs, th",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q18",
+      "query": "Which sensors never change in FD001 and are left out of the models?",
+      "chunk_id": "note_fan_degradation_fd003-0001",
+      "found_by": "bm25+dense+rrf",
+      "text_start": "BPR, and every engine in which P30 falls shows the reverse. In FD001, which has only HPC degradation, no engine shows the second pattern (0 of 100 engines with rising P30).  Some sensors move the same way in both groups: T24 (s2), T30 (s3), T50 (s4), Ps30 (s11), the fan speeds Nf (s8) and NRf (s13) ",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q18",
+      "query": "Which sensors never change in FD001 and are left out of the models?",
+      "chunk_id": "note_fd001_fd003_datasets-0000",
+      "found_by": "dense",
+      "text_start": "Synthesized note, not an official manual; based on a simulation dataset. It must not be used for maintenance decisions.  NASA released four C-MAPSS turbofan subsets with known test answers (cmapss_readme; ramasso_saxena_cmapss_review_2014, Table 1):  | Subset | Operating conditions | Fault modes | T",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q18",
+      "query": "Which sensors never change in FD001 and are left out of the models?",
+      "chunk_id": "note_fd001_fd003_datasets-0001",
+      "found_by": "dense",
+      "text_start": "Each time series is one engine of a fleet of the same type. Every engine starts with its own, unknown amount of initial wear and manufacturing variation, which counts as normal and not as a fault (cmapss_readme). The engine runs normally at first and develops a fault at some point. In the training f",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q18",
+      "query": "Which sensors never change in FD001 and are left out of the models?",
+      "chunk_id": "note_hpc_degradation_signals-0000",
+      "found_by": "bm25",
+      "text_start": "Synthesized note, not an official manual; based on a simulation dataset. It must not be used for maintenance decisions.  In C-MAPSS, degradation of the high-pressure compressor (HPC) is simulated by changing two health parameters of that module, its flow and its efficiency (phm08_damage_propagation,",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q18",
+      "query": "Which sensors never change in FD001 and are left out of the models?",
+      "chunk_id": "note_hpc_degradation_signals-0001",
+      "found_by": "rrf",
+      "text_start": "| Sensor | Change | Engines rising | rho | |---|---|---|---| | T24 (s2), LPC outlet temperature | +1.2 \u00b0R | 100% | -0.63 | | T30 (s3), HPC outlet temperature | +14.6 \u00b0R | 100% | -0.61 | | T50 (s4), LPT outlet temperature | +24.8 \u00b0R | 100% | -0.70 | | P30 (s7), HPC outlet total pressure | -2.3 psia |",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q18",
+      "query": "Which sensors never change in FD001 and are left out of the models?",
+      "chunk_id": "note_hpc_degradation_signals-0002",
+      "found_by": "bm25+dense+rrf",
+      "text_start": "| Sensor | Change | Engines rising | rho | |---|---|---|---| | W32 (s21), LPT coolant bleed | -0.28 lbm/s | 0% | +0.66 | | P15 (s6), bypass duct pressure | 0.0 psia | 33% | -0.13 |  In short: in FD001 the temperatures T24, T30 and T50, the static pressure Ps30, the fan speeds, BPR and htBleed rise t",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q19",
+      "query": "What does N-CMAPSS add compared with the original turbofan data?",
+      "chunk_id": "arias_chao_ncmapss_2021-0005",
+      "found_by": "bm25+dense+rrf",
+      "text_start": "real engines. Bringing higher fidelity to the degradation and the operating conditions represented in the CMAPSS dataset could improve the usability and the transferability of the developed data-driven models to real-world applications.  In this work, we introduce improvements and further developmen",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q19",
+      "query": "What does N-CMAPSS add compared with the original turbofan data?",
+      "chunk_id": "arias_chao_ncmapss_2021-0009",
+      "found_by": "bm25+dense+rrf",
+      "text_start": "angle (TRA) and total temperature at the fan inlet (T2) for Unit 5 in DS02. Climb, cruise and descend flight conditions (alt >10,000 ft) are covered.  The N-CMAPSS dataset provides synthetic run-to-failure degradation trajectories of a fleet of turbofan engines with unknown initial health states sub",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q19",
+      "query": "What does N-CMAPSS add compared with the original turbofan data?",
+      "chunk_id": "arias_chao_ncmapss_2021-0013",
+      "found_by": "bm25",
+      "text_start": "state - The method used for generation of the N-CMAPSS dataset follows the methodology delineated in [11] and depicted in Figure 1. In brief, the method corresponds to the following process:  1. Define flight conditions. Real flight conditions as recorded on board of a commercial jet (i.e., NASA DAS",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q19",
+      "query": "What does N-CMAPSS add compared with the original turbofan data?",
+      "chunk_id": "arias_chao_ncmapss_2021-0022",
+      "found_by": "bm25+rrf",
+      "text_start": "triangle), Unit 14 (green square) and Unit 15 (orange circle). The onset of the abnormal degradation (i.e., tsu) is indicated with dashed vertical lines.  In addition to the quality assurance and quality control checks, two of the sets of data provided have been satisfactorily used in previous works",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q19",
+      "query": "What does N-CMAPSS add compared with the original turbofan data?",
+      "chunk_id": "arias_chao_ncmapss_2021-0025",
+      "found_by": "bm25+dense+rrf",
+      "text_start": "therefore, the estimation of the true system health state on the test set. In addition, the diagnostics task involves performing a fault isolation and identifying the subsystem(s) affected by the fault.  In this work, we provide a new CMAPSS dataset (N-CMAPSS) with run-to-failure degradation traject",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q19",
+      "query": "What does N-CMAPSS add compared with the original turbofan data?",
+      "chunk_id": "ramasso_saxena_cmapss_review_2014-0007",
+      "found_by": "dense",
+      "text_start": "thought to be the unavailability of established performance banchmark. Originally it was planned that the PHM08 challenge winning performances would establish a benchmark that would allow further improvements as new methods are developed. But since that  Table 1. Description of the five turbofan deg",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q20",
+      "query": "What does the number 30 stand for in names like T30 and Ps30?",
+      "chunk_id": "arias_chao_ncmapss_2021-0011",
+      "found_by": "bm25+rrf",
+      "text_start": "3 \u2713 \u2713 7.2 M DS08 54 1, 2, 3 \u2713 \u2713 \u2713 \u2713 \u2713 \u2713 \u2713 \u2713 \u2713 \u2713 35.6 M Table 3. Variable names in .h5 files.  W_dev Scenario descriptors\u2014w X_s_dev Measurements\u2014xs X_v_dev Virtual sensor\u2014xv T_dev Health Parameters\u2014\u03b8 Y_dev RUL [in cycles] A_dev Auxiliary data  Test Data (DT \u2217)  W_test Scenario descriptors -w X_s_test",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q20",
+      "query": "What does the number 30 stand for in names like T30 and Ps30?",
+      "chunk_id": "arias_chao_ncmapss_2021-0012",
+      "found_by": "dense+rrf",
+      "text_start": "outlet psia 12 Ps30 Static pressure at HPC outlet psia 13 P40 Total pressure at burner outlet psia 14 P50 Total pressure at LPT outlet psia Table 6. Virtual sensors\u2014xv. # Symbol Description Units  T40 Total temp. at burner outlet \u25e6R P30 Total pressure at HPC outlet psia 3 P45 Total pressure at HPT o",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q20",
+      "query": "What does the number 30 stand for in names like T30 and Ps30?",
+      "chunk_id": "cmapss_readme-0001",
+      "found_by": "dense",
+      "text_start": "i.e., the number of operational cycles after the last cycle that the engine will continue to operate. Also provided a vector of true Remaining Useful Life (RUL) values for the test data.  The data are provided as a zip-compressed text file with 26 columns of numbers, separated by spaces. Each row is",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q20",
+      "query": "What does the number 30 stand for in names like T30 and Ps30?",
+      "chunk_id": "cmapss_users_guide_2007-0041",
+      "found_by": "bm25",
+      "text_start": "response of the fan speed and fuel flow to a step change in demanded fuel flow can be displayed. Finally, the controller can be saved in a binary file for use at a later time.  To help the user in taking advantage of this feature, there are three .M files in the folder \\Other_designs. One of these (",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q20",
+      "query": "What does the number 30 stand for in names like T30 and Ps30?",
+      "chunk_id": "note_fan_degradation_fd003-0001",
+      "found_by": "bm25+dense+rrf",
+      "text_start": "BPR, and every engine in which P30 falls shows the reverse. In FD001, which has only HPC degradation, no engine shows the second pattern (0 of 100 engines with rising P30).  Some sensors move the same way in both groups: T24 (s2), T30 (s3), T50 (s4), Ps30 (s11), the fan speeds Nf (s8) and NRf (s13) ",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q20",
+      "query": "What does the number 30 stand for in names like T30 and Ps30?",
+      "chunk_id": "note_hpc_degradation_signals-0001",
+      "found_by": "bm25",
+      "text_start": "| Sensor | Change | Engines rising | rho | |---|---|---|---| | T24 (s2), LPC outlet temperature | +1.2 \u00b0R | 100% | -0.63 | | T30 (s3), HPC outlet temperature | +14.6 \u00b0R | 100% | -0.61 | | T50 (s4), LPT outlet temperature | +24.8 \u00b0R | 100% | -0.70 | | P30 (s7), HPC outlet total pressure | -2.3 psia |",
+      "relevant_yes_no": "nan"
+    },
+    {
+      "qid": "q20",
+      "query": "What does the number 30 stand for in names like T30 and Ps30?",
+      "chunk_id": "sensor_reference-0001",
+      "found_by": "dense+rrf",
+      "text_start": "| ID | Symbol | What it measures | Unit | Used by EngineIQ | |---|---|---|---|---| | s1 | T2 | Total temperature at the fan inlet | \u00b0R | No: constant in FD001 and FD003 | | s2 | T24 | Total temperature at the low-pressure compressor (LPC) outlet | \u00b0R | FD001, FD003 | | s3 | T30 | Total temperature a",
+      "relevant_yes_no": "nan"
+    }
+  ],
+  "warning": "0 of 20 draft retrieval questions are verified by a human (known weakness: FD003 queries rarely retrieve the fan note)."
+}
