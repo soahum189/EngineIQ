@@ -308,9 +308,60 @@ def _explanation_dir() -> Path:
     return Path(_cfg().paths.results) / "phase10" / "explanations"
 
 
+_CLOUD_PRESETS: tuple[tuple[str, str, str], ...] = (
+    ("GEMINI_API_KEY", "https://generativelanguage.googleapis.com/v1beta/openai", "gemini-2.5-flash"),
+    ("GROQ_API_KEY", "https://api.groq.com/openai/v1", "llama-3.3-70b-versatile"),
+    ("OPENROUTER_API_KEY", "https://openrouter.ai/api/v1", "meta-llama/llama-3.3-70b-instruct:free"),
+    ("OPENAI_API_KEY", "https://api.openai.com/v1", "gpt-4o-mini"),
+)
+
+
+def _effective_llm_cfg() -> dict:
+    llm = dict(_cfg().rag.get("llm", {}))
+    provider = os.environ.get("ENGINEIQ_LLM_PROVIDER", "").strip()
+    base_url = os.environ.get("ENGINEIQ_LLM_BASE_URL", "").strip()
+    model = os.environ.get("ENGINEIQ_LLM_MODEL", "").strip()
+    json_mode = os.environ.get("ENGINEIQ_LLM_JSON_MODE", "").strip().lower()
+
+    if provider or base_url or model or os.environ.get("ENGINEIQ_LLM_KEY", "").strip():
+        if provider:
+            llm["provider"] = provider
+        elif os.environ.get("ENGINEIQ_LLM_KEY", "").strip() or (
+            base_url and not base_url.startswith("http://127.0.0.1:11434")
+        ):
+            llm["provider"] = "openai_compatible"
+        if base_url:
+            llm["base_url"] = base_url
+        if model:
+            llm["model"] = model
+        if json_mode in ("0", "false", "no"):
+            llm["json_mode"] = False
+        elif json_mode in ("1", "true", "yes"):
+            llm["json_mode"] = True
+        return llm
+
+    for env_name, default_url, default_model in _CLOUD_PRESETS:
+        if os.environ.get(env_name, "").strip():
+            llm["provider"] = "openai_compatible"
+            llm["api_key_env"] = env_name
+            llm["base_url"] = default_url
+            llm["model"] = default_model
+            return llm
+    return llm
+
+
 def _llm_configured() -> bool:
-    llm = _cfg().rag.get("llm", {})
-    return llm.get("provider", "replay") != "replay" and llm.get("model", "TBD") not in ("", "TBD")
+    llm = _effective_llm_cfg()
+    provider = str(llm.get("provider", "replay"))
+    model = str(llm.get("model", "TBD"))
+    if provider == "replay" or model in ("", "TBD"):
+        return False
+    # In Railway cloud containers, un-overridden localhost Ollama cannot be reached.
+    if os.environ.get("RAILWAY_ENVIRONMENT") and provider == "ollama":
+        url = str(llm.get("base_url", ""))
+        if "127.0.0.1" in url or "localhost" in url:
+            return False
+    return True
 
 
 @lru_cache(maxsize=1)
@@ -322,10 +373,19 @@ def _rag_parts():
     from engineiq.rag.retrieve import load_retriever
 
     rag = _cfg().rag
-    llm = rag.get("llm", {})
-    return (load_retriever(rag, "model"), make_client(llm),
-            load_prompt(llm.get("prompt_file", "prompts/explain_v1.txt")),
-            load_sensor_info(Path(rag["kb_dir"]) / "authored" / "sensor_reference.md"))
+    llm = _effective_llm_cfg()
+    kb_dir = Path(rag["kb_dir"])
+    include_local = (kb_dir / "processed" / "chunks_local.jsonl").exists()
+    try:
+        retriever = load_retriever(rag, "model", include_local=include_local)
+    except (FileNotFoundError, ImportError, ModuleNotFoundError, ValueError):
+        retriever = load_retriever(rag, None, include_local=include_local)
+    return (
+        retriever,
+        make_client(llm),
+        load_prompt(llm.get("prompt_file", "prompts/explain_v1.txt")),
+        load_sensor_info(kb_dir / "authored" / "sensor_reference.md"),
+    )
 
 
 def _to_response(pred: PredictResponse, rec: dict, from_cache: bool) -> ExplainResponse:
@@ -354,17 +414,22 @@ def explain_endpoint(req: ExplainRequest) -> ExplainResponse:
         if abs(float(rec["rul_pred"]) - pred.rul_pred) <= 0.5 and rec.get("status") != "unavailable":
             return _to_response(pred, rec, from_cache=True)
     if not _llm_configured():
-        raise HTTPException(503, "No saved explanation for this prediction and no LLM configured "
-                                 "(set rag.llm.provider and rag.llm.model). /v1/predict still works.")
+        raise HTTPException(
+            503,
+            "No saved explanation for this prediction and no online LLM configured "
+            "(set GEMINI_API_KEY, GROQ_API_KEY, OPENROUTER_API_KEY, OPENAI_API_KEY, or "
+            "ENGINEIQ_LLM_PROVIDER + ENGINEIQ_LLM_KEY, or run local Ollama). /v1/predict still works.",
+        )
     from engineiq.rag.generate import explain, save
 
     retriever, client, prompt, sensors = _rag_parts()
     rag = _cfg().rag
-    llm = rag.get("llm", {})
+    llm = _effective_llm_cfg()
+    mode = "rrf" if retriever.has_dense else "bm25"
     payload = pred.model_dump()
     payload.pop("official_true_rul", None)  # ground truth never goes to the LLM
     rec = explain(payload, retriever, client, prompt, sensors, int(rag["retrieval"]["top_k"]),
-                  "rrf", float(llm.get("temperature", 0.0)), int(llm.get("max_tokens", 400)),
+                  mode, float(llm.get("temperature", 0.0)), int(llm.get("max_tokens", 400)),
                   Path(_cfg().paths.results) / "phase10" / "failures.jsonl")
     if rec["status"] == "unavailable" and any(e.startswith("LLM error") for e in rec["validator"]["errors"]):
         raise HTTPException(503, f"LLM unreachable: {rec['validator']['errors'][0]}")

@@ -26,7 +26,9 @@ RUN pip install --no-cache-dir \
     "numpy>=2,<3" \
     "pandas>=2,<4" \
     "scipy>=1.13,<2" \
-    "pyyaml>=6,<7"
+    "pyyaml>=6,<7" \
+    "rank_bm25>=0.2,<1" \
+    "httpx>=0.27,<1"
 
 COPY pyproject.toml ./
 COPY src/ ./src/

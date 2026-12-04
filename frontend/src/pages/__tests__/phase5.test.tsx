@@ -85,7 +85,7 @@ describe('Phase F5 Explanations, Spot-Check & Relevance', () => {
     });
     await user.click(screen.getByRole('button', { name: /Generate Fresh/i }));
     await waitFor(
-      () => expect(screen.getByText(/Generating explanation via local LLM/i)).toBeInTheDocument(),
+      () => expect(screen.getByText(/Generating grounded RAG explanation/i)).toBeInTheDocument(),
       { timeout: 4000 },
     );
     await waitFor(() => expect(screen.getByText(/Abstained cleanly/i)).toBeInTheDocument(), {

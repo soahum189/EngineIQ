@@ -147,7 +147,11 @@ def make_client(llm_cfg: dict, provider: str | None = None) -> LLMClient:
         return OllamaClient(llm_cfg.get("base_url", "http://127.0.0.1:11434"), model,
                             float(llm_cfg.get("timeout_s", 120)))
     if provider == "openai_compatible":
-        return OpenAICompatibleClient(llm_cfg["base_url"], model,
-                                      llm_cfg.get("api_key_env", "ENGINEIQ_LLM_KEY"),
-                                      float(llm_cfg.get("timeout_s", 120)))
+        return OpenAICompatibleClient(
+            llm_cfg["base_url"],
+            model,
+            llm_cfg.get("api_key_env", "ENGINEIQ_LLM_KEY"),
+            float(llm_cfg.get("timeout_s", 120)),
+            json_mode=bool(llm_cfg.get("json_mode", True)),
+        )
     raise ValueError(f"unknown LLM provider: {provider}")

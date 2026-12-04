@@ -96,6 +96,7 @@ export function ExplanationsPage() {
       stopTimer();
       window.clearTimeout(timeoutId);
       setExplainState({ kind: 'ready', data });
+      void savedList.refetch();
     } catch (err) {
       stopTimer();
       window.clearTimeout(timeoutId);
@@ -314,9 +315,9 @@ export function ExplanationsPage() {
             <div className="flex items-center gap-2.5 text-sm">
               <Clock className="h-4 w-4 animate-spin" aria-hidden="true" />
               <div>
-                <strong>Generating explanation via local LLM...</strong>{' '}
+                <strong>Generating grounded RAG explanation...</strong>{' '}
                 <span className="font-mono tabular-nums">{explainState.elapsedS}s</span> (typical
-                CPU time: 30 to 120s; timeout: 300s)
+                time: 2 to 10s cloud / 30 to 120s local CPU; timeout: 300s)
               </div>
             </div>
             <Button size="sm" variant="danger" onClick={cancelGeneration}>
@@ -336,8 +337,9 @@ export function ExplanationsPage() {
               </h3>
               <p className="mt-1">{explainState.detail}</p>
               <p className="mt-1 font-mono">
-                Live predictions above remain active. Start Ollama (`ollama serve`) or pick a saved
-                cache unit below.
+                Live predictions above remain active. Configure a cloud key (`GEMINI_API_KEY`,
+                `GROQ_API_KEY`, `OPENROUTER_API_KEY`, or `OPENAI_API_KEY`), start local Ollama
+                (`ollama serve`), or pick a `(saved cache)` unit.
               </p>
             </div>
           </div>
